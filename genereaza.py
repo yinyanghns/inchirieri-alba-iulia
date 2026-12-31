@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""Construiește site-ul din utilaje.json: index.html și câte o pagină pentru fiecare utilaj.
+
+Prețurile, textele, datele tehnice și fotografiile se schimbă numai în utilaje.json.
+După orice schimbare, rulează:  python3 genereaza.py
+Numărul de telefon apare aici și în js/site.js.
+"""
+import json
+import re
+import unicodedata
+from html import escape as e
+from pathlib import Path
+from urllib.parse import quote
+
+AICI = Path(__file__).resolve().parent
+TEL, TEL_TEXT = '40765860296', '0765 860 296'
+HARTA = 'https://goo.gl/maps/hnvUH8uBSNNuC3gB8'
+SUNA = f'<a href="tel:+{TEL}">{TEL_TEXT}</a>'
+# Semnul WhatsApp: simple-icons (CC0)
+WHATSAPP = '''<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>'''
+PERIOADE = [('ora', 'O oră'), ('saptamana', 'O săptămână'), ('luna', 'O lună')]
+INTREBARI = [
+    ('Cum știu dacă utilajul este disponibil?', f'Trimite-ne lista sau sună la {SUNA}. Rezervarea este valabilă doar după ce o confirmăm noi.'),
+    ('Prețul de pe site este cel final?', 'Tarifele sunt cele afișate, iar totalul din listă este o estimare. Prețul final îl primești la confirmare.'),
+    ('Se plătește garanție?', 'Îți spunem la confirmare dacă este nevoie de garanție și cât este.'),
+    ('Ce fac dacă utilajul se defectează?', f'Oprește utilajul și sună-ne imediat la {SUNA}.'),
+    ('De unde ridic utilajul?', f'De la sediul nostru: Strada 9 Mai nr. 3, Alba Iulia. <a href="{HARTA}" target="_blank" rel="noopener">Vezi pe hartă</a>.'),
+]
+
+
+def ron(n):
+    return f'{n:,}'.replace(',', '.') + ' RON'
+
+
+def mic(s):
+    return s[0].lower() + s[1:]
+
+
+def titlu(u):
+    return f"{u['nume']} {u['model']}".strip()
+
+
+def slug(s):
+    s = unicodedata.normalize('NFD', s.lower()).encode('ascii', 'ignore').decode()
+    return re.sub(r'[^a-z]+', '-', s)
+
+
+def daca(conditie, atribut):
+    """Un atribut HTML, numai când este nevoie de el."""
+    return ' ' + atribut if conditie else ''
+
+
+def lista(texte):
+    return '<ul>' + ''.join(f'<li>{e(t)}</li>' for t in texte) + '</ul>'
+
+
+def intrebari(perioada_minima):
+    toate = [('Care este perioada minimă de închiriere?', perioada_minima)] + INTREBARI
+    return '\n'.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in toate)
+
+
+def tarife(u):
+    """Tarifele pe zi, săptămână și lună, pentru calculele din js/site.js."""
+    t = u['tarife']
+    return f'data-tarife="{t["zi"]} {t.get("saptamana", 0)} {t.get("luna", 0)}"'
+
+
+def meniu(categorii, rad, acasa, activ):
+    """Categoriile din antet. La trecerea cu mouse-ul, fiecare își arată utilajele (vezi js/site.js)."""
+    def intrare(text, adresa, toate, utilaje, curent=False):
+        return (f'<li class="cat"><a href="{adresa}"' + daca(curent, 'aria-current="true"') + f'>{text}</a>\n'
+                f'<div class="sub"><div class="lat"><a class="vezi" href="{adresa}" aria-label="{toate}">Vezi toate</a>\n{utilaje}\n</div></div></li>')
+
+    def utilaj(u, poza=''):
+        model = f' <span>{e(u["model"])}</span>' if u['model'] else ''
+        return f'<li><a href="{rad}utilaje/{u["id"]}.html">{poza}{e(u["nume"])}{model}</a></li>'
+
+    adresa = {c: f'{acasa}#{slug(c)}' for c in categorii}
+    grupe = '\n'.join(f'<div><a href="{adresa[c]}">{e(c)}</a><ul>' + ''.join(map(utilaj, grup)) + '</ul></div>' for c, grup in categorii.items())
+    intrari = [intrare('Toate utilajele', f'{acasa}#utilaje', 'Vezi toate utilajele', f'<div class="tot">\n{grupe}\n</div>')]
+    for c, grup in categorii.items():
+        sir = '\n'.join(utilaj(u, f'<img src="{rad}foto/{u["id"]}.jpg" alt="" width="600" height="600" loading="lazy">') for u in grup)
+        intrari.append(intrare(e(c), adresa[c], f'Vezi toate: {e(c)}', f'<ul class="sir">\n{sir}\n</ul>', c == activ))
+    return '\n'.join(intrari)
+
+
+def cadru(rad, titlu_pagina, descriere, continut, categorii, activ='', mesaj='', dupa=''):
+    """Antetul, meniul și subsolul, la fel pe toate paginile. rad: calea până la index ('' sau '../')."""
+    acasa = rad + 'index.html' if rad else ''
+    return f'''<!doctype html>
+<html lang="ro" class="fara-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(titlu_pagina)}</title>
+<meta name="description" content="{e(descriere)}">
+<link rel="icon" href="{rad}foto/logo.png">
+<script>document.documentElement.className = 'js'</script>
+<link rel="stylesheet" href="{rad}css/stil.css">
+</head>
+<body data-rad="{rad}">
+<a class="salt" href="#{'continut' if rad else 'utilaje'}">Sari la conținut</a>
+<header>
+  <div class="bara"><div class="lat bara-in">
+    <a class="logo" href="{acasa or '#utilaje'}" aria-label="Pagina principală"><img src="{rad}foto/logo.png" alt="Scule &amp; Utilaje Construcții, închiriere" width="76" height="76"></a>
+    <form id="cauta" class="cauta" role="search">
+      <input id="q" type="search" placeholder="Ce utilaj cauți?" aria-label="Caută un utilaj" autocomplete="off">
+      <button aria-label="Caută"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/></svg></button>
+    </form>
+    <a class="tel" href="tel:+{TEL}">{TEL_TEXT}</a>
+    <a class="lista-btn" href="{acasa}#lista">Lista mea <b id="nr">0</b></a>
+  </div></div>
+  <nav class="meniu" aria-label="Categorii"><ul class="lat">
+{meniu(categorii, rad, acasa, activ)}
+</ul></nav>
+  <div class="info"><div class="lat"><span>Luni–Vineri 08:00–20:00</span><span>Strada 9 Mai nr. 3, Alba Iulia</span></div></div>
+</header>
+{continut}
+{dupa}
+<footer><div class="lat subsol">
+  <div><h2>Utilaje</h2><ul>{''.join(f'<li><a href="{acasa}#{slug(c)}">{e(c)}</a></li>' for c in categorii)}</ul></div>
+  <div><h2>Informații</h2><ul><li><a href="{acasa}#cum">Cum închiriezi</a></li><li><a href="{acasa}#intrebari">Întrebări frecvente</a></li><li class="doar-js"><a href="{acasa}#lista">Lista mea</a></li></ul></div>
+  <div><h2>Contact</h2><ul><li>{SUNA}</li><li>Strada 9 Mai nr. 3, Alba Iulia, 510033</li><li><a href="{HARTA}" target="_blank" rel="noopener">Vezi pe hartă</a></li></ul></div>
+  <div><h2>Program</h2><ul><li>Luni–Vineri: 08:00–20:00</li><li>Weekend: închis</li></ul></div>
+</div><div class="drepturi"><div class="lat">© Închirieri Scule și Utilaje, Alba Iulia</div></div></footer>
+<a class="ajutor" href="https://wa.me/{TEL}{mesaj}" target="_blank" rel="noopener" aria-label="Scrie-ne pe WhatsApp" title="Scrie-ne pe WhatsApp">{WHATSAPP}</a>
+<div id="anunt" role="status" aria-live="polite"></div>
+<script src="{rad}js/site.js"></script>
+</body>
+</html>
+'''
+
+
+def card(u):
+    marca = daca(u['marca'], f'data-marca="{e(u["marca"])}"')
+    model = f'<br>{e(u["model"])}' if u['model'] else ''
+    return f'''<li class="card" id="{u['id']}"{marca} {tarife(u)}>
+<div class="poza"><img src="foto/{u['id']}.jpg" alt="" width="600" height="600" loading="lazy"></div>
+<h3><a href="utilaje/{u['id']}.html">{e(u['nume'])}{model}</a></h3>
+<div class="jos"><div><div class="mic">Tarif</div><div class="pret">{u['tarife']['zi']} <small>RON/zi</small></div></div></div>
+</li>'''
+
+
+def index(utilaje, categorii):
+    def sectiune(c):
+        carduri = '\n'.join(card(u) for u in categorii[c])
+        return f'<section class="categorie" id="{slug(c)}">\n<h2>{e(c)}</h2>\n<ul class="grila">\n{carduri}\n</ul>\n</section>'
+    sectiuni = '\n\n'.join(map(sectiune, categorii))
+    main = f'''<main id="utilaje" class="lat" tabindex="-1">
+<h1>Închirieri scule și utilaje în Alba Iulia</h1>
+<p class="intro">Utilaje pentru construcții, renovări și grădină, cu tarif pe oră, zi, săptămână sau lună.</p>
+
+{sectiuni}
+</main>'''
+    # Textele care depind de prețuri se schimbă singure odată cu ele
+    fara_ora = ', '.join(e(titlu(u)) for u in utilaje if 'ora' not in u['tarife'])
+    minim = f'Aproape toate utilajele se pot închiria și cu ora. De la o zi în sus: {fara_ora}.' if fara_ora else 'Toate utilajele se pot închiria și cu ora.'
+    cinci_zile = all(u['tarife'].get('saptamana', 0) <= 5 * u['tarife']['zi'] for u in utilaje)
+    avantaj = 'O săptămână costă cel mult cât 5 zile' if cinci_zile else 'Cu cât închiriezi mai mult, cu atât plătești mai puțin pe zi'
+    dupa = f'''
+<section class="gri" id="cum"><div class="lat">
+  <h2>Cum închiriezi</h2>
+  <ol class="pasi">
+    <li><h3>Alegi</h3><p>Găsești utilajul potrivit și îl adaugi în listă.</p></li>
+    <li><h3>Trimiți lista</h3><p>Alegi data și numărul de zile, apoi ne scrii sau ne suni.</p></li>
+    <li><h3>Confirmăm</h3><p>Îți confirmăm disponibilitatea și prețul final.</p></li>
+    <li><h3>Lucrezi și returnezi</h3><p>Aduci utilajul înapoi când ai terminat.</p></li>
+  </ol>
+  <div class="banda"><strong>{avantaj}</strong><p>Pentru lucrări mai lungi, tariful pe săptămână sau pe lună este mai avantajos. Calculăm automat varianta cea mai ieftină.</p></div>
+</div></section>
+
+<section class="lat intrebari" id="intrebari">
+  <h2>Întrebări frecvente</h2>
+{intrebari(minim)}
+</section>
+'''
+    return cadru('', 'Închirieri scule și utilaje în Alba Iulia', 'Închiriere de scule și utilaje pentru construcții în Alba Iulia: ciocane demolatoare, compactoare, generatoare, betoniere. Prețuri pe oră, zi, săptămână și lună.', main, categorii, dupa=dupa)
+
+
+def galerie(u):
+    """Miniaturile (numai dacă sunt mai multe fotografii) și fotografiile mari."""
+    mare, mini = [], []
+    for i, (fisier, detaliu) in enumerate(u['foto'], 1):
+        alt = titlu(u) + (f': {mic(detaliu)}' if detaliu else '')
+        mare.append(f'<img id="foto-{i}" src="../foto/{fisier}" alt="{e(alt)}" width="1000" height="1000"' + daca(i > 1, 'class="detaliu" loading="lazy"') + '>')
+        mini.append(f'<a href="#foto-{i}" aria-label="Fotografia {i} din {len(u["foto"])}"' + daca(i == 1, 'aria-current="true"') + f'><img src="../foto/{fisier}" alt="" width="1000" height="1000"></a>')
+    mare = '\n'.join(mare)
+    if len(mini) == 1:
+        return f'<div class="galerie una">\n<div class="mare">\n{mare}\n</div></div>'
+    return f'<div class="galerie">\n<div class="mini">{"".join(mini)}</div>\n<div class="mare" tabindex="0" role="group" aria-label="Fotografii">\n{mare}\n</div></div>'
+
+
+def fisa(u, categorii):
+    t, nume, cat = u['tarife'], titlu(u), u['categorie']
+    model = f" <span>{e(u['model'])}</span>" if u['model'] else ''
+    date = list(u['date'].items())
+    model_foto = u.get('model_din_foto', '')
+    din_foto = f'Date pentru modelul din fotografie: {e(model_foto)}.'
+
+    esential = date[:4] + [tuple(u['folosire']), ('Echipament de protecție', u['protectie'])]
+    pe_scurt = ''.join(f'<li><b>{e(a)}:</b> {e(b)}</li>' for a, b in esential)
+    if model_foto:
+        pe_scurt += f'<li class="mic">{din_foto}</li>'
+
+    bula = ''
+    if 'saptamana' in t:
+        economie = round(100 * (1 - t['saptamana'] / (7 * t['zi'])))
+        if economie > 0:
+            bula = f'\n<p class="bula">La o săptămână <strong>−{economie}%</strong> față de tariful pe zi</p>'
+    alte = ''.join(f'<tr><th scope="row">{n}</th><td>{ron(t[k])}</td></tr>' for k, n in PERIOADE if k in t)
+
+    tehnice = ''
+    if date:
+        tehnice += '<dl class="date">' + ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in date) + '</dl>'
+    if model_foto:
+        tehnice += f'<p class="nota">{din_foto}</p>'
+    if not u['date_complete']:
+        tehnice += f'<p class="nota">Pentru {"alte " if date else ""}date tehnice, sună-ne la {SUNA}.</p>'
+    minim = f'O oră, la {ron(t["ora"])}.' if 'ora' in t else 'O zi.'
+    main = f'''<main id="continut" class="lat" tabindex="-1">
+<nav class="fir" aria-label="Unde ești"><a href="../index.html">Acasă</a> / <a href="../index.html#{slug(cat)}">{e(cat)}</a></nav>
+<article class="fisa" data-id="{u['id']}" {tarife(u)}>
+{galerie(u)}
+<div class="detalii">
+<h1>Închiriere {e(mic(u['nume']))}{model}</h1>
+<p class="scurt">{e(u['scurt'])}</p>
+<a class="btn deschis" id="detaliata" href="#descriere">Descriere detaliată</a>
+<p class="in-cat"><a href="../index.html#{slug(cat)}">{e(cat)}</a></p>
+<div class="linie doua"><ul class="pe-scurt">{pe_scurt}</ul>{bula}</div>
+<div class="linie doua"><p class="tarif">Tarif <strong>{t['zi']} RON/zi</strong></p>
+<table class="alte-tarife">{alte}</table></div>
+<div class="linie doar-js"><h2>Alege perioada de închiriere</h2><div id="perioada"></div></div>
+<div class="bara-total doar-js"><p><span id="pt"></span> <b id="suma"></b><small>Estimare. Confirmăm noi prețul final.</small></p>
+<button class="btn" id="inchiriaza" type="button">Închiriază</button></div>
+<p class="sau">Preferi să vorbim? Sună la {SUNA}.</p>
+</div>
+</article>
+<div class="sectiuni">
+<details id="descriere" open><summary><h2>Descriere</h2></summary><div class="coloane">
+<div>{''.join(f'<p>{e(p)}</p>' for p in u['descriere'])}</div>
+<div><h3>Potrivit pentru</h3>{lista(u['potrivit'])}</div>
+<div><h3>Bine de știut</h3>{lista(u['sfaturi'])}</div></div></details>
+<details id="date" open><summary><h2>Date tehnice</h2></summary>{tehnice}</details>
+<details class="cu-intrebari"><summary><h2>Întrebări frecvente</h2></summary>
+{intrebari(minim)}</details>
+</div>
+</main>'''
+    mesaj = '?text=' + quote(f'Bună ziua! Mă interesează: {nume}.')
+    return cadru('../', f'Închiriere {mic(nume)} | Alba Iulia', f"{u['scurt']} Închiriere în Alba Iulia, {t['zi']} RON pe zi.", main, categorii, cat, mesaj)
+
+
+def construieste():
+    utilaje = json.loads((AICI / 'utilaje.json').read_text(encoding='utf-8'))
+    categorii = {}
+    for u in utilaje:
+        categorii.setdefault(u['categorie'], []).append(u)
+    if len({u['id'] for u in utilaje}) < len(utilaje):
+        raise SystemExit('Două utilaje au același id în utilaje.json.')
+    for u in utilaje:
+        for f in [u['id'] + '.jpg'] + [f for f, _ in u['foto']]:
+            if not (AICI / 'foto' / f).exists():
+                raise SystemExit(f"{u['id']}: lipsește fotografia foto/{f}")
+    dosar = AICI / 'utilaje'
+    dosar.mkdir(exist_ok=True)
+    (AICI / 'index.html').write_text(index(utilaje, categorii), encoding='utf-8')
+    pagini = {f"{u['id']}.html": fisa(u, categorii) for u in utilaje}
+    for fisier, continut in pagini.items():
+        (dosar / fisier).write_text(continut, encoding='utf-8')
+    # Se șterg numai paginile utilajelor scoase din utilaje.json
+    for f in dosar.glob('*.html'):
+        if f.name not in pagini:
+            f.unlink()
+    print(f'Gata: index.html și {len(utilaje)} pagini de utilaj, în {len(categorii)} categorii.')
+
+
+if __name__ == '__main__':
+    construieste()

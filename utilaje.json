@@ -1,0 +1,881 @@
+[
+  {
+    "id": "gsh-11-e",
+    "nume": "Ciocan demolator",
+    "model": "Bosch GSH 11 E",
+    "marca": "Bosch",
+    "categorie": "Demolare",
+    "tarife": {"ora": 30, "zi": 100, "saptamana": 500, "luna": 1500},
+    "scurt": "Ciocan demolator de 10 kg pentru spart beton, zidărie și gresie.",
+    "descriere": [
+      "Bun pentru demolări la podea și la perete. Are forță pentru șape, zidărie și beton, dar rămâne ușor de manevrat.",
+      "Lucrează doar prin lovire. Dacă ai nevoie și de găuri, alege un ciocan rotopercutor."
+    ],
+    "potrivit": [
+      "Pereți din cărămidă sau BCA",
+      "Șape și plăci subțiri de beton",
+      "Gresie, faianță și tencuială",
+      "Șanțuri pentru țevi și cabluri"
+    ],
+    "sfaturi": [
+      "Folosește dălți cu prindere SDS-max.",
+      "Lasă ciocanul să lucreze, fără să apeși tare.",
+      "Începe de la margine și desprinde bucăți mici."
+    ],
+    "folosire": ["Materiale", "Beton, cărămidă, șapă, gresie"],
+    "protectie": "Mănuși, ochelari, căști antifonice, mască de praf, bocanci de protecție",
+    "date": {
+      "Greutate": "10,1 kg",
+      "Putere": "1.500 W",
+      "Energie de percuție": "16,8 J",
+      "Prindere": "SDS-max",
+      "Număr de percuții": "până la 1.890/min"
+    },
+    "date_complete": true,
+    "foto": [["mari/gsh-11-e.jpg", ""]]
+  },
+  {
+    "id": "gsh-16-28",
+    "nume": "Ciocan demolator",
+    "model": "Bosch GSH 16-28",
+    "marca": "Bosch",
+    "categorie": "Demolare",
+    "tarife": {"ora": 40, "zi": 150, "saptamana": 750, "luna": 2000},
+    "scurt": "Ciocan demolator greu pentru beton, fundații și asfalt.",
+    "descriere": [
+      "Făcut pentru lucrări grele la nivelul solului: plăci de beton, fundații mici, trotuare și asfalt.",
+      "Cele aproape 18 kg te ajută: ciocanul apasă singur, iar tu îl conduci."
+    ],
+    "potrivit": ["Plăci și fundații din beton", "Trotuare, borduri și asfalt", "Șanțuri în teren tare sau pietros"],
+    "sfaturi": [
+      "Folosește dălți cu prindere hexagonală de 28 mm.",
+      "Se folosește la podea, nu la perete sau la tavan.",
+      "Lovește aproape de margine: betonul se rupe mai ușor."
+    ],
+    "folosire": ["Materiale", "Beton, beton armat, asfalt, piatră"],
+    "protectie": "Mănuși, ochelari, căști antifonice, mască de praf, bocanci de protecție",
+    "date": {
+      "Greutate": "17,9 kg",
+      "Putere": "1.750 W",
+      "Energie de percuție": "41 J",
+      "Prindere": "Hexagon 28 mm",
+      "Număr de percuții": "1.300/min",
+      "Lungime": "760 mm"
+    },
+    "date_complete": true,
+    "foto": [
+      ["mari/gsh-16-28.jpg", ""],
+      ["mari/gsh-16-28-2.jpg", "Mânerul și carcasa"],
+      ["mari/gsh-16-28-3.jpg", "Dalta și prinderea hexagonală"]
+    ]
+  },
+  {
+    "id": "gsh-27-vc",
+    "nume": "Ciocan demolator",
+    "model": "Bosch GSH 27 VC",
+    "marca": "Bosch",
+    "categorie": "Demolare",
+    "tarife": {"ora": 45, "zi": 180, "saptamana": 900, "luna": 2700},
+    "scurt": "Cel mai puternic ciocan demolator pe care îl avem, pentru beton gros și asfalt.",
+    "descriere": [
+      "Pentru demolări grele: plăci groase, fundații din beton armat, drumuri și platforme. Cu 62 J la fiecare lovitură, termini mai repede decât cu un ciocan mic.",
+      "Mânerele amortizate reduc vibrațiile care ajung la mâini."
+    ],
+    "potrivit": ["Plăci groase și fundații din beton armat", "Drumuri, trotuare și platforme", "Teren tare, stâncă"],
+    "sfaturi": [
+      "Cântărește aproape 30 kg: ridică-l în doi.",
+      "Folosește dălți cu prindere hexagonală de 28 mm.",
+      "Se folosește doar la podea."
+    ],
+    "folosire": ["Materiale", "Beton, beton armat, asfalt, piatră"],
+    "protectie": "Mănuși, ochelari, căști antifonice, mască de praf, bocanci de protecție",
+    "date": {
+      "Greutate": "29,5 kg",
+      "Putere": "2.000 W",
+      "Energie de percuție": "62 J",
+      "Prindere": "Hexagon 28 mm",
+      "Număr de percuții": "1.000/min",
+      "Mânere": "cu amortizarea vibrațiilor"
+    },
+    "date_complete": true,
+    "foto": [
+      ["mari/gsh-27-vc.jpg", ""],
+      ["mari/gsh-27-vc-2.jpg", "Mânerele cu amortizare și carcasa"],
+      ["mari/gsh-27-vc-3.jpg", "Dalta și prinderea hexagonală"]
+    ]
+  },
+  {
+    "id": "gbh-2-26",
+    "nume": "Ciocan rotopercutor",
+    "model": "Bosch GBH 2-26 DFR",
+    "marca": "Bosch",
+    "categorie": "Găurire și foraj",
+    "tarife": {"ora": 10, "zi": 35, "saptamana": 175, "luna": 500},
+    "scurt": "Rotopercutor ușor, pentru găuri în beton de până la 26 mm.",
+    "descriere": [
+      "Cel mai ușor rotopercutor pe care îl avem, bun pentru montaj și renovări. Găurește în beton, lemn și metal și poate dăltui ușor.",
+      "Mandrina se schimbă repede: SDS-plus pentru beton, mandrină simplă pentru lemn și metal."
+    ],
+    "potrivit": ["Dibluri, ancore și suporturi", "Găuri pentru țevi și cabluri", "Dăltuire ușoară în tencuială și faianță"],
+    "sfaturi": ["Pentru lemn și metal, oprește percuția.", "Scoate burghiul din când în când, ca să iasă praful."],
+    "folosire": ["Materiale", "Beton, cărămidă, piatră, lemn, metal"],
+    "protectie": "Ochelari, căști antifonice, mănuși, mască de praf",
+    "date": {
+      "Greutate": "2,9 kg",
+      "Putere": "800 W",
+      "Găurire în beton": "până la 26 mm",
+      "Prindere": "SDS-plus, cu mandrină interschimbabilă",
+      "Găurire în oțel": "până la 13 mm",
+      "Găurire în lemn": "până la 30 mm",
+      "Găurire în zidărie, cu carotă": "până la 68 mm",
+      "Energie de percuție": "2,7 J",
+      "Număr de percuții": "până la 4.000/min",
+      "Turație": "până la 900 rot/min"
+    },
+    "date_complete": true,
+    "foto": [
+      ["mari/gbh-2-26.jpg", ""],
+      ["mari/gbh-2-26-2.jpg", "Burghiul și mandrina interschimbabilă"],
+      ["mari/gbh-2-26-3.jpg", "Selectorul și mânerul"]
+    ]
+  },
+  {
+    "id": "gbh-5-40",
+    "nume": "Ciocan rotopercutor",
+    "model": "Bosch GBH 5-40 DCE",
+    "marca": "Bosch",
+    "categorie": "Găurire și foraj",
+    "tarife": {"ora": 20, "zi": 70, "saptamana": 350, "luna": 1000},
+    "scurt": "Rotopercutor SDS-max pentru găuri mari în beton și dăltuire.",
+    "descriere": [
+      "Face și găuri, și demolări ușoare. Este potrivit pentru instalații: treceri de țevi, doze, ancore mari și canale în zid."
+    ],
+    "potrivit": ["Găuri de 12–40 mm în beton", "Doze și treceri de țevi, cu carotă", "Canale și spargeri mici în zid"],
+    "sfaturi": ["Folosește burghie și dălți cu prindere SDS-max.", "Ține-l mereu cu ambele mâini, și de mânerul lateral."],
+    "folosire": ["Materiale", "Beton, beton armat, cărămidă, piatră"],
+    "protectie": "Ochelari, căști antifonice, mănuși, mască de praf",
+    "date": {
+      "Greutate": "6,8 kg",
+      "Putere": "1.150 W",
+      "Găurire în beton": "12–40 mm",
+      "Prindere": "SDS-max",
+      "Găurire în beton, cu carotă": "40–90 mm",
+      "Energie de percuție": "8,8 J",
+      "Număr de percuții": "1.500–3.050/min",
+      "Turație": "170–340 rot/min"
+    },
+    "date_complete": true,
+    "foto": [
+      ["mari/gbh-5-40.jpg", ""],
+      ["mari/gbh-5-40-2.jpg", "Burghiul și mandrina SDS-max"],
+      ["mari/gbh-5-40-3.jpg", "Carcasa, selectorul și mânerul"]
+    ]
+  },
+  {
+    "id": "gbh-7-46",
+    "nume": "Ciocan rotopercutor",
+    "model": "Bosch GBH 7-46 DE",
+    "marca": "Bosch",
+    "categorie": "Găurire și foraj",
+    "tarife": {"ora": 25, "zi": 80, "saptamana": 400, "luna": 1200},
+    "scurt": "Rotopercutor puternic pentru găuri de până la 45 mm în beton.",
+    "descriere": [
+      "Pentru găuri mari și dese în beton: ancore, armături, treceri de instalații.",
+      "Poate și dăltui, așa că pentru spargerile mici nu ai nevoie de alt ciocan."
+    ],
+    "potrivit": ["Ancore și armături în beton", "Treceri de țevi, cu carotă", "Spargeri mici și canale"],
+    "sfaturi": ["Folosește burghie și dălți cu prindere SDS-max.", "Dacă burghiul prinde armătura, oprește și mută gaura."],
+    "folosire": ["Materiale", "Beton, beton armat, cărămidă, piatră"],
+    "protectie": "Ochelari, căști antifonice, mănuși, mască de praf",
+    "date": {
+      "Greutate": "8,2 kg",
+      "Putere": "1.350 W",
+      "Găurire în beton": "12–45 mm",
+      "Prindere": "SDS-max",
+      "Găurire în beton, cu carotă": "40–150 mm",
+      "Energie de percuție": "până la 9,3 J",
+      "Număr de percuții": "1.375–2.800/min",
+      "Turație": "145–280 rot/min"
+    },
+    "date_complete": true,
+    "foto": [["gbh-7-46.jpg", ""]]
+  },
+  {
+    "id": "gbh-11",
+    "nume": "Ciocan rotopercutor",
+    "model": "Bosch GBH 11 DE",
+    "marca": "Bosch",
+    "categorie": "Găurire și foraj",
+    "tarife": {"ora": 30, "zi": 100, "saptamana": 500, "luna": 1500},
+    "scurt": "Cel mai mare rotopercutor pe care îl avem, pentru găuri de până la 52 mm în beton.",
+    "descriere": [
+      "Pentru găuri mari și adânci în beton și pentru demolări medii.",
+      "Are 11 kg, așa că lucrează cel mai bine la podea și în partea de jos a pereților."
+    ],
+    "potrivit": ["Găuri mari și adânci în beton", "Treceri de țevi, cu carotă", "Demolări medii"],
+    "sfaturi": ["Folosește burghie și dălți cu prindere SDS-max.", "Ține-l mereu cu ambele mâini, și de mânerul lateral."],
+    "folosire": ["Materiale", "Beton, beton armat, cărămidă, piatră"],
+    "protectie": "Mănuși, ochelari, căști antifonice, mască de praf, bocanci de protecție",
+    "date": {
+      "Greutate": "11,1 kg",
+      "Putere": "1.500 W",
+      "Găurire în beton": "până la 52 mm",
+      "Prindere": "SDS-max",
+      "Găurire în beton, cu carotă": "până la 150 mm",
+      "Energie de percuție": "până la 14,2 J",
+      "Număr de percuții": "1.100–2.250/min",
+      "Turație": "120–250 rot/min"
+    },
+    "date_complete": true,
+    "foto": [
+      ["mari/gbh-11.jpg", ""],
+      ["mari/gbh-11-2.jpg", "Burghiul și mandrina SDS-max"],
+      ["mari/gbh-11-3.jpg", "Carcasa, selectorul și mânerul"]
+    ]
+  },
+  {
+    "id": "foreza-active",
+    "nume": "Foreză de pământ cu roți",
+    "model": "Active",
+    "marca": "Active",
+    "categorie": "Găurire și foraj",
+    "tarife": {"ora": 50, "zi": 250, "saptamana": 1200, "luna": 3000},
+    "scurt": "Foreză pe roată, cu motor pe benzină, pentru multe găuri în pământ.",
+    "descriere": [
+      "Cadrul cu roată duce greutatea și preia răsucirea burghiului. O poate folosi un singur om.",
+      "Este alegerea bună când ai multe găuri de făcut, de exemplu la un gard lung."
+    ],
+    "potrivit": ["Stâlpi de gard și spaliere", "Plantat pomi și viță-de-vie", "Fundații mici pentru foișoare și pergole"],
+    "sfaturi": [
+      "Verifică înainte să nu fie cabluri sau țevi îngropate.",
+      "Forează câte puțin și ridică burghiul, ca să scoți pământul.",
+      "Spune-ne ce diametru de gaură îți trebuie."
+    ],
+    "folosire": ["Materiale", "Pământ, argilă, teren fără pietre mari"],
+    "protectie": "Mănuși, ochelari, căști antifonice, bocanci de protecție",
+    "date": {
+      "Greutate": "43 kg",
+      "Putere": "2,2 kW (3 CP)",
+      "Turație": "170 rot/min",
+      "Motor": "benzină, în 2 timpi",
+      "Capacitate cilindrică": "51,7 cm³",
+      "Rezervor": "1,1 l"
+    },
+    "date_complete": true,
+    "foto": [
+      ["mari/foreza-active.jpg", ""],
+      ["mari/foreza-active-2.jpg", "Motorul și mânerele"],
+      ["mari/foreza-active-3.jpg", "Roata și burghiul"]
+    ]
+  },
+  {
+    "id": "foreza-stihl",
+    "nume": "Foreză de pământ manuală",
+    "model": "Stihl",
+    "marca": "Stihl",
+    "categorie": "Găurire și foraj",
+    "tarife": {"ora": 45, "zi": 200, "saptamana": 1000, "luna": 2500},
+    "scurt": "Foreză manuală ușoară, de 10 kg, pentru găuri în pământ.",
+    "descriere": [
+      "Se cară ușor și ajunge și în locurile înguste, unde foreza pe roată nu încape. O poate folosi un singur om."
+    ],
+    "potrivit": ["Stâlpi de gard și spaliere", "Plantat pomi și viță-de-vie", "Fundații mici pentru foișoare și pergole"],
+    "sfaturi": [
+      "Verifică înainte să nu fie cabluri sau țevi îngropate.",
+      "Forează câte puțin și ridică burghiul, ca să scoți pământul.",
+      "Ține bine mânerele: burghiul se poate bloca în pietre sau rădăcini.",
+      "Spune-ne ce diametru de gaură îți trebuie."
+    ],
+    "folosire": ["Materiale", "Pământ, teren fără pietre mari"],
+    "protectie": "Mănuși, ochelari, căști antifonice, bocanci de protecție",
+    "date": {
+      "Greutate": "10 kg",
+      "Putere": "1,4 kW",
+      "Turație": "200 rot/min",
+      "Motor": "benzină",
+      "Capacitate cilindrică": "36,3 cm³"
+    },
+    "date_complete": true,
+    "foto": [["foreza-stihl.jpg", ""]]
+  },
+  {
+    "id": "mikasa-mtx-70",
+    "nume": "Mai compactor",
+    "model": "Mikasa MTX-70",
+    "marca": "Mikasa",
+    "categorie": "Compactare",
+    "tarife": {"ora": 35, "zi": 150, "saptamana": 750, "luna": 2000},
+    "scurt": "Mai compactor pe benzină, pentru șanțuri și spații înguste.",
+    "descriere": [
+      "Bate pământul de până la 695 de ori pe minut. Talpa îngustă intră în șanțuri, lângă fundații și în jurul stâlpilor, unde placa compactoare nu ajunge."
+    ],
+    "potrivit": ["Șanțuri pentru țevi și cabluri", "Umplutura de lângă fundații", "Colțuri și suprafețe mici"],
+    "sfaturi": [
+      "Compactează în straturi subțiri, nu tot odată.",
+      "Pământul puțin umed se compactează mai bine decât cel uscat."
+    ],
+    "folosire": ["Materiale", "Pământ, argilă, nisip, balast"],
+    "protectie": "Căști antifonice, mănuși, bocanci de protecție",
+    "date": {
+      "Greutate": "75 kg",
+      "Forță de compactare": "14,9 kN",
+      "Talpă": "285 × 340 mm",
+      "Motor": "Subaru ER12, benzină",
+      "Putere": "3,5 CP",
+      "Frecvență": "644–695 lovituri/min",
+      "Cursa tălpii": "50–80 mm",
+      "Rezervor": "3 l",
+      "Consum": "0,5 l/h"
+    },
+    "date_complete": true,
+    "foto": [
+      ["mikasa-mtx-70.jpg", ""],
+      ["mari/mikasa-mtx-70-2.jpg", "Motorul și mânerul"],
+      ["mari/mikasa-mtx-70-3.jpg", "Burduful și talpa"]
+    ]
+  },
+  {
+    "id": "placa-100",
+    "nume": "Placă compactoare 100 kg",
+    "model": "",
+    "marca": "",
+    "categorie": "Compactare",
+    "tarife": {"ora": 25, "zi": 100, "saptamana": 500, "luna": 2000},
+    "scurt": "Placă compactoare de 100 kg pentru pavaje, alei și fundații.",
+    "descriere": [
+      "Vibrează și tasează straturile de pietriș, nisip sau balast înainte de pavaj ori de turnarea betonului.",
+      "Este cea mai grea pe care o avem, potrivită pentru suprafețe mari și straturi mai groase."
+    ],
+    "potrivit": ["Alei, curți și parcări cu pavaj", "Strat de balast sub șapă sau fundație", "Umpluturi de nisip și pietriș"],
+    "sfaturi": [
+      "Întinde materialul în straturi subțiri și treci de mai multe ori.",
+      "Pe pavaj, pune un covor de cauciuc sub placă, ca să nu zgârii pietrele."
+    ],
+    "folosire": ["Materiale", "Nisip, pietriș, balast, pavaj"],
+    "protectie": "Căști antifonice, mănuși, bocanci de protecție",
+    "date": {"Greutate": "100 kg"},
+    "date_complete": false,
+    "foto": [["placa-100.jpg", ""]]
+  },
+  {
+    "id": "placa-90",
+    "nume": "Placă compactoare 90 kg",
+    "model": "",
+    "marca": "",
+    "categorie": "Compactare",
+    "tarife": {"ora": 25, "zi": 100, "saptamana": 500, "luna": 2000},
+    "scurt": "Placă compactoare de 90 kg pentru pavaje, alei și fundații.",
+    "descriere": ["Vibrează și tasează straturile de pietriș, nisip sau balast înainte de pavaj ori de turnarea betonului."],
+    "potrivit": ["Alei, curți și parcări cu pavaj", "Strat de balast sub șapă sau fundație", "Umpluturi de nisip și pietriș"],
+    "sfaturi": [
+      "Întinde materialul în straturi subțiri și treci de mai multe ori.",
+      "Pe pavaj, pune un covor de cauciuc sub placă, ca să nu zgârii pietrele."
+    ],
+    "folosire": ["Materiale", "Nisip, pietriș, balast, pavaj"],
+    "protectie": "Căști antifonice, mănuși, bocanci de protecție",
+    "date": {"Greutate": "90 kg"},
+    "date_complete": false,
+    "foto": [["placa-90.jpg", ""]]
+  },
+  {
+    "id": "placa-80",
+    "nume": "Placă compactoare 80 kg",
+    "model": "Dedra",
+    "marca": "Dedra",
+    "categorie": "Compactare",
+    "tarife": {"ora": 25, "zi": 100, "saptamana": 500, "luna": 2000},
+    "scurt": "Placă compactoare Dedra de 80 kg pentru pavaje și alei.",
+    "descriere": ["Vibrează și tasează straturile de pietriș, nisip sau balast înainte de pavaj ori de turnarea betonului."],
+    "potrivit": ["Alei, curți și parcări cu pavaj", "Strat de balast sub șapă sau fundație", "Umpluturi de nisip și pietriș"],
+    "sfaturi": [
+      "Întinde materialul în straturi subțiri și treci de mai multe ori.",
+      "Pe pavaj, pune un covor de cauciuc sub placă, ca să nu zgârii pietrele."
+    ],
+    "folosire": ["Materiale", "Nisip, pietriș, balast, pavaj"],
+    "protectie": "Căști antifonice, mănuși, bocanci de protecție",
+    "date": {"Greutate": "80 kg"},
+    "date_complete": false,
+    "foto": [["placa-80.jpg", ""]]
+  },
+  {
+    "id": "placa-65",
+    "nume": "Placă compactoare 65 kg",
+    "model": "",
+    "marca": "",
+    "categorie": "Compactare",
+    "tarife": {"ora": 25, "zi": 100, "saptamana": 500, "luna": 2000},
+    "scurt": "Placă compactoare ușoară, de 65 kg, pentru alei și suprafețe mici.",
+    "descriere": [
+      "Vibrează și tasează straturile de pietriș, nisip sau balast înainte de pavaj ori de turnarea betonului.",
+      "Este cea mai ușoară pe care o avem: se transportă și se manevrează mai simplu."
+    ],
+    "potrivit": ["Alei și curți mici", "Strat de balast sub șapă", "Umpluturi de nisip și pietriș"],
+    "sfaturi": [
+      "Întinde materialul în straturi subțiri și treci de mai multe ori.",
+      "Pe pavaj, pune un covor de cauciuc sub placă, ca să nu zgârii pietrele."
+    ],
+    "folosire": ["Materiale", "Nisip, pietriș, balast, pavaj"],
+    "protectie": "Căști antifonice, mănuși, bocanci de protecție",
+    "date": {"Greutate": "65 kg"},
+    "date_complete": false,
+    "foto": [["placa-65.jpg", ""]]
+  },
+  {
+    "id": "kde-280-ew",
+    "nume": "Generator electric",
+    "model": "Kipor KDE 280 EW",
+    "marca": "Kipor",
+    "categorie": "Generatoare și pompe",
+    "tarife": {"ora": 50, "zi": 250, "saptamana": 1250, "luna": 2500},
+    "scurt": "Generator electric Kipor pentru șantier și locuri fără curent.",
+    "descriere": [
+      "Alimentează scule electrice, betoniere, pompe și iluminat acolo unde nu ai priză.",
+      "Spune-ne ce vrei să conectezi și îți confirmăm dacă puterea este potrivită."
+    ],
+    "potrivit": ["Șantiere fără curent", "Pene de curent", "Evenimente în aer liber"],
+    "sfaturi": [
+      "Folosește-l numai afară: gazele de eșapament sunt toxice.",
+      "Oprește-l și lasă-l să se răcească înainte să pui benzină.",
+      "La pornire, motoarele electrice cer mult mai mult curent decât în timpul lucrului."
+    ],
+    "folosire": ["Alimentează", "Scule electrice, betoniere, pompe, iluminat"],
+    "protectie": "Căști antifonice, mănuși",
+    "date": {},
+    "date_complete": false,
+    "foto": [["kde-280-ew.jpg", ""]]
+  },
+  {
+    "id": "kge-12e",
+    "nume": "Generator electric",
+    "model": "Kipor KGE12E",
+    "marca": "Kipor",
+    "categorie": "Generatoare și pompe",
+    "tarife": {"ora": 35, "zi": 150, "saptamana": 750, "luna": 2000},
+    "scurt": "Generator pe benzină de 9,5 kVA, cu pornire electrică.",
+    "descriere": [
+      "Poate alimenta mai multe scule odată: betonieră, ciocan demolator, iluminat.",
+      "Cu rezervorul plin, de 25 l, lucrează aproximativ 5 ore."
+    ],
+    "potrivit": ["Șantiere fără curent", "Pene de curent", "Evenimente în aer liber"],
+    "sfaturi": [
+      "Folosește-l numai afară: gazele de eșapament sunt toxice.",
+      "Oprește-l și lasă-l să se răcească înainte să pui benzină.",
+      "La pornire, motoarele electrice cer mult mai mult curent decât în timpul lucrului."
+    ],
+    "folosire": ["Alimentează", "Scule electrice, betoniere, pompe, iluminat"],
+    "protectie": "Căști antifonice, mănuși",
+    "date": {
+      "Greutate": "161 kg",
+      "Putere maximă": "9,5 kVA",
+      "Autonomie": "5 h",
+      "Dimensiuni": "910 × 600 × 760 mm",
+      "Putere nominală": "8,5 kVA",
+      "Tensiune": "230 V",
+      "Motor": "Kipor KG690 OHV, benzină",
+      "Pornire": "electrică",
+      "Turație": "3.000 rot/min",
+      "Rezervor": "25 l"
+    },
+    "date_complete": true,
+    "foto": [
+      ["mari/kge-12e.jpg", ""],
+      ["mari/kge-12e-2.jpg", "Panoul cu prize"],
+      ["mari/kge-12e-3.jpg", "Rezervorul și panoul"]
+    ]
+  },
+  {
+    "id": "kge-6500x",
+    "nume": "Generator electric",
+    "model": "Kipor KGE6500X",
+    "marca": "Kipor",
+    "categorie": "Generatoare și pompe",
+    "tarife": {"ora": 25, "zi": 100, "saptamana": 500, "luna": 1500},
+    "scurt": "Generator pe benzină de 5,5 kVA, cu autonomie de 10 ore.",
+    "descriere": [
+      "Bun pentru o zi întreagă de lucru cu scule electrice obișnuite și iluminat.",
+      "Cu rezervorul plin, de 30 l, lucrează aproximativ 10 ore."
+    ],
+    "potrivit": ["Șantiere fără curent", "Pene de curent", "Evenimente în aer liber"],
+    "sfaturi": [
+      "Folosește-l numai afară: gazele de eșapament sunt toxice.",
+      "Oprește-l și lasă-l să se răcească înainte să pui benzină.",
+      "La pornire, motoarele electrice cer mult mai mult curent decât în timpul lucrului."
+    ],
+    "folosire": ["Alimentează", "Scule electrice, betoniere, pompe, iluminat"],
+    "protectie": "Căști antifonice, mănuși",
+    "date": {
+      "Greutate": "83 kg",
+      "Putere maximă": "5,5 kVA",
+      "Autonomie": "10 h",
+      "Dimensiuni": "675 × 520 × 540 mm",
+      "Putere nominală": "5 kVA",
+      "Tensiune": "230 V",
+      "Motor": "Kipor KG390GX OHV, benzină",
+      "Capacitate cilindrică": "389 cm³",
+      "Pornire": "manuală",
+      "Turație": "3.000 rot/min",
+      "Rezervor": "30 l"
+    },
+    "date_complete": true,
+    "foto": [
+      ["mari/kge-6500x.jpg", ""],
+      ["mari/kge-6500x-2.jpg", "Panoul cu prize"],
+      ["mari/kge-6500x-3.jpg", "Motorul și demarorul"]
+    ]
+  },
+  {
+    "id": "lift-geda",
+    "nume": "Lift de materiale",
+    "model": "GEDA",
+    "marca": "GEDA",
+    "categorie": "Ridicare, sudură și vopsit",
+    "tarife": {"zi": 200, "saptamana": 1000, "luna": 3000},
+    "scurt": "Lift înclinat pentru urcat materiale la etaj și pe acoperiș.",
+    "descriere": [
+      "Urcă țigle, saci, plăci și scule pe o șină rezemată de clădire, fără cărat pe scară.",
+      "Este doar pentru materiale. Transportul persoanelor este interzis."
+    ],
+    "potrivit": ["Acoperișuri și mansarde", "Renovări la etaj", "Montaj de panouri solare"],
+    "sfaturi": ["Ține liberă zona de sub lift cât timp lucrează.", "Măsoară înălțimea până la streașină înainte să ne suni."],
+    "folosire": ["Urcă", "Țigle, saci, plăci, cărămidă, scule"],
+    "protectie": "Cască, mănuși, bocanci de protecție",
+    "date": {"Sarcină maximă": "250 kg", "Viteză de ridicare": "30 m/min", "Putere": "1,3 kW", "Alimentare": "230 V"},
+    "model_din_foto": "GEDA Lift 250 Comfort",
+    "date_complete": false,
+    "foto": [
+      ["mari/lift-geda.jpg", ""],
+      ["mari/lift-geda-2.jpg", "Platforma de încărcare"],
+      ["mari/lift-geda-3.jpg", "Troliul și picioarele"]
+    ]
+  },
+  {
+    "id": "taietor-beton",
+    "nume": "Tăietor de beton",
+    "model": "",
+    "marca": "",
+    "categorie": "Betoane",
+    "tarife": {"ora": 45, "zi": 150, "saptamana": 750, "luna": 2000},
+    "scurt": "Mașină de tăiat beton și asfalt, cu disc diamantat.",
+    "descriere": ["Taie drept în plăci de beton, șape și asfalt. Se împinge pe roți, de-a lungul liniei trasate."],
+    "potrivit": ["Rosturi în șape și platforme", "Șanțuri în beton și asfalt", "Reparații de drumuri și trotuare"],
+    "sfaturi": [
+      "Trasează linia înainte să începi.",
+      "Taie în mai multe treceri, din ce în ce mai adânc.",
+      "Ține apa pornită: răcește discul și reduce praful."
+    ],
+    "folosire": ["Materiale", "Beton, șapă, asfalt"],
+    "protectie": "Mănuși, ochelari, căști antifonice, bocanci de protecție",
+    "date": {},
+    "date_complete": false,
+    "foto": [["taietor-beton.jpg", ""]]
+  },
+  {
+    "id": "aparat-sudura",
+    "nume": "Aparat de sudură",
+    "model": "Telwin",
+    "marca": "Telwin",
+    "categorie": "Ridicare, sudură și vopsit",
+    "tarife": {"ora": 15, "zi": 70, "saptamana": 350, "luna": 1000},
+    "scurt": "Aparat de sudură Telwin pentru confecții metalice și reparații.",
+    "descriere": ["Pentru porți, garduri, balustrade, structuri metalice și reparații."],
+    "potrivit": ["Porți, garduri și balustrade", "Structuri metalice", "Reparații"],
+    "sfaturi": [
+      "Curăță rugina și vopseaua din zona sudată.",
+      "Ține materialele inflamabile departe.",
+      "Lucrează într-un loc aerisit."
+    ],
+    "folosire": ["Materiale", "Oțel și alte metale"],
+    "protectie": "Mască de sudură, mănuși de sudură, haine groase, bocanci",
+    "date": {
+      "Curent maxim": "230 A",
+      "Procedee": "MIG-MAG, electrod (MMA), TIG",
+      "Alimentare": "400 V, trifazat",
+      "Dimensiuni": "620 × 260 × 490 mm"
+    },
+    "model_din_foto": "Telwin Electromig 220 Synergic",
+    "date_complete": false,
+    "foto": [["aparat-sudura.jpg", ""]]
+  },
+  {
+    "id": "vibrator-beton",
+    "nume": "Vibrator de beton",
+    "model": "Dingo",
+    "marca": "Dingo",
+    "categorie": "Betoane",
+    "tarife": {"ora": 30, "zi": 100, "saptamana": 500, "luna": 1000},
+    "scurt": "Vibrator electric care scoate aerul din betonul proaspăt.",
+    "descriere": ["Scoate bulele de aer din betonul turnat în cofraje. Betonul iese mai dens și mai rezistent."],
+    "potrivit": ["Stâlpi și grinzi", "Fundații și ziduri de sprijin", "Plăci și planșee"],
+    "sfaturi": [
+      "Introdu lancea repede și scoate-o încet.",
+      "Oprește-te când nu mai ies bule de aer.",
+      "Nu lăsa lancea să meargă în gol, în afara betonului."
+    ],
+    "folosire": ["Materiale", "Beton proaspăt"],
+    "protectie": "Mănuși, ochelari, căști antifonice, cizme de cauciuc",
+    "date": {"Greutate motor": "5,8 kg", "Putere": "2.300 W", "Alimentare": "230 V"},
+    "date_complete": true,
+    "foto": [
+      ["mari/vibrator-beton.jpg", ""],
+      ["mari/vibrator-beton-2.jpg", "Motorul electric"],
+      ["mari/vibrator-beton-3.jpg", "Lancea vibratoare"]
+    ]
+  },
+  {
+    "id": "rigla-vibranta",
+    "nume": "Riglă vibrantă 2,50 m",
+    "model": "Masalta",
+    "marca": "Masalta",
+    "categorie": "Betoane",
+    "tarife": {"ora": 30, "zi": 100, "saptamana": 500, "luna": 1000},
+    "scurt": "Riglă vibrantă de 2,50 m pentru nivelat beton proaspăt.",
+    "descriere": [
+      "Nivelează și compactează betonul în aceeași trecere. Cu o lamă de 2,50 m termini repede platforme, alei și pardoseli."
+    ],
+    "potrivit": ["Pardoseli și platforme din beton", "Alei și terase", "Șape"],
+    "sfaturi": ["Întinde betonul aproape la cotă înainte de trecere.", "Trage rigla încet și constant."],
+    "folosire": ["Materiale", "Beton proaspăt, șapă"],
+    "protectie": "Mănuși, căști antifonice, cizme de cauciuc",
+    "date": {"Lungime": "2,50 m", "Motor": "benzină"},
+    "date_complete": false,
+    "foto": [
+      ["mari/rigla-vibranta.jpg", ""],
+      ["mari/rigla-vibranta-2.jpg", "Motorul"],
+      ["mari/rigla-vibranta-3.jpg", "Prinderea lamei"]
+    ]
+  },
+  {
+    "id": "slefuitor-beton",
+    "nume": "Șlefuitor de beton",
+    "model": "",
+    "marca": "",
+    "categorie": "Betoane",
+    "tarife": {"ora": 45, "zi": 250, "saptamana": 1250, "luna": 2500},
+    "scurt": "Mașină cu palete pentru finisat și netezit pardoseli din beton.",
+    "descriere": [
+      "Este cunoscută și ca „elicopter”. Paletele netezesc betonul proaspăt după ce a început să se întărească.",
+      "Rezultatul este o pardoseală netedă pentru garaje, hale și terase."
+    ],
+    "potrivit": ["Garaje și hale", "Terase și platforme", "Pardoseli industriale"],
+    "sfaturi": [
+      "Începe când poți călca pe beton și lași doar o urmă de câțiva milimetri.",
+      "Treci de mai multe ori, cu paletele din ce în ce mai înclinate."
+    ],
+    "folosire": ["Materiale", "Beton proaspăt, început de priză"],
+    "protectie": "Căști antifonice, mănuși, bocanci de protecție",
+    "date": {},
+    "date_complete": false,
+    "foto": [
+      ["mari/slefuitor-beton.jpg", ""],
+      ["mari/slefuitor-beton-2.jpg", "Motorul"],
+      ["mari/slefuitor-beton-3.jpg", "Paletele și cadrul de protecție"],
+      ["mari/slefuitor-beton-4.jpg", "Mânerul"]
+    ]
+  },
+  {
+    "id": "motopompa",
+    "nume": "Motopompă",
+    "model": "Kipor",
+    "marca": "Kipor",
+    "categorie": "Generatoare și pompe",
+    "tarife": {"ora": 15, "zi": 50, "saptamana": 250, "luna": 750},
+    "scurt": "Motopompă Kipor pentru evacuat și mutat apă, fără curent electric.",
+    "descriere": ["Scoate apa din subsoluri, gropi de fundație și bazine sau o mută pentru irigat."],
+    "potrivit": ["Subsoluri și gropi inundate", "Golirea bazinelor", "Irigat"],
+    "sfaturi": [
+      "Umple corpul pompei cu apă înainte de pornire.",
+      "Pune filtru pe furtunul de aspirație, ca să nu tragă pietre.",
+      "Folosește-o numai afară: gazele de eșapament sunt toxice."
+    ],
+    "folosire": ["Pentru", "Apă curată sau puțin murdară"],
+    "protectie": "Căști antifonice, mănuși, cizme de cauciuc",
+    "date": {},
+    "date_complete": false,
+    "foto": [["motopompa.jpg", ""], ["mari/motopompa-2.jpg", "Motorul și demarorul"]]
+  },
+  {
+    "id": "circular",
+    "nume": "Circular",
+    "model": "",
+    "marca": "",
+    "categorie": "Tăiere și șlefuire",
+    "tarife": {"ora": 30, "zi": 100, "saptamana": 500, "luna": 1000},
+    "scurt": "Circular cu disc diamantat, pentru tăieri drepte în gresie, piatră și beton.",
+    "descriere": [
+      "Taie drept și curat plăci de gresie, marmură, piatră și beton. Discul se răcește cu apă, deci faci mult mai puțin praf."
+    ],
+    "potrivit": ["Gresie și faianță", "Glafuri și trepte din piatră", "Dale și borduri"],
+    "sfaturi": [
+      "Taie cu apă: discul ține mai mult și nu faci praf.",
+      "Nu forța discul.",
+      "Folosește o priză cu protecție diferențială."
+    ],
+    "folosire": ["Materiale", "Gresie, marmură, piatră, beton"],
+    "protectie": "Ochelari, căști antifonice, mănuși, mască de praf",
+    "date": {},
+    "date_complete": false,
+    "foto": [["mari/circular.jpg", ""], ["mari/circular-2.jpg", "Discul diamantat"], ["mari/circular-3.jpg", "Mânerul"]]
+  },
+  {
+    "id": "betoniera",
+    "nume": "Betonieră 160 litri",
+    "model": "",
+    "marca": "",
+    "categorie": "Betoane",
+    "tarife": {"ora": 15, "zi": 60, "saptamana": 300, "luna": 900},
+    "scurt": "Betonieră de 160 de litri pentru beton, mortar și tencuială.",
+    "descriere": [
+      "Amestecă uniform beton și mortar pentru fundații mici, alei, ziduri și tencuieli. Are roți, așa că se mută ușor pe șantier."
+    ],
+    "potrivit": ["Fundații mici și stâlpi de gard", "Alei și platforme", "Zidărie și tencuieli"],
+    "sfaturi": [
+      "Pune întâi o parte din apă, apoi pietrișul, cimentul și nisipul.",
+      "Nu umple cuva până sus.",
+      "Spal-o imediat după lucru, înainte să se întărească betonul."
+    ],
+    "folosire": ["Materiale", "Beton, mortar, tencuială"],
+    "protectie": "Mănuși, ochelari, mască de praf, cizme de cauciuc",
+    "date": {"Capacitate": "160 l"},
+    "date_complete": false,
+    "foto": [
+      ["mari/betoniera.jpg", ""],
+      ["mari/betoniera-2.jpg", "Cuva betonierei"],
+      ["mari/betoniera-3.jpg", "Roata de basculare și motorul"]
+    ]
+  },
+  {
+    "id": "foarfeca-gard-viu",
+    "nume": "Foarfecă pentru gard viu",
+    "model": "",
+    "marca": "",
+    "categorie": "Grădină",
+    "tarife": {"ora": 10, "zi": 30, "saptamana": 130, "luna": 300},
+    "scurt": "Foarfecă pentru tuns garduri vii, tufe și arbuști.",
+    "descriere": ["Taie drept și curat. Lama lungă te ajută să termini repede și să păstrezi linia gardului."],
+    "potrivit": ["Garduri vii", "Tufe și arbuști decorativi", "Crengi subțiri"],
+    "sfaturi": [
+      "Tunde întâi lateralele, de jos în sus, apoi partea de sus.",
+      "Verifică să nu fie sârmă sau cuiburi în gard."
+    ],
+    "folosire": ["Pentru", "Garduri vii, tufe, crengi subțiri"],
+    "protectie": "Mănuși, ochelari, căști antifonice",
+    "date": {},
+    "date_complete": false,
+    "foto": [
+      ["mari/foarfeca-gard-viu.jpg", ""],
+      ["mari/foarfeca-gard-viu-2.jpg", "Lama"],
+      ["mari/foarfeca-gard-viu-3.jpg", "Mânerele"]
+    ]
+  },
+  {
+    "id": "drujba",
+    "nume": "Drujbă",
+    "model": "Husqvarna 270",
+    "marca": "Husqvarna",
+    "categorie": "Grădină",
+    "tarife": {"ora": 20, "zi": 80, "saptamana": 400, "luna": 800},
+    "scurt": "Drujbă Husqvarna pentru tăiat lemne și copaci.",
+    "descriere": ["Pentru lemn de foc, doborât copaci și curățat crengi. Merge pe benzină, deci lucrezi oriunde."],
+    "potrivit": ["Lemn de foc", "Doborât și curățat copaci", "Grinzi și bușteni"],
+    "sfaturi": [
+      "Verifică lanțul și uleiul înainte să începi.",
+      "Nu tăia deasupra umerilor și nici de pe scară.",
+      "Nu atinge lemnul cu vârful lamei: drujba poate sări înapoi."
+    ],
+    "folosire": ["Materiale", "Lemn"],
+    "protectie": "Cască cu vizieră, căști antifonice, mănuși, pantaloni antităiere, bocanci",
+    "date": {},
+    "date_complete": false,
+    "foto": [
+      ["mari/drujba.jpg", ""],
+      ["mari/drujba-2.jpg", "Motorul și frâna de lanț"],
+      ["mari/drujba-3.jpg", "Lama și lanțul"]
+    ]
+  },
+  {
+    "id": "circular-mana",
+    "nume": "Circular de mână",
+    "model": "",
+    "marca": "",
+    "categorie": "Tăiere și șlefuire",
+    "tarife": {"ora": 10, "zi": 40, "saptamana": 150, "luna": 300},
+    "scurt": "Circular de mână pentru tăieri drepte în lemn.",
+    "descriere": ["Taie repede scânduri, grinzi, OSB și placaj. Talpa se înclină pentru tăieri oblice."],
+    "potrivit": ["Scânduri și grinzi", "OSB, placaj și PAL", "Acoperișuri și terase din lemn"],
+    "sfaturi": ["Fixează bine piesa înainte să tai.", "Reglează adâncimea astfel încât discul să treacă puțin de lemn."],
+    "folosire": ["Materiale", "Lemn, OSB, placaj, PAL"],
+    "protectie": "Ochelari, căști antifonice, mască de praf",
+    "date": {
+      "Greutate": "4,2 kg",
+      "Putere": "1.400 W",
+      "Disc": "190 mm",
+      "Adâncime de tăiere": "70 mm la 90°, 50 mm la 45°",
+      "Turație în gol": "5.500 rot/min"
+    },
+    "model_din_foto": "Bosch GKS 190",
+    "date_complete": false,
+    "foto": [
+      ["mari/circular-mana.jpg", ""],
+      ["mari/circular-mana-2.jpg", "Discul și apărătoarea"],
+      ["mari/circular-mana-3.jpg", "Mânerul și motorul"]
+    ]
+  },
+  {
+    "id": "pistol-vopsit",
+    "nume": "Pistol de vopsit",
+    "model": "",
+    "marca": "",
+    "categorie": "Ridicare, sudură și vopsit",
+    "tarife": {"ora": 5, "zi": 30, "saptamana": 100, "luna": 250},
+    "scurt": "Pistol electric pentru vopsit garduri, uși, mobilă și pereți.",
+    "descriere": [
+      "Pulverizează vopseaua uniform, fără urme de pensulă. Termini mai repede, mai ales la garduri, grilaje și suprafețe cu multe colțuri."
+    ],
+    "potrivit": ["Garduri și grilaje", "Uși, ferestre și mobilă", "Pereți și fațade mici"],
+    "sfaturi": [
+      "Diluează vopseaua după indicațiile de pe cutie.",
+      "Acoperă tot ce nu vrei să vopsești.",
+      "Curăță pistolul imediat după lucru."
+    ],
+    "folosire": ["Pentru", "Vopsele, lacuri și baițuri"],
+    "protectie": "Mască cu filtru, ochelari, mănuși, combinezon",
+    "date": {},
+    "date_complete": false,
+    "foto": [
+      ["mari/pistol-vopsit.jpg", ""],
+      ["mari/pistol-vopsit-2.jpg", "Duza și butonul de reglaj"],
+      ["mari/pistol-vopsit-3.jpg", "Recipientul pentru vopsea"]
+    ]
+  },
+  {
+    "id": "polizor",
+    "nume": "Polizor unghiular",
+    "model": "",
+    "marca": "",
+    "categorie": "Tăiere și șlefuire",
+    "tarife": {"ora": 15, "zi": 50, "saptamana": 200, "luna": 400},
+    "scurt": "Polizor unghiular pentru tăiat și șlefuit metal, piatră și beton.",
+    "descriere": ["Cu discul potrivit, taie fier, țevi, gresie și piatră sau curăță suduri și rugină."],
+    "potrivit": ["Tăiat fier-beton, țevi și profile", "Curățat suduri și rugină", "Tăiat gresie și piatră"],
+    "sfaturi": [
+      "Alege discul după material: pentru metal sau pentru piatră.",
+      "Nu scoate apărătoarea.",
+      "Ține scânteile departe de materiale inflamabile."
+    ],
+    "folosire": ["Materiale", "Metal, piatră, beton, gresie"],
+    "protectie": "Vizieră sau ochelari, mănuși, căști antifonice",
+    "date": {
+      "Greutate": "2,3 kg, cu acumulator",
+      "Disc": "125 mm",
+      "Alimentare": "acumulator 18 V",
+      "Turație în gol": "10.000 rot/min"
+    },
+    "model_din_foto": "Bosch GWS 18-125 V-LI",
+    "date_complete": false,
+    "foto": [
+      ["mari/polizor.jpg", ""],
+      ["mari/polizor-2.jpg", "Discul și apărătoarea"],
+      ["mari/polizor-3.jpg", "Mânerul și acumulatorul"]
+    ]
+  }
+]
