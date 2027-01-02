@@ -105,7 +105,7 @@ def card_consumabil(c, rad='', titlu='h3'):
     optiuni = ''.join(f'<option value="{e(v)}" data-pret="{"" if p is None else p}">{e(v)}</option>' for v, p in c['variante'].items())
     preturi = ''.join(f'<li>{e(v)}: {pret_ro(p)}</li>' for v, p in c['variante'].items())
     return f'''<li class="consumabil" data-cons="{c['id']}"{'' if rad else f' id="{c["id"]}"'}>
-<div class="poza"><img src="{rad}foto/consumabile/{c['id']}.svg" alt="" width="200" height="200" loading="lazy"></div>
+<div class="poza"><img src="{rad}foto/consumabile/{c['id']}.jpg" alt="" width="200" height="200" loading="lazy"></div>
 <{titlu}>{e(c['nume'])}</{titlu}><p class="mic">{e(c['text'])}</p>
 <noscript><ul>{preturi}</ul></noscript>
 <div class="doar-js alege"><label><span class="ascuns">Variantă: {e(c['nume'])}</span><select>{optiuni}</select></label>
@@ -120,7 +120,7 @@ def pagina_consumabile(categorii):
     grupuri = {}
     for c in CONSUMABILE:
         grupuri.setdefault(c['grup'], []).append(c)
-    avertisment = '<p class="provizoriu"><strong>Secțiune în pregătire.</strong> Produsele de mai jos sunt exemple, iar desenele sunt ilustrative.</p>\n' if CONSUMABILE_PROVIZORII else ''
+    avertisment = '<p class="provizoriu"><strong>Secțiune în pregătire.</strong> Produsele de mai jos sunt exemple, iar imaginile sunt ilustrative, unele generate cu AI.</p>\n' if CONSUMABILE_PROVIZORII else ''
     sectiuni = '\n'.join(f'<section id="{slug(g)}"><h2>{e(g)}</h2><ul class="grila consumabile">\n' + '\n'.join(card_consumabil(c) for c in l) + '\n</ul></section>' for g, l in grupuri.items())
     continut = f'''<main class="lat text-larg" id="continut">
 <h1>Consumabile pentru utilaje</h1>
@@ -175,7 +175,7 @@ def cadru(rad, titlu_pagina, descriere, continut, categorii, activ='', mesaj='',
   <div><h2>Informații</h2><ul><li><a href="{acasa}#cum">Cum închiriezi</a></li><li><a href="{acasa}#intrebari">Întrebări frecvente</a></li><li><a href="{acasa}#recenzii">Recenzii</a></li><li><a href="{rad}consumabile.html">Consumabile</a></li><li class="doar-js"><a href="{acasa}#lista">Lista mea</a></li>{f'<li><a href="{rad}cont.html">Contul meu</a></li>' if CONT_LA_VEDERE else ''}<li><a href="{rad}confidentialitate.html">Confidențialitate</a></li></ul></div>
   <div><h2>Contact</h2><ul><li>{SUNA}</li><li>Strada 9 Mai nr. 3, Alba Iulia, 510033</li><li><a href="{HARTA}" target="_blank" rel="noopener">Vezi pe hartă</a></li></ul></div>
   <div><h2>Program</h2><ul><li>Luni–Vineri: 08:00–20:00</li><li>Weekend: închis</li></ul></div>
-</div><div class="drepturi"><div class="lat">© Alba Utilaje, Alba Iulia. Imaginile cu utilajele în lucru sunt ilustrative, generate cu AI.</div></div></footer>
+</div><div class="drepturi"><div class="lat">© Alba Utilaje, Alba Iulia. Imaginile cu utilajele în lucru și cu consumabilele sunt ilustrative, generate sau editate cu AI.</div></div></footer>
 <a class="ajutor" href="https://wa.me/{TEL}{mesaj}" target="_blank" rel="noopener" aria-label="Scrie-ne pe WhatsApp" title="Scrie-ne pe WhatsApp">{WHATSAPP}</a>
 <div id="anunt" role="status" aria-live="polite"></div>
 <script src="{rad}js/site.js"></script>
@@ -232,7 +232,7 @@ def prima_pagina(utilaje, avantaj):
 <p class="toate"><a class="btn" href="#utilaje">Vezi toate utilajele</a></p>
 </div></section>
 <section class="lat pe-prima" aria-labelledby="consumabile"><div class="cap"><h2 id="consumabile">Consumabile pentru utilaje</h2><a class="btn" href="consumabile.html">Vezi toate</a></div>
-<ul>{''.join(f'<li><a href="consumabile.html#{c["id"]}"><img src="foto/consumabile/{c["id"]}.svg" alt="" width="200" height="200" loading="lazy">{e(c["nume"])}</a></li>' for c in CONSUMABILE if c['id'] in a['consumabile'])}</ul></section>
+<ul>{''.join(f'<li><a href="consumabile.html#{c["id"]}"><img src="foto/consumabile/{c["id"]}.jpg" alt="" width="200" height="200" loading="lazy">{e(c["nume"])}</a></li>' for c in CONSUMABILE if c['id'] in a['consumabile'])}</ul></section>
 <script type="application/json" id="date-consumabile">{json.dumps({c['id']: [c['nume'], c['variante']] for c in CONSUMABILE}, ensure_ascii=False).replace('<', chr(92) + 'u003c')}</script>
 <section class="lat aplicatie" aria-labelledby="aplicatie">
 <div class="spune"><h2 id="aplicatie"><small>În curând</small>Aplicația Alba Utilaje</h2><p>Utilajele potrivite, direct pe telefonul tău.</p><p class="sisteme"><span>Android</span><span>iPhone</span></p></div>
