@@ -220,3 +220,4 @@ dl.date{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px;ma
 @media(max-width:1150px){.fisa{gap:28px 40px}.galerie{grid-template-columns:84px minmax(0,1fr);gap:14px}.doua{flex-wrap:wrap}}
 @media(max-width:900px){.fisa{grid-template-columns:minmax(0,1fr)}.galerie{position:static;grid-template-columns:minmax(0,1fr)}.mare{order:-1}.mare img{max-height:70vh}.mini{display:flex}.mini a{flex:0 1 76px;min-width:0}.coloane,dl.date{grid-template-columns:minmax(0,1fr)}.sectiuni{margin-top:36px}}
 @media(max-width:480px){.scurt{font-size:18px}.bula{width:100%;border-radius:30px}.bula strong{display:inline;font-size:24px}.alte-tarife{width:100%}.bara-total{border-radius:28px;padding:18px 20px}.bara-total .btn{width:100%}}
+#salvarea:not(:empty){margin-top:16px;padding:12px 16px;border-radius:14px;background:#e3f2e6;color:#14532d;font-weight:500}

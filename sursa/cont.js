@@ -54,13 +54,17 @@ const duComenzile = () => duce ||= (async () => {
   await null; // altfel „finally” s-ar termina înainte ca „duce” să primească valoarea
   try {
     const citeste = () => JSON.parse(localStorage.getItem('comenzi-noi') || '[]');
-    for (const { client, nr, ...c } of citeste()) {
-      if (client !== auth.currentUser?.uid) continue;
-      const u = auth.currentUser, loc = doc(bd, 'comenzi', nr);
-      await setDoc(loc, { telefon: '', ...c, client, nume: u.displayName || u.email, email: u.email, stare: 'trimisa', creat: serverTimestamp() }).catch(async er => { if (!(await getDoc(loc)).exists()) throw er; });
-      localStorage.setItem('comenzi-noi', JSON.stringify(citeste().filter(x => x.nr !== nr)));
+    // O comandă care nu se poate salva nu le oprește pe celelalte
+    const incercate = new Set();
+    for (let x; x = citeste().find(x => x.client === auth.currentUser?.uid && !incercate.has(x.nr));) {
+      const { client, nr, ...c } = x, u = auth.currentUser, loc = doc(bd, 'comenzi', nr);
+      incercate.add(nr);
+      try {
+        await setDoc(loc, { telefon: '', ...c, client, nume: u.displayName || u.email, email: u.email, stare: 'trimisa', creat: serverTimestamp() }).catch(async er => { if (!(await getDoc(loc)).exists()) throw er; });
+        localStorage.setItem('comenzi-noi', JSON.stringify(citeste().filter(x => x.nr !== nr)));
+      } catch (er) { console.warn(er.code || er); }
     }
-  } finally { duce = null; }
+  } finally { duce = null; dispatchEvent(new Event('comenzi-duse')); }
 })();
 window.duComenzile = () => duComenzile().catch(er => console.warn(er.code || er));
 
@@ -69,7 +73,7 @@ async function comenzi() {
   const a = ++cererea, [de, pana] = interval($('#perioada').value), text = $('#stare-comenzi'), l = $('#comenzi');
   text.textContent = 'Se încarcă…'; l.innerHTML = '';
   try {
-    await duComenzile();
+    await window.duComenzile();
     const r = await getDocs(query(collection(bd, 'comenzi'), where('client', '==', utilizator.uid)));
     if (a !== cererea) return;
     const ale = r.docs.map(x => ({ nr: x.id, c: x.data() })).filter(x => x.c.creat >= de && x.c.creat < pana).sort((x, y) => y.c.creat.toMillis() - x.c.creat.toMillis());

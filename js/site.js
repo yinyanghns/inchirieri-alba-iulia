@@ -43,17 +43,28 @@ const dinCont = cheie => { try { return localStorage.getItem(cheie) || ''; } cat
 function noteazaComanda(client, utilaje) {
   const c = { client, utilaje: utilaje.map(u => ({ id: u.id, titlu: u.titlu, cost: cost(u, lista.zile) })), zile: lista.zile, data: dataBuna() };
   c.total = c.utilaje.reduce((s, u) => s + u.cost, 0);
+  c.telefon = $('#telefon').value.trim();
+  // Două apăsări la rând înseamnă aceeași comandă; mai târziu, aceeași listă este o comandă nouă
   const semnatura = JSON.stringify(c), ultima = JSON.parse(dinCont('ultima-comanda') || '{}');
-  if (ultima.semnatura === semnatura && Date.now() - ultima.cand < 36e5) return ultima.nr;
+  if (ultima.semnatura === semnatura && Date.now() - ultima.cand < 6e4) return ultima.nr;
   const acum = new Date(), litere = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const nr = azi().slice(2).replaceAll('-', '') + '-' + [...crypto.getRandomValues(new Uint8Array(5))].map(x => litere[x % 32]).join('');
   try {
-    localStorage.setItem('comenzi-noi', JSON.stringify([...JSON.parse(dinCont('comenzi-noi') || '[]'), { ...c, nr, telefon: $('#telefon').value.trim() }]));
+    localStorage.setItem('comenzi-noi', JSON.stringify([...JSON.parse(dinCont('comenzi-noi') || '[]'), { ...c, nr }]));
     localStorage.setItem('ultima-comanda', JSON.stringify({ semnatura, nr, cand: +acum }));
   } catch (e) { return ''; }
+  arataSalvarea(nr);
   window.duComenzile?.();
   return nr;
 }
+let nrAratat = '';
+function arataSalvarea(nr, gata) {
+  nrAratat = nr;
+  const a = $('#salvarea'); if (!a || !nr) return;
+  const asteapta = JSON.parse(dinCont('comenzi-noi') || '[]').some(x => x.nr === nr);
+  a.textContent = !asteapta ? `Comanda ${nr} este salvată în contul tău.` : gata ? `Comanda ${nr} nu s-a salvat încă în cont. Încercăm din nou când revii pe site. Trimite-o pe WhatsApp, ca să o primim sigur.` : `Se salvează comanda ${nr}…`;
+}
+addEventListener('comenzi-duse', () => arataSalvarea(nrAratat, true));
 function incarcaContul() {
   if ($('#js-cont')) return;
   ['firebase', 'cont'].forEach(n => { const s = document.createElement('script'); s.src = RAD + 'js/' + n + '.js'; s.async = false; s.id = 'js-' + n; document.body.append(s); });
@@ -260,6 +271,7 @@ ${c ? '' : '<p class="intro">Utilaje pentru construcții, renovări și grădin�
       incarcaContul();
       $('.rezerva .total').insertAdjacentHTML('beforebegin', '<div class="tel-c"><label for="telefon">Telefonul tău</label><input id="telefon" type="tel" autocomplete="tel" maxlength="30"></div>');
       $('.rezerva .mic').textContent += ' O găsești și în contul tău, la „Comenzile mele”.';
+      $('.rezerva .butoane').insertAdjacentHTML('afterend', '<p id="salvarea" role="status"></p>');
       $('#trimite').addEventListener('click', e => {
         re();
         const nr = noteazaComanda(idClient, l);
