@@ -90,6 +90,23 @@ footer h2{font-size:18px;margin-bottom:8px}footer ul{list-style:none;margin:0;pa
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 .in-lista .ajutor{display:none}
+/* Contul meu: butonul din antet și pagina */
+.cont-btn{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:500;white-space:nowrap}
+.cont-btn i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;font-style:normal;font-weight:700;font-size:19px}.cont-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.fara-js .cont-btn{display:none}
+.cont [hidden]{display:none}
+.cont-cutie{max-width:460px;margin:24px auto 0}.cont h1{text-align:center;margin-bottom:22px}
+.file{display:grid;grid-template-columns:1fr 1fr;background:var(--gri);border-radius:99px;padding:5px;margin-bottom:22px}.file a{padding:11px;text-align:center;text-decoration:none;border-radius:99px;font-weight:500}.file [aria-current]{background:var(--negru);color:#fff}
+.cont fieldset{border:0;margin:0;padding:0;min-width:0}.cont fieldset:disabled .btn,.cont fieldset:disabled .google{opacity:.5;cursor:default}
+.google{display:flex;justify-content:center;align-items:center;gap:12px;width:100%;min-height:52px;border:1px solid #8d8780;border-radius:99px;background:#fff;color:inherit;font:inherit;font-weight:500;cursor:pointer}.google svg{width:22px;height:22px}.google:hover{background:var(--gri)}
+.sau{display:flex;align-items:center;gap:14px;margin:20px 0;color:var(--stins)}.sau::before,.sau::after{content:"";flex:1;border-top:1px solid var(--linie)}
+.cont form{display:grid;gap:16px}.cont label{display:block;font-weight:500}.cont label small{display:block;margin-top:4px;color:var(--stins);font-weight:400}
+.cutie{position:relative;display:block;margin-top:6px}.cutie input{width:100%;min-height:52px;border:1px solid #8d8780;border-radius:14px;padding:0 16px;font:inherit;font-weight:400;background:#fff;color:inherit}.cutie:has(.ochi) input{padding-right:92px}
+.ochi{position:absolute;right:4px;top:4px;height:44px;padding:0 14px;border:0;background:none;color:inherit;font:inherit;font-size:15px;text-decoration:underline;cursor:pointer}
+.cont .link{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:10px 0}.cont form p{text-align:center}.salut{font-size:22px}.butoane{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:24px}
+#mesaj,#in-curand{border-radius:14px;padding:14px 18px;margin-bottom:20px}#mesaj:empty{display:none}#mesaj.bine{background:#e3f2e6;color:#14532d}#mesaj.rau{background:#fdeaea;color:#8c1d18}#in-curand{background:#fff3d6}
+@media(max-width:1100px){.cont-btn span{display:none}}
+@media(max-width:700px){.cauta{flex:1 0 calc(100% - 60px)}.cont-btn{order:6}.cont-btn i{width:48px;height:48px}}
 /* Prima pagină: anunțuri, produse vedetă și recenzii */
 .js body:not(.acasa) #acasa,.js body:not(.acasa) #recenzii,.js .acasa main{display:none}
 .deschidere{padding-top:34px;padding-bottom:56px}

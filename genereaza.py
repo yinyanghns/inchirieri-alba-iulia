@@ -85,9 +85,15 @@ def meniu(categorii, rad, acasa, activ):
     return '\n'.join(intrari)
 
 
+# False: pagina cont.html există, dar niciun buton nu duce la ea (pentru probe)
+CONT_LA_VEDERE = False
+
+
 def cadru(rad, titlu_pagina, descriere, continut, categorii, activ='', mesaj='', dupa=''):
     """Antetul, meniul și subsolul, la fel pe toate paginile. rad: calea până la index ('' sau '../')."""
     acasa = rad + 'index.html' if rad else ''
+    buton = f'''    <a class="cont-btn" href="{rad}cont.html" aria-label="Contul meu"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c.8-4 4-6 8-6s7.200 2 8 6"/></svg></i><span>Contul meu</span></a>
+''' if CONT_LA_VEDERE else ''
     return f'''<!doctype html>
 <html lang="ro" class="fara-js">
 <head>
@@ -109,7 +115,7 @@ def cadru(rad, titlu_pagina, descriere, continut, categorii, activ='', mesaj='',
       <button aria-label="Caută"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/></svg></button>
     </form>
     <a class="tel" href="tel:+{TEL}">{TEL_TEXT}</a>
-    <a class="lista-btn" href="{acasa}#lista">Lista mea <b id="nr">0</b></a>
+{buton}    <a class="lista-btn" href="{acasa}#lista">Lista mea <b id="nr">0</b></a>
   </div></div>
   <nav class="meniu" aria-label="Categorii"><ul class="lat">
 {meniu(categorii, rad, acasa, activ)}
@@ -120,7 +126,7 @@ def cadru(rad, titlu_pagina, descriere, continut, categorii, activ='', mesaj='',
 {dupa}
 <footer><div class="lat subsol">
   <div><h2>Utilaje</h2><ul>{''.join(f'<li><a href="{acasa}#{slug(c)}">{e(c)}</a></li>' for c in categorii)}</ul></div>
-  <div><h2>Informații</h2><ul><li><a href="{acasa}#cum">Cum închiriezi</a></li><li><a href="{acasa}#intrebari">Întrebări frecvente</a></li><li><a href="{acasa}#recenzii">Recenzii</a></li><li class="doar-js"><a href="{acasa}#lista">Lista mea</a></li></ul></div>
+  <div><h2>Informații</h2><ul><li><a href="{acasa}#cum">Cum închiriezi</a></li><li><a href="{acasa}#intrebari">Întrebări frecvente</a></li><li><a href="{acasa}#recenzii">Recenzii</a></li><li class="doar-js"><a href="{acasa}#lista">Lista mea</a></li>{f'<li><a href="{rad}cont.html">Contul meu</a></li>' if CONT_LA_VEDERE else ''}</ul></div>
   <div><h2>Contact</h2><ul><li>{SUNA}</li><li>Strada 9 Mai nr. 3, Alba Iulia, 510033</li><li><a href="{HARTA}" target="_blank" rel="noopener">Vezi pe hartă</a></li></ul></div>
   <div><h2>Program</h2><ul><li>Luni–Vineri: 08:00–20:00</li><li>Weekend: închis</li></ul></div>
 </div><div class="drepturi"><div class="lat">© Închirieri Scule și Utilaje, Alba Iulia. Imaginile cu utilajele în lucru sunt ilustrative, generate cu AI.</div></div></footer>
@@ -303,6 +309,62 @@ def fisa(u, categorii):
     return cadru('../', f'Închiriere {mic(nume)} | Alba Iulia', f"{u['scurt']} Închiriere în Alba Iulia, {t['zi']} RON pe zi.", main, categorii, cat, mesaj)
 
 
+def cont(categorii):
+    """Pagina cu cont nou și intrare în cont. Partea vie este în sursa/cont.js."""
+    def camp(eticheta, nume, fel, completare, extra='', ajutor=''):
+        mic = f'<small>{ajutor}</small>' if ajutor else ''
+        ochi = '<button type="button" class="ochi" data-ochi>Arată</button>' if fel == 'password' else ''
+        return f'<label>{eticheta}<span class="cutie"><input name="{nume}" type="{fel}" autocomplete="{completare}" required{extra}>{ochi}</span>{mic}</label>'
+
+    email = camp('E-mail', 'email', 'email', 'email', ' maxlength="200"')
+    continut = f'''<main class="lat cont" id="continut">
+<noscript><p>Pentru cont este nevoie de JavaScript. Ne poți suna la {SUNA}.</p></noscript>
+<div class="cont-cutie doar-js">
+<h1 data-vedere="creeaza" data-titlu="creeaza">Creează cont</h1>
+<h1 data-vedere="intra" data-titlu="intra" hidden>Intră în cont</h1>
+<h1 data-vedere="parola" data-titlu="parola" hidden>Ai uitat parola?</h1>
+<h1 data-vedere="contul" data-titlu="contul" hidden>Contul meu</h1>
+<nav class="file" aria-label="Cont" data-vedere="creeaza intra"><a href="#creeaza" aria-current="page">Cont nou</a><a href="#intra">Am deja cont</a></nav>
+<p id="in-curand" hidden>Conturile se deschid în curând. Până atunci, poți închiria prin telefon sau WhatsApp.</p>
+<p id="mesaj" role="status" aria-live="polite"></p>
+<fieldset id="campuri" disabled>
+<div data-vedere="creeaza intra">
+<button type="button" class="google" id="google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285F4" d="M46.980 24.550c0-1.570-.150-3.090-.380-4.550H24v9.020h12.940c-.580 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#FBBC05" d="M10.530 28.590A14.500 14.500 0 0 1 9.770 24c0-1.600.270-3.140.760-4.590l-7.980-6.190A23.990 23.990 0 0 0 0 24c0 3.880.920 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></svg>Continuă cu Google</button>
+<p class="sau"><span>sau cu e-mail</span></p>
+</div>
+<form id="f-creeaza" data-vedere="creeaza">
+{camp('Nume și prenume', 'nume', 'text', 'name', ' maxlength="100"')}
+{email}
+{camp('Parolă', 'parola', 'password', 'new-password', ' minlength="8" maxlength="200"', 'Cel puțin 8 caractere')}
+<button class="btn">Creează contul</button>
+</form>
+<form id="f-intra" data-vedere="intra" hidden>
+{email}
+{camp('Parolă', 'parola', 'password', 'current-password', ' maxlength="200"')}
+<button class="btn">Intră în cont</button>
+<p><a href="#parola">Ai uitat parola?</a></p>
+</form>
+<form id="f-parola" data-vedere="parola" hidden>
+<p>Scrie adresa de e-mail și îți trimitem un mesaj ca să alegi o parolă nouă.</p>
+{email}
+<button class="btn">Trimite</button>
+<p><a href="#intra">Înapoi</a></p>
+</form>
+<div data-vedere="contul" hidden>
+<p class="salut">Bună, <b id="cine"></b></p>
+<p id="adresa"></p>
+<p id="neconfirmat">E-mailul nu este încă confirmat. <button type="button" class="link" id="retrimite">Trimite din nou mesajul</button></p>
+<p class="butoane"><a class="btn" href="index.html#utilaje">Vezi utilajele</a> <button type="button" class="link" id="iesi">Ieși din cont</button></p>
+</div>
+</fieldset>
+</div>
+</main>'''
+    pagina = cadru('./', 'Creează cont | Închirieri scule și utilaje', 'Creează un cont sau intră în contul tău la Închirieri scule și utilaje, Alba Iulia.', continut, categorii)
+    if not CONT_LA_VEDERE:
+        pagina = pagina.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"')
+    return pagina.replace('<script src="./js/site.js"></script>', '<script src="./js/site.js"></script>\n<script src="./js/firebase.js"></script>\n<script src="./js/cont.js"></script>')
+
+
 def construieste():
     utilaje = json.loads((AICI / 'utilaje.json').read_text(encoding='utf-8'))
     categorii = {}
@@ -317,6 +379,7 @@ def construieste():
     dosar = AICI / 'utilaje'
     dosar.mkdir(exist_ok=True)
     (AICI / 'index.html').write_text(index(utilaje, categorii), encoding='utf-8')
+    (AICI / 'cont.html').write_text(cont(categorii), encoding='utf-8')
     pagini = {f"{u['id']}.html": fisa(u, categorii) for u in utilaje}
     for fisier, continut in pagini.items():
         (dosar / fisier).write_text(continut, encoding='utf-8')

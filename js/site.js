@@ -136,6 +136,9 @@ function meniu() {
   addEventListener('pagehide', () => { arata(null); tinta = null; });
 }
 
+// Căutarea din celelalte pagini se face în catalog
+const cautaInCatalog = e => { e.preventDefault(); location.href = RAD + 'index.html?q=' + encodeURIComponent($('#q').value.trim()); };
+
 // ——— Pagina unui utilaj ———
 function paginaUtilaj(f) {
   const u = { id: f.dataset.id, ...tarife(f) };
@@ -144,7 +147,7 @@ function paginaUtilaj(f) {
   reia(); arataCategoria();
   $('#inchiriaza').onclick = () => { if (!lista.iduri.includes(u.id)) lista.iduri.push(u.id); salveaza(); location.href = adresaListei(); };
   $('#detaliata').onclick = () => { $('#descriere').open = true; };
-  $('#cauta').onsubmit = e => { e.preventDefault(); location.href = RAD + 'index.html?q=' + encodeURIComponent($('#q').value.trim()); };
+  $('#cauta').onsubmit = cautaInCatalog;
   // Butonul WhatsApp se dă la o parte când ar acoperi butonul „Închiriază”
   try { new IntersectionObserver(([e]) => $('.ajutor').classList.toggle('ascunde', e.isIntersecting), { root: document, rootMargin: '-88% 0px 0px 0px' }).observe($('.bara-total')); } catch (e) {}
   // Fotografiile: miniaturi, săgeți sau glisare cu degetul
@@ -294,7 +297,18 @@ ${c ? '' : '<p class="intro">Utilaje pentru construcții, renovări și grădin�
 
 citeste();
 meniu();
-if ($('.fisa')) paginaUtilaj($('.fisa')); else paginaPrincipala();
+if ($('.fisa')) paginaUtilaj($('.fisa'));
+else if ($('.cont')) $('#cauta').onsubmit = cautaInCatalog;
+else paginaPrincipala();
+// Clientul intrat în cont își vede inițiala în antet (numele îl pune sursa/cont.js)
+const semn = $('.cont-btn i'), desen = semn?.innerHTML;
+window.arataContul = () => {
+  if (!semn) return;
+  let nume = '';
+  try { nume = localStorage.getItem('cont') || ''; } catch (e) {}
+  if (nume) semn.textContent = [...nume][0].toUpperCase(); else semn.innerHTML = desen;
+};
+arataContul();
 salveaza();
 // Lista rămâne la zi și când clientul revine cu „înapoi” sau are mai multe file deschise
 const laZi = () => { citeste(); reia(); $('#nr').textContent = lista.iduri.length; };
