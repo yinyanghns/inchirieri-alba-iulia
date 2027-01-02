@@ -10,3 +10,4 @@ Dacă firma are mai multe utilaje la fel, se pune `"bucati": 2` la utilaj, în `
 
 Consumabilele sunt în `consumabile.json`: `null` la preț înseamnă „Preț la cerere”, `pentru` spune la ce utilaje apar.
 Cât timp sunt doar exemple, `CONSUMABILE_PROVIZORII = True` în `genereaza.py` afișează avertismentul.
+Fiecare consumabil are pagina lui în `consumabile/`, făcută de `genereaza.py`. Fotografiile: `foto/consumabile/<id>.jpg` (mică) și `foto/consumabile/mari/<id>.jpg`, `-2`, `-3`, `-4` (întreagă și trei detalii, descrise la `detalii`).

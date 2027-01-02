@@ -13,6 +13,16 @@
   },
   "pentru": [
    "gbh-2-26"
+  ],
+  "detalii": [
+   "Vârf din carbură",
+   "Coadă SDS-plus",
+   "Spirală pentru evacuarea prafului"
+  ],
+  "sfaturi": [
+   "Verifică prinderea: aceste burghie merg numai în ciocane cu SDS-plus.",
+   "Alege un burghiu mai lung decât adâncimea găurii.",
+   "Unge puțin coada înainte de montare."
   ]
  },
  {
@@ -29,6 +39,16 @@
    "gbh-5-40",
    "gbh-7-46",
    "gbh-11"
+  ],
+  "detalii": [
+   "Vârf din carbură",
+   "Coada burghiului",
+   "Spirală lată"
+  ],
+  "sfaturi": [
+   "Verifică prinderea: aceste burghie merg numai în ciocane cu SDS-max.",
+   "Nu apăsa tare. Ciocanul face treaba.",
+   "Scoate des burghiul din gaură, ca să iasă praful."
   ]
  },
  {
@@ -45,6 +65,16 @@
    "gbh-5-40",
    "gbh-7-46",
    "gbh-11"
+  ],
+  "detalii": [
+   "Șpiț",
+   "Daltă lată",
+   "Coada dălții"
+  ],
+  "sfaturi": [
+   "Șpițul este bun la început, când spargi.",
+   "Dalta lată desprinde tencuiala și curăță marginile.",
+   "Lucrează dinspre margine spre mijloc."
   ]
  },
  {
@@ -59,6 +89,16 @@
   "pentru": [
    "gsh-16-28",
    "gsh-27-vc"
+  ],
+  "detalii": [
+   "Șpiț",
+   "Daltă lată",
+   "Coadă hexagonală cu locaș"
+  ],
+  "sfaturi": [
+   "Verifică prinderea ciocanului: hexagon de 28 mm.",
+   "Nu folosi dalta ca pârghie, se poate rupe.",
+   "Oprește ciocanul înainte să schimbi dalta."
   ]
  },
  {
@@ -73,6 +113,16 @@
   "pentru": [
    "foreza-active",
    "foreza-stihl"
+  ],
+  "detalii": [
+   "Prindere cu bolț",
+   "Spirală",
+   "Vârf"
+  ],
+  "sfaturi": [
+   "Spune-ne ce foreză ai, ca să verificăm prinderea.",
+   "Întreabă înainte de cabluri și conducte îngropate.",
+   "Scoate des burghiul, ca să cureți pământul."
   ]
  },
  {
@@ -86,6 +136,16 @@
   },
   "pentru": [
    "polizor"
+  ],
+  "detalii": [
+   "Disc abraziv",
+   "Centrul discului diamantat",
+   "Margine diamantată"
+  ],
+  "sfaturi": [
+   "Folosește discul de metal numai pentru metal și pe cel diamantat numai pentru beton.",
+   "Nu scoate apărătoarea polizorului.",
+   "Nu folosi un disc crăpat sau îndoit."
   ]
  },
  {
@@ -99,6 +159,16 @@
   },
   "pentru": [
    "circular-mana"
+  ],
+  "detalii": [
+   "Dinți",
+   "Gaura de prindere",
+   "Marginea discului"
+  ],
+  "sfaturi": [
+   "Cu 24 de dinți tai repede, cu 40 de dinți tai mai curat.",
+   "Verifică gaura discului: 30 mm.",
+   "Ferește discul de cuie și șuruburi."
   ]
  },
  {
@@ -112,6 +182,16 @@
   },
   "pentru": [
    "taietor-beton"
+  ],
+  "detalii": [
+   "Segmente diamantate",
+   "Gaura de prindere",
+   "Canale de răcire"
+  ],
+  "sfaturi": [
+   "Alege discul după material: beton, șapă sau asfalt.",
+   "Taie adânc în mai multe treceri, nu dintr-una.",
+   "Folosește apă dacă discul o cere."
   ]
  },
  {
@@ -124,6 +204,16 @@
   },
   "pentru": [
    "circular"
+  ],
+  "detalii": [
+   "Margine continuă",
+   "Gaura de prindere",
+   "Marginea discului"
+  ],
+  "sfaturi": [
+   "Folosește apă, ca discul să nu se încingă.",
+   "Împinge încet placa, fără forță.",
+   "Verifică diametrul și gaura: 200 × 25,4 mm."
   ]
  },
  {
@@ -137,6 +227,16 @@
   },
   "pentru": [
    "aparat-sudura"
+  ],
+  "detalii": [
+   "Capăt pentru clește",
+   "Înveliș rutilic",
+   "Capătul învelit"
+  ],
+  "sfaturi": [
+   "Ține electrozii la loc uscat.",
+   "Alege grosimea după tablă și după aparat.",
+   "Poartă mască de sudură, mănuși și haine groase."
   ]
  },
  {
@@ -149,6 +249,16 @@
   },
   "pentru": [
    "aparat-sudura"
+  ],
+  "detalii": [
+   "Sârmă cuprată",
+   "Gaura rolei",
+   "Spire ordonate"
+  ],
+  "sfaturi": [
+   "Verifică dacă rola încape în aparatul tău.",
+   "Folosește duză și rolă de avans pentru sârmă de 0,8 mm.",
+   "Ține sârma la loc uscat."
   ]
  },
  {
@@ -161,6 +271,16 @@
   },
   "pentru": [
    "drujba"
+  ],
+  "detalii": [
+   "Dinte tăietor",
+   "Zale și nituri",
+   "Limitator și zale"
+  ],
+  "sfaturi": [
+   "Spune-ne lungimea lamei și modelul drujbei.",
+   "Verifică des întinderea lanțului.",
+   "Oprește motorul înainte să atingi lanțul."
   ]
  },
  {
@@ -173,6 +293,16 @@
   },
   "pentru": [
    "drujba"
+  ],
+  "detalii": [
+   "Capac",
+   "Mâner",
+   "Bidon"
+  ],
+  "sfaturi": [
+   "Umple rezervorul de ulei la fiecare plin de benzină.",
+   "Nu porni drujba fără ulei de lanț.",
+   "Nu folosi acest ulei în motor."
   ]
  },
  {
@@ -186,6 +316,16 @@
   "pentru": [
    "drujba",
    "foreza-active"
+  ],
+  "detalii": [
+   "Capac",
+   "Ulei pentru amestec",
+   "Bidon"
+  ],
+  "sfaturi": [
+   "Proporția de amestec este scrisă în manualul utilajului.",
+   "Agită amestecul înainte să alimentezi.",
+   "Nu pune benzină curată într-un motor în 2 timpi."
   ]
  },
  {
@@ -207,6 +347,16 @@
    "placa-90",
    "placa-80",
    "placa-65"
+  ],
+  "detalii": [
+   "Capac, bidon mic",
+   "Capac, bidon mare",
+   "Mâner"
+  ],
+  "sfaturi": [
+   "Verifică nivelul cu utilajul oprit, pe loc drept.",
+   "Nu amesteca uleiul cu benzina.",
+   "Uleiul vechi se duce la un punct de colectare."
   ]
  },
  {
@@ -220,6 +370,16 @@
   },
   "pentru": [
    "pistol-vopsit"
+  ],
+  "detalii": [
+   "Vârful duzei",
+   "Filet",
+   "Ace"
+  ],
+  "sfaturi": [
+   "Spune-ne ce vopsea folosești și alegem duza împreună.",
+   "Strecoară vopseaua, ca duza să nu se înfunde.",
+   "Curăță duza imediat după lucru."
   ]
  },
  {
@@ -232,6 +392,16 @@
   },
   "pentru": [
    "slefuitor-beton"
+  ],
+  "detalii": [
+   "Găuri de prindere",
+   "Suprafață de finisare",
+   "Muchie"
+  ],
+  "sfaturi": [
+   "Spune-ne modelul mașinii, ca să verificăm prinderea.",
+   "Schimbă toate paletele odată.",
+   "Curăță betonul de pe palete imediat după lucru."
   ]
  },
  {
@@ -257,6 +427,16 @@
    "polizor",
    "pistol-vopsit",
    "betoniera"
+  ],
+  "detalii": [
+   "Supapă",
+   "Bandă elastică",
+   "Clemă pentru nas"
+  ],
+  "sfaturi": [
+   "Strânge clema pe nas și verifică să nu intre aer pe margini.",
+   "Schimbă masca atunci când respiri greu prin ea.",
+   "Nu protejează de gaze și de vapori de vopsea."
   ]
  },
  {
@@ -299,6 +479,16 @@
    "circular-mana",
    "pistol-vopsit",
    "polizor"
+  ],
+  "detalii": [
+   "Palmă și degete",
+   "Manșetă elastică",
+   "Îmbinarea cu manșeta"
+  ],
+  "sfaturi": [
+   "Alege mărimea care îți vine bine pe mână.",
+   "Nu purta mănuși lângă piese care se rotesc.",
+   "Schimbă mănușile rupte."
   ]
  }
 ]

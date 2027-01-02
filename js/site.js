@@ -246,23 +246,79 @@ function consumabile() {
     const re = () => { const x = s.selectedOptions[0].dataset.pret; p.textContent = x ? lei(+x) : 'Preț la cerere'; };
     s.onchange = re; re();
     b.onclick = () => {
-      const x = lista.cons.find(c => c.id === li.dataset.cons && c.v === s.value);
-      if (x) x.n = bucati(x.n + 1); else lista.cons.push({ id: li.dataset.cons, v: s.value, n: 1 });
-      salveaza(); anunta(x ? `În listă: ${x.n} bucăți` : 'Adăugat în listă');
+      const n = puneInLista(li.dataset.cons, s.value, 1);
+      anunta(n > 1 ? `În listă: ${n} bucăți` : 'Adăugat în listă');
     };
   });
+}
+// Aceeași variantă pusă din nou crește numărul de bucăți. Întoarce câte sunt acum în listă
+function puneInLista(id, v, n) {
+  let x = lista.cons.find(c => c.id === id && c.v === v);
+  if (x) x.n = bucati(x.n + n); else lista.cons.push(x = { id, v, n });
+  salveaza();
+  return x.n;
+}
+
+// ——— Pagina unui consumabil ———
+function paginaConsumabil(f) {
+  const cate = $('#bucati'), ales = () => f.querySelector('[name=varianta]:checked');
+  const re = () => {
+    const n = bucati(cate.value), x = ales().dataset.pret;
+    $('#pt').textContent = n === 1 ? 'Total pentru o bucată' : `Total pentru ${n}${n % 100 > 0 && n % 100 < 20 ? '' : ' de'} bucăți`;
+    $('#suma').textContent = x ? lei(bani(n * x)) : 'Preț la cerere';
+  };
+  f.querySelector('.variante').onchange = re;
+  cate.oninput = re;
+  cate.onblur = () => { cate.value = bucati(cate.value); };
+  $$('[data-pas]').forEach(b => { b.onclick = () => { cate.value = bucati(bucati(cate.value) + +b.dataset.pas); re(); }; });
+  $('#adauga').onclick = () => {
+    const n = puneInLista(f.dataset.cons, ales().value, bucati(cate.value));
+    anunta('Adăugat în listă');
+    $('#in-lista').hidden = false;
+    $('#in-lista a').href = adresaListei();
+    $('#in-lista span').textContent = `În listă: ${n} × ${ales().value}.`;
+  };
+  re(); arataCategoria(); fotografii();
+  $('#cauta').onsubmit = cautaInCatalog;
 }
 
 // ——— Pagina unui utilaj ———
 function paginaUtilaj(f) {
   const u = { id: f.dataset.id, ...tarife(f) };
-  const re = () => { $('#inchiriaza').disabled = arataLiber([u], re); $('#pt').textContent = 'Total pentru ' + zile(lista.zile); $('#suma').textContent = lei(cost(u, lista.zile)); };
-  reia = () => { $('#perioada').innerHTML = perioada(); legaPerioada(re); re(); };
+  const randuri = $$('.optiuni li').map(li => ({ id: li.dataset.cons, v: li.dataset.v, pret: +li.dataset.pret || 0, n: 0, on: li.querySelector('.comutator'), cate: li.querySelector('.cate') }));
+  const re = () => {
+    const alese = randuri.filter(x => x.n), c = bani(alese.reduce((s, x) => s + x.n * x.pret, 0)), inchiriere = cost(u, lista.zile);
+    $('#inchiriaza').disabled = arataLiber([u], re);
+    $('#pt').textContent = 'Total pentru ' + zile(lista.zile);
+    $('#suma').textContent = lei(bani(inchiriere + c));
+    $('#din-ce').textContent = alese.length ? `Închiriere ${lei(inchiriere)}` + (c ? ` + consumabile ${lei(c)}` : '') + (alese.some(x => !x.pret) ? ' + produsele la cerere' : '') : '';
+  };
+  // Consumabilele: comutatorul pune o bucată, iar numărul se poate schimba. Intră în listă la „Închiriază”
+  const pune = (x, n, scrie = true) => { x.n = n; x.on.checked = n > 0; if (scrie) x.cate.value = n; };
+  randuri.forEach(x => {
+    x.on.onchange = () => { pune(x, x.on.checked ? 1 : 0); re(); };
+    x.cate.oninput = () => { pune(x, Math.min(99, Math.max(0, Math.floor(+x.cate.value) || 0)), false); re(); };
+    x.cate.onblur = () => { x.cate.value = x.n; };
+  });
+  const dinLista = x => lista.cons.find(c => c.id === x.id && c.v === x.v);
+  reia = () => { $('#perioada').innerHTML = perioada(); legaPerioada(re); randuri.forEach(x => pune(x, dinLista(x)?.n || 0)); re(); };
   reia(); arataCategoria();
-  $('#inchiriaza').onclick = () => { if (!lista.iduri.includes(u.id)) lista.iduri.push(u.id); salveaza(); location.href = adresaListei(); };
+  $('#inchiriaza').onclick = () => { 
+    if (!lista.iduri.includes(u.id)) lista.iduri.push(u.id);
+    randuri.forEach(x => {
+      const c = dinLista(x);
+      if (c && x.n) c.n = x.n;
+      else if (c) lista.cons.splice(lista.cons.indexOf(c), 1);
+      else if (x.n) lista.cons.push({ id: x.id, v: x.v, n: x.n });
+    });
+    salveaza(); location.href = adresaListei();
+  };
   $('#detaliata').onclick = () => { $('#descriere').open = true; };
   $('#cauta').onsubmit = cautaInCatalog;
-  // Butonul WhatsApp se dă la o parte când ar acoperi butonul „Închiriază”
+  fotografii();
+}
+function fotografii() {
+  // Butonul WhatsApp se dă la o parte când ar acoperi butonul cel mare
   try { new IntersectionObserver(([e]) => $('.ajutor').classList.toggle('ascunde', e.isIntersecting), { root: document, rootMargin: '-88% 0px 0px 0px' }).observe($('.bara-total')); } catch (e) {}
   // Fotografiile: miniaturi, săgeți sau glisare cu degetul
   const mare = $('.mare'), mini = $$('.mini a'), acum = () => Math.round(mare.scrollLeft / mare.clientWidth);
@@ -319,7 +375,7 @@ function paginaPrincipala() {
     $('#grila').replaceChildren(...r.map(u => u.el));
     $('#gol').hidden = r.length > 0;
     const gasite = filtru.q.trim() ? Object.entries(CONS).filter(([, [nume]]) => cuvC.every(c => norm(nume).includes(c))) : [];
-    $('#si-cons').innerHTML = gasite.length ? 'Consumabile: ' + gasite.slice(0, 5).map(([id, [nume]]) => `<a href="consumabile.html#${id}">${esc(nume)}</a>`).join(', ') : '';
+    $('#si-cons').innerHTML = gasite.length ? 'Consumabile: ' + gasite.slice(0, 5).map(([id, [nume]]) => `<a href="consumabile/${id}.html">${esc(nume)}</a>`).join(', ') : '';
     butoane();
   }
   function catalog() {
@@ -342,7 +398,7 @@ ${c ? '' : '<p class="intro">Utilaje pentru construcții, renovări și grădin�
     document.title = 'Lista mea | Alba Utilaje';
     const l = lista.iduri.map(gaseste), cons = consLista();
     if (!l.length && !cons.length) { main.innerHTML = '<h1>Lista mea</h1><p class="gol">Lista este goală. Adaugă utilajele de care ai nevoie și îți calculăm prețul.</p><a class="btn" href="#utilaje">Vezi utilajele</a>'; return; }
-    main.innerHTML = `<div class="lista"><h1>Lista mea</h1><ul class="randuri">${l.map(u => `<li><img src="${u.foto}" alt=""><a href="${u.url}">${esc(u.titlu)}</a><b data-cost="${u.id}"></b><button class="link" data-scoate="${u.id}" aria-label="Scoate ${esc(u.titlu)}">Scoate</button></li>`).join('')}${cons.map((c, i) => `<li class="cons"><img src="foto/consumabile/${c.id}.jpg" alt=""><div><a href="consumabile.html#${c.id}">${esc(c.nume)}</a><small>${esc(c.v)}</small><label>Bucăți <input type="number" min="1" max="99" inputmode="numeric" value="${c.n}" data-bucati="${i}"></label></div><b data-cost-c="${i}"></b><button class="link" data-scoate-c="${i}" aria-label="Scoate ${esc(c.nume)}, ${esc(c.v)}">Scoate</button></li>`).join('')}</ul>
+    main.innerHTML = `<div class="lista"><h1>Lista mea</h1><ul class="randuri">${l.map(u => `<li><img src="${u.foto}" alt=""><a href="${u.url}">${esc(u.titlu)}</a><b data-cost="${u.id}"></b><button class="link" data-scoate="${u.id}" aria-label="Scoate ${esc(u.titlu)}">Scoate</button></li>`).join('')}${cons.map((c, i) => `<li class="cons"><img src="foto/consumabile/${c.id}.jpg" alt=""><div><a href="consumabile/${c.id}.html">${esc(c.nume)}</a><small>${esc(c.v)}</small><label>Bucăți <input type="number" min="1" max="99" inputmode="numeric" value="${c.n}" data-bucati="${i}"></label></div><b data-cost-c="${i}"></b><button class="link" data-scoate-c="${i}" aria-label="Scoate ${esc(c.nume)}, ${esc(c.v)}">Scoate</button></li>`).join('')}</ul>
 <p class="inca"><a href="#utilaje">Adaugă alt utilaj</a> <a href="consumabile.html">Adaugă consumabile</a></p>
 <div class="rezerva">${l.length ? perioada() : ''}<div class="total"><span id="pt"></span><b id="suma"></b></div><p class="mic">${l.length ? 'Estimare. Rezervarea este valabilă după ce o confirmăm.' : 'Estimare.'}${cons.length ? ' Confirmăm noi prețul și stocul consumabilelor.' : ''}</p>
 <div class="butoane"><a class="btn" id="trimite" target="_blank" rel="noopener">Trimite pe WhatsApp</a><a class="btn negru" href="tel:+${TEL}">Sună: +40 765 860 296</a></div></div></div>`;
@@ -446,7 +502,8 @@ citeste();
 meniu();
 document.addEventListener('visibilitychange', () => { if (!document.hidden && $('#liber')) aduOcuparile().then(() => { const d = $('#data'); if (d && !d.matches(':focus') && !$('#telefon')?.matches(':focus')) d.onchange({ target: d }); }); });
 consumabile();
-if ($('.fisa')) paginaUtilaj($('.fisa'));
+if ($('.consumabila')) paginaConsumabil($('.consumabila'));
+else if ($('.fisa')) paginaUtilaj($('.fisa'));
 else if ($('.cont, .text, .text-larg')) $('#cauta').onsubmit = cautaInCatalog;
 else paginaPrincipala();
 // Clientul intrat în cont își vede numele în antet (îl pune sursa/cont.js)

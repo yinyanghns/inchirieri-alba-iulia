@@ -91,7 +91,7 @@ def meniu(categorii, rad, acasa, activ):
         intrari.append(intrare(e(c), adresa[c], f'Vezi toate: {e(c)}', f'<ul class="sir">\n{sir}\n</ul>', c == activ))
     grupuri = {}
     for c in CONSUMABILE:
-        grupuri.setdefault(c['grup'], []).append(f'<li><a href="{rad}consumabile.html#{c["id"]}">{e(c["nume"])}</a></li>')
+        grupuri.setdefault(c['grup'], []).append(f'<li><a href="{rad}consumabile/{c["id"]}.html">{e(c["nume"])}</a></li>')
     coloane = '\n'.join(f'<div><a href="{rad}consumabile.html#{slug(g)}">{e(g)}</a><ul>{"".join(l)}</ul></div>' for g, l in grupuri.items())
     intrari.append(intrare('Consumabile', f'{rad}consumabile.html', 'Vezi toate consumabilele', f'<div class="tot">\n{coloane}\n</div>', activ == 'Consumabile'))
     return '\n'.join(intrari)
@@ -106,11 +106,51 @@ def card_consumabil(c, rad='', titlu='h3'):
     preturi = ''.join(f'<li>{e(v)}: {pret_ro(p)}</li>' for v, p in c['variante'].items())
     return f'''<li class="consumabil" data-cons="{c['id']}"{'' if rad else f' id="{c["id"]}"'}>
 <div class="poza"><img src="{rad}foto/consumabile/{c['id']}.jpg" alt="" width="200" height="200" loading="lazy"></div>
-<{titlu}>{e(c['nume'])}</{titlu}><p class="mic">{e(c['text'])}</p>
+<{titlu}><a href="{rad}consumabile/{c['id']}.html">{e(c['nume'])}</a></{titlu}><p class="mic">{e(c['text'])}</p>
 <noscript><ul>{preturi}</ul></noscript>
 <div class="doar-js alege"><label><span class="ascuns">Variantă: {e(c['nume'])}</span><select>{optiuni}</select></label>
 <p class="pret-c" role="status"></p><button type="button" class="btn" aria-label="Adaugă în listă: {e(c['nume'])}">Adaugă în listă</button></div>
 </li>'''
+
+
+def galerie_consumabil(c):
+    """Fotografia întreagă și trei detalii: foto/consumabile/mari/{id}.jpg, {id}-2.jpg, {id}-3.jpg, {id}-4.jpg."""
+    texte = [''] + c['detalii']
+    fisier = lambda i: f'../foto/consumabile/mari/{c["id"]}{f"-{i}" if i > 1 else ""}.jpg'
+    mini = ''.join(f'<a href="#foto-{i}" aria-label="Fotografia {i} din {len(texte)}"' + daca(i == 1, 'aria-current="true"') + f'><img src="{fisier(i)}" alt="" width="800" height="800"></a>' for i, _ in enumerate(texte, 1))
+    mare = '\n'.join(f'<img id="foto-{i}" src="{fisier(i)}" alt="{e(c["nume"] + (": " + mic(t) if t else ""))}" width="1000" height="1000"' + daca(i > 1, 'class="detaliu" loading="lazy"') + '>' for i, t in enumerate(texte, 1))
+    return f'<div class="galerie">\n<div class="mini">{mini}</div>\n<div class="mare" tabindex="0" role="group" aria-label="Fotografii">\n{mare}\n</div></div>'
+
+
+def fisa_consumabil(c, utilaje, categorii):
+    variante = ''.join(f'<label><input type="radio" name="varianta" value="{e(v)}" data-pret="{"" if p is None else p}"' + daca(i == 0, 'checked') + f'><span>{e(v)}<small>{pret_ro(p)}</small></span></label>' for i, (v, p) in enumerate(c['variante'].items()))
+    potrivite = ''.join(f'<li><a href="../utilaje/{u["id"]}.html"><img src="../foto/{u["id"]}.jpg" alt="" width="600" height="600" loading="lazy">{e(titlu(u))}</a></li>' for u in utilaje if u['id'] in c['pentru'])
+    asemanatoare = '\n'.join(card_consumabil(x, '../') for x in CONSUMABILE if x['grup'] == c['grup'] and x is not c)
+    avertisment = '<p class="nota">Secțiune în pregătire: produsul este un exemplu, iar imaginile sunt ilustrative, unele generate cu AI.</p>' if CONSUMABILE_PROVIZORII else ''
+    main = f'''<main id="continut" class="lat" tabindex="-1">
+<nav class="fir" aria-label="Unde ești"><a href="../index.html">Acasă</a> / <a href="../consumabile.html">Consumabile</a> / <a href="../consumabile.html#{slug(c['grup'])}">{e(c['grup'])}</a></nav>
+<article class="fisa consumabila" data-cons="{c['id']}">
+{galerie_consumabil(c)}
+<div class="detalii">
+<h1>{e(c['nume'])}</h1>
+<p class="scurt">{e(c['text'])}</p>
+{avertisment}
+<fieldset class="linie variante"><legend>Alege varianta</legend><div>{variante}</div></fieldset>
+<div class="linie doar-js"><label for="bucati">Câte bucăți?</label><div class="pas"><button type="button" data-pas="-1" aria-label="O bucată mai puțin">−</button><input type="number" id="bucati" min="1" max="99" inputmode="numeric" value="1"><button type="button" data-pas="1" aria-label="O bucată în plus">+</button></div></div>
+<div class="bara-total doar-js"><p aria-live="polite"><span id="pt"></span> <b id="suma"></b><small>Confirmăm noi prețul și stocul.</small></p>
+<button class="btn" id="adauga" type="button">Adaugă în listă</button></div>
+<p class="sau" id="in-lista" hidden><span></span> <a href="../index.html#lista">Vezi lista mea</a></p>
+<p class="sau">Preferi să vorbim? Sună la {SUNA}.</p>
+</div>
+</article>
+<div class="sectiuni">
+<details open><summary><h2>Bine de știut</h2></summary><div class="coloane"><div>{lista(c['sfaturi'])}</div></div></details>
+<details open><summary><h2>Pentru ce utilaje</h2></summary><ul class="potrivite">{potrivite}</ul></details>
+<details open><summary><h2>Produse asemănătoare</h2></summary><ul class="grila consumabile">{asemanatoare}</ul></details>
+</div>
+</main>'''
+    mesaj = '?text=' + quote(f'Bună ziua! Mă interesează: {c["nume"]}.')
+    return cadru('../', f'{c["nume"]} | Alba Utilaje, Alba Iulia', f'{c["nume"]}, în Alba Iulia. {c["text"]}', main, categorii, 'Consumabile', mesaj)
 
 
 NOTA_CONSUMABILE = 'Prețurile sunt orientative. Îți confirmăm noi prețul și stocul.'
@@ -232,7 +272,7 @@ def prima_pagina(utilaje, avantaj):
 <p class="toate"><a class="btn" href="#utilaje">Vezi toate utilajele</a></p>
 </div></section>
 <section class="lat pe-prima" aria-labelledby="consumabile"><div class="cap"><h2 id="consumabile">Consumabile pentru utilaje</h2><a class="btn" href="consumabile.html">Vezi toate</a></div>
-<ul>{''.join(f'<li><a href="consumabile.html#{c["id"]}"><img src="foto/consumabile/{c["id"]}.jpg" alt="" width="200" height="200" loading="lazy">{e(c["nume"])}</a></li>' for c in CONSUMABILE if c['id'] in a['consumabile'])}</ul></section>
+<ul>{''.join(f'<li><a href="consumabile/{c["id"]}.html"><img src="foto/consumabile/{c["id"]}.jpg" alt="" width="200" height="200" loading="lazy">{e(c["nume"])}</a></li>' for c in CONSUMABILE if c['id'] in a['consumabile'])}</ul></section>
 <script type="application/json" id="date-consumabile">{json.dumps({c['id']: [c['nume'], c['variante']] for c in CONSUMABILE}, ensure_ascii=False).replace('<', chr(92) + 'u003c')}</script>
 <section class="lat aplicatie" aria-labelledby="aplicatie">
 <div class="spune"><h2 id="aplicatie"><small>În curând</small>Aplicația Alba Utilaje</h2><p>Utilajele potrivite, direct pe telefonul tău.</p><p class="sisteme"><span>Android</span><span>iPhone</span></p></div>
@@ -303,6 +343,26 @@ def galerie(u):
     return f'<div class="galerie">\n<div class="mini">{"".join(mini)}</div>\n<div class="mare" tabindex="0" role="group" aria-label="Fotografii">\n{mare}\n</div></div>'
 
 
+def optiuni(u):
+    """Consumabilele potrivite cu utilajul, cu comutator, preț și bucăți (vezi optiuni() din js/site.js)."""
+    grupuri = {}
+    for c in CONSUMABILE:
+        if u['id'] in c['pentru']:
+            grupuri.setdefault(c['grup'], []).extend((c, v, p) for v, p in c['variante'].items())
+    if not grupuri:
+        return ''
+
+    def rand(c, v, p):
+        nume = e(f"{c['nume']}, {v}")
+        return f'''<li data-cons="{c['id']}" data-v="{e(v)}" data-pret="{'' if p is None else p}"><input class="comutator doar-js" type="checkbox" role="switch" aria-label="{nume}"><img src="../foto/consumabile/{c['id']}.jpg" alt="" width="200" height="200" loading="lazy"><a href="../consumabile/{c['id']}.html">{e(c['nume'])}<small>{e(v)}</small></a><b>{pret_ro(p)}</b><input class="cate doar-js" type="number" min="0" max="99" inputmode="numeric" value="0" aria-label="Bucăți: {nume}"></li>'''
+
+    randuri = '\n'.join(f'<h3>{e(g)}</h3><ul>\n' + '\n'.join(rand(*x) for x in l) + '\n</ul>' for g, l in grupuri.items())
+    return f'''<div class="linie optiuni" id="consumabile"><h2>Adaugă consumabile potrivite</h2>
+<p class="nota">{'Exemple, secțiune în pregătire. ' if CONSUMABILE_PROVIZORII else ''}Se cumpără, nu se închiriază. {NOTA_CONSUMABILE}</p>
+{randuri}</div>
+'''
+
+
 def fisa(u, categorii):
     t, nume, cat = u['tarife'], titlu(u), u['categorie']
     model = f" <span>{e(u['model'])}</span>" if u['model'] else ''
@@ -343,7 +403,7 @@ def fisa(u, categorii):
 <div class="linie doua"><p class="tarif">Tarif <strong>{t['zi']} RON/zi</strong></p>
 <table class="alte-tarife">{alte}</table></div>
 <div class="linie doar-js"><h2>Alege perioada de închiriere</h2><div id="perioada"></div></div>
-<div class="bara-total doar-js"><p><span id="pt"></span> <b id="suma"></b><small>Estimare. Confirmăm noi prețul final.</small></p>
+{optiuni(u)}<div class="bara-total doar-js"><p><span id="pt"></span> <b id="suma"></b><small id="din-ce"></small><small>Estimare. Confirmăm noi prețul final.</small></p>
 <button class="btn" id="inchiriaza" type="button">Închiriază</button></div>
 <p class="sau">Preferi să vorbim? Sună la {SUNA}.</p>
 </div>
@@ -354,8 +414,6 @@ def fisa(u, categorii):
 <div><h3>Potrivit pentru</h3>{lista(u['potrivit'])}</div>
 <div><h3>Bine de știut</h3>{lista(u['sfaturi'])}</div></div></details>
 <details id="date" open><summary><h2>Date tehnice</h2></summary>{tehnice}</details>
-<details id="consumabile" open><summary><h2>Consumabile pentru acest utilaj</h2></summary><p class="nota">{'Exemple, secțiune în pregătire. ' if CONSUMABILE_PROVIZORII else ''}{NOTA_CONSUMABILE}</p>
-<ul class="grila consumabile">{chr(10).join(card_consumabil(c, '../') for c in CONSUMABILE if u['id'] in c['pentru'])}</ul></details>
 <details class="cu-intrebari"><summary><h2>Întrebări frecvente</h2></summary>
 {intrebari(minim)}</details>
 </div>
@@ -534,6 +592,13 @@ def construieste():
         for f in [u['id'] + '.jpg'] + [f for f, _ in u['foto']]:
             if not (AICI / 'foto' / f).exists():
                 raise SystemExit(f"{u['id']}: lipsește fotografia foto/{f}")
+    for c in CONSUMABILE:
+        for f in [f"{c['id']}.jpg"] + [f"mari/{c['id']}{x}.jpg" for x in ['', *(f'-{i}' for i in range(2, 2 + len(c['detalii'])))]]:
+            if not (AICI / 'foto/consumabile' / f).exists():
+                raise SystemExit(f"{c['id']}: lipsește fotografia foto/consumabile/{f}")
+    (AICI / 'consumabile').mkdir(exist_ok=True)
+    for c in CONSUMABILE:
+        scrie(AICI / 'consumabile' / f"{c['id']}.html", fisa_consumabil(c, utilaje, categorii))
     dosar = AICI / 'utilaje'
     dosar.mkdir(exist_ok=True)
     scrie(AICI / 'index.html', index(utilaje, categorii))
