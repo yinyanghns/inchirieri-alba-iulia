@@ -23,7 +23,12 @@ main:focus{outline:0}
 .cauta input{flex:1;min-width:0;border:0;background:none;padding:11px 8px 11px 22px;border-radius:99px}
 .cauta button{border:0;background:var(--negru);border-radius:99px;width:62px;cursor:pointer;display:grid;place-items:center}
 .cauta svg{width:22px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
-.tel{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;text-decoration:none;white-space:nowrap}.tel svg,.lista-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tel{position:relative;flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;font-weight:700;font-size:20px;text-decoration:none;white-space:nowrap}.tel svg{position:relative;z-index:2}
+/* Numărul iese din butonul rotund la trecerea cu mouse-ul sau cu tasta Tab, fără să miște restul barei */
+.tel span{position:absolute;z-index:1;right:0;top:0;height:100%;display:flex;align-items:center;padding:0 54px 0 24px;border-radius:99px;background:#fff;box-shadow:0 4px 16px rgba(26,24,22,.22);visibility:hidden;clip-path:inset(0 0 0 calc(100% - 48px) round 99px);transition:clip-path .28s ease,visibility 0s .28s}
+.tel:focus-visible span{visibility:visible;clip-path:inset(-20px round 99px);transition:clip-path .28s ease}
+@media(hover:hover){.tel:hover span{visibility:visible;clip-path:inset(-20px round 99px);transition:clip-path .28s ease}}
+@media(prefers-reduced-motion:reduce){.tel span,.tel:hover span,.tel:focus-visible span{transition:none}}.tel svg,.lista-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lista-btn{position:relative;flex:none;display:grid;place-items:center;width:48px;height:48px;background:var(--negru);color:#fff;text-decoration:none;border-radius:50%;font-weight:700}
 .lista-btn b{position:absolute;top:-5px;right:-7px;min-width:24px;height:24px;line-height:24px;text-align:center;font-size:14px;background:#fff;color:var(--negru);border-radius:99px;padding:0 6px}
 .info{background:var(--gri);font-size:15px}.info .lat{display:flex;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
@@ -151,8 +156,8 @@ html{--bara:84px;scroll-padding-top:var(--bara)}
 html,body{overflow-x:clip;overscroll-behavior-x:none}
 header{display:contents}.bara{position:sticky;top:0;z-index:5}
 @media(max-width:700px){html{--bara:122px}.bara-in{row-gap:10px;padding-top:8px;padding-bottom:8px}.logo img{height:48px}}
-@media(max-width:1000px){.logo img{height:56px}.tel{flex:none;justify-content:center;width:46px;height:46px;border-radius:50%;background:#fff}.tel span{display:none}}
-@media(max-width:700px){.bara-in{column-gap:10px}.logo{flex:1 1 0;min-width:0}.logo img{max-width:100%;object-fit:contain;object-position:left}.logo img{height:48px}.lista-btn{width:46px;height:46px}}
+@media(max-width:1000px){.logo img{height:56px}}
+@media(max-width:700px){.bara-in{column-gap:10px}.tel{width:46px;height:46px}.logo{flex:1 1 0;min-width:0}.logo img{max-width:100%;object-fit:contain;object-position:left}.logo img{height:48px}.lista-btn{width:46px;height:46px}}
 .meniu{z-index:4;position:relative;background:#fff}
 .meniu>.lat{display:flex;gap:0 clamp(16px,calc((100vw - 1040px)/8),34px);overflow-x:auto;scrollbar-width:none;list-style:none}
 .cat{flex:none}.cat>a{display:inline-block;vertical-align:top;text-decoration:none;line-height:26px;padding:11px 0 8px;border-bottom:3px solid transparent}
