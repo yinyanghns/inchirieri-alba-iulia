@@ -236,3 +236,8 @@ dl.date{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px;ma
 .spune p{font-size:19px;margin:0;max-width:22em;text-wrap:balance}.spune .sisteme{display:flex;gap:10px;margin-top:24px}.sisteme span{border:1px solid #8b857e;border-radius:99px;padding:8px 18px;font-size:16px;font-weight:600}
 .mana{height:430px;overflow:hidden;border-radius:0 18px 18px 0;background:linear-gradient(7deg,#eceae7 46%,var(--galben) 46.2%)}.mana img{display:block;height:500px;width:auto;margin:22px auto 0}
 @media(max-width:700px){.aplicatie{grid-template-columns:1fr;padding-top:40px;padding-bottom:40px}.spune{border-radius:18px 18px 0 0}.mana{height:380px;border-radius:0 0 18px 18px}.mana img{height:440px}}
+/* Disponibilitate */
+#liber{margin:14px 0 0;font-size:16px;line-height:1.45}#liber:empty{display:none}#liber.da{color:#14532d;font-weight:600}#liber.nu{background:#fdeaea;color:#8c1d18;border-radius:12px;padding:12px 16px}#liber .link{font-weight:700;color:inherit;padding:4px 0}
+.btn:disabled,.btn.oprit{background:#dddad5;color:#5e5a55;cursor:not-allowed}
+.ocupate{border:1px solid var(--linie);border-radius:14px;margin-top:18px}.ocupate summary{padding:14px 18px;font-weight:600;cursor:pointer}.ocupate form,.ocupate ul{margin:0;padding:0 18px 18px}.ocupate ul{list-style:none}.ocupate li{padding:10px 0;border-top:1px solid var(--linie)}.ocupate small{display:block;color:var(--stins);font-size:14px}#f-adauga p{margin:0 0 14px;padding:0;max-width:none;text-align:left}#f-adauga #stare-adauga{margin:14px 0 0}#stare-adauga:empty{display:none}
+.unelte select{display:block;width:100%;min-height:50px;margin-top:6px;border:1px solid #8d8780;border-radius:14px;padding:0 14px;font:inherit;font-weight:400;background:#fff;color:inherit}

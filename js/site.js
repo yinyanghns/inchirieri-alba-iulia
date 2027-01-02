@@ -11,7 +11,7 @@ const zile = n => n === 1 ? '1 zi' : n + cuDe(n) + ' zile';
 const nrZile = v => Math.min(365, Math.max(1, Math.floor(+v) || 1));
 const LIN = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 const azi = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
-const tarife = el => { const [zi, sapt, luna] = el.dataset.tarife.split(' ').map(Number); return { zi, sapt, luna }; };
+const tarife = el => { const [zi, sapt, luna] = el.dataset.tarife.split(' ').map(Number); return { zi, sapt, luna, bucati: +el.dataset.bucati || 1 }; };
 
 // Cel mai mic preț care acoperă n zile (lună = 30 de zile, săptămână = 7)
 function cost(u, n) {
@@ -21,6 +21,67 @@ function cost(u, n) {
     min = Math.min(min, l * u.luna + s * u.sapt + rest * u.zi);
   }
   return min;
+}
+
+// ——— Disponibilitate: documentul public ocupat/toate spune numai ce utilaje sunt date și între ce zile, nu cui ———
+// p = { numărul comenzii: { u: [id-urile utilajelor], de: 'AAAA-LL-ZZ', pana: 'AAAA-LL-ZZ' } }, cu ambele zile cuprinse
+const plusZile = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const ziuaRo = d => d.split('-').reverse().join('.');
+// Comenzile care se suprapun cu perioada, dacă într-una din zile nu mai rămâne nicio bucată liberă
+function ocupatDe(p, u, de, n) {
+  const pana = plusZile(de, n - 1), l = Object.entries(p).map(([nr, x]) => ({ nr, ...x })).filter(x => x.u.includes(u.id) && x.de <= pana && x.pana >= de);
+  return [de, ...l.map(x => x.de).filter(z => z > de)].some(z => l.filter(x => x.de <= z && x.pana >= z).length >= u.bucati) ? l : [];
+}
+// Prima zi de lucru de la care toate utilajele sunt libere n zile la rând
+function primaLibera(p, utilaje, de, n) {
+  for (let i = 0; i < 2000; i++) {
+    const zi = new Date(de + 'T12:00:00Z').getUTCDay(), l = utilaje.flatMap(u => ocupatDe(p, u, de, n));
+    if (l.length) de = plusZile(l.map(x => x.pana).sort()[0], 1);
+    else if (zi % 6 === 0) de = plusZile(de, 1);
+    else return de;
+  }
+  return '';
+}
+window.inchirieri = { cost, plusZile, ziuaRo, ocupatDe };
+let ocupari = null, aduse = 0;
+async function aduOcuparile() {
+  if (Date.now() - aduse < 2e4) return;
+  aduse = Date.now();
+  try {
+    if (window.FIREBASE === undefined) await new Promise((gata, nu) => {
+      const s = $('#js-firebase') || scriptNou('firebase');
+      s.addEventListener('load', gata); s.addEventListener('error', nu);
+    });
+    const f = window.FIREBASE; if (!f) return;
+    const r = await fetch(`${f.proba ? 'http://127.0.0.1:8180' : 'https://firestore.googleapis.com'}/v1/projects/${f.projectId}/databases/(default)/documents/ocupat/toate?key=${f.apiKey}`, { cache: 'no-store' });
+    if (r.status === 404) ocupari = {}; // încă nu este nimic închiriat
+    if (!r.ok) return;
+    const p = {};
+    for (const [nr, x] of Object.entries((await r.json()).fields?.p?.mapValue.fields || {})) {
+      const c = x.mapValue.fields;
+      p[nr] = { u: (c.u.arrayValue.values || []).map(v => v.stringValue), de: c.de.stringValue, pana: c.pana.stringValue };
+    }
+    ocupari = p;
+  } catch (e) {} // fără internet sau fără date: comanda merge mai departe, iar firma o verifică la confirmare
+}
+function scriptNou(n) {
+  const s = document.createElement('script');
+  s.src = RAD + 'js/' + n + '.js' + VERSIUNE; s.async = false; s.id = 'js-' + n; document.body.append(s);
+  return s;
+}
+// Scrie sub perioadă dacă utilajele sunt libere. Întoarce true dacă nu se pot cere în zilele alese.
+function arataLiber(utilaje, re) {
+  const a = $('#liber'), de = dataBuna(), n = lista.zile;
+  const pune = (html, fel = '') => { if (a.innerHTML !== html) a.innerHTML = html; a.className = fel; };
+  if (!de) { pune('Alege data de început.'); return false; }
+  if (!ocupari) { pune(''); return false; }
+  const luate = utilaje.filter(u => ocupatDe(ocupari, u, de, n).length);
+  if (!luate.length) { pune(utilaje.length > 1 ? 'Toate sunt disponibile în această perioadă.' : 'Disponibil în această perioadă.', 'da'); return false; }
+  const libera = primaLibera(ocupari, utilaje, de, n);
+  pune(`<strong>${utilaje.length > 1 ? luate.map(u => esc(u.titlu)).join(', ') + ': i' : 'I'}ndisponibil în această perioadă.</strong> ${libera ? `Prima dată liberă pentru ${zile(n)}: <button type="button" class="link" data-libera="${libera}">${ziuaRo(libera)}</button>` : 'Sună-ne și găsim o soluție.'}`, 'nu');
+  const b = a.querySelector('button');
+  if (b) b.onclick = () => { lista.data = libera; $('#data').value = libera; salveaza(); re(); $('#data').focus(); };
+  return true;
 }
 
 // ——— Lista clientului: aceeași pe toate paginile ———
@@ -69,7 +130,7 @@ function arataSalvarea(nr, gata) {
 addEventListener('comenzi-duse', () => arataSalvarea(nrAratat, true));
 function incarcaContul() {
   if ($('#js-cont')) return;
-  ['firebase', 'cont'].forEach(n => { const s = document.createElement('script'); s.src = RAD + 'js/' + n + '.js' + VERSIUNE; s.async = false; s.id = 'js-' + n; document.body.append(s); });
+  ['firebase', 'cont'].forEach(n => { if (!$('#js-' + n)) scriptNou(n); });
 }
 const adresaListei = () => RAD + 'index.html' + (memorie ? '' : '?lista=' + encodeURIComponent(JSON.stringify(lista))) + '#lista';
 let ceas;
@@ -81,13 +142,14 @@ function comuta(id) {
 }
 const dataBuna = () => lista.data >= azi() ? lista.data : '';
 const perioada = () => `<div class="campuri"><label>Data de început<input type="date" id="data" min="${azi()}" value="${dataBuna()}"></label>
-<div><label for="zile">Număr de zile</label><div class="pas"><button type="button" data-pas="-1" aria-label="O zi mai puțin">−</button><input type="number" id="zile" min="1" max="365" inputmode="numeric" value="${lista.zile}"><button type="button" data-pas="1" aria-label="O zi în plus">+</button></div></div></div>`;
+<div><label for="zile">Număr de zile</label><div class="pas"><button type="button" data-pas="-1" aria-label="O zi mai puțin">−</button><input type="number" id="zile" min="1" max="365" inputmode="numeric" value="${lista.zile}"><button type="button" data-pas="1" aria-label="O zi în plus">+</button></div></div></div><p id="liber" role="status"></p>`;
 function legaPerioada(re) {
   const z = $('#zile'), pune = v => { lista.zile = nrZile(v); salveaza(); re(); };
   z.oninput = () => pune(z.value);
   z.onblur = () => { z.value = lista.zile; };
   $$('[data-pas]').forEach(b => { b.onclick = () => { pune(lista.zile + +b.dataset.pas); z.value = lista.zile; }; });
   $('#data').onchange = e => { lista.data = e.target.value; salveaza(); re(); };
+  aduOcuparile().then(() => { if (z.isConnected) re(); });
 }
 
 // ——— Meniul: la trecerea cu mouse-ul, fiecare categorie își arată utilajele ———
@@ -175,7 +237,7 @@ const cautaInCatalog = e => { e.preventDefault(); location.href = RAD + 'index.h
 // ——— Pagina unui utilaj ———
 function paginaUtilaj(f) {
   const u = { id: f.dataset.id, ...tarife(f) };
-  const re = () => { $('#pt').textContent = 'Total pentru ' + zile(lista.zile); $('#suma').textContent = lei(cost(u, lista.zile)); };
+  const re = () => { $('#inchiriaza').disabled = arataLiber([u], re); $('#pt').textContent = 'Total pentru ' + zile(lista.zile); $('#suma').textContent = lei(cost(u, lista.zile)); };
   reia = () => { $('#perioada').innerHTML = perioada(); legaPerioada(re); re(); };
   reia(); arataCategoria();
   $('#inchiriaza').onclick = () => { if (!lista.iduri.includes(u.id)) lista.iduri.push(u.id); salveaza(); location.href = adresaListei(); };
@@ -261,12 +323,20 @@ ${c ? '' : '<p class="intro">Utilaje pentru construcții, renovări și grădin�
 <div class="rezerva">${perioada()}<div class="total"><span id="pt"></span><b id="suma"></b></div><p class="mic">Estimare. Rezervarea este valabilă după ce o confirmăm.</p>
 <div class="butoane"><a class="btn" id="trimite" target="_blank" rel="noopener">Trimite pe WhatsApp</a><a class="btn negru" href="tel:+${TEL}">Sună: +40 765 860 296</a></div></div></div>`;
     const re = () => {
+      const oprit = arataLiber(l, re); $('#trimite').classList.toggle('oprit', oprit); $('#trimite').setAttribute('aria-disabled', oprit);
       const n = lista.zile, total = l.reduce((s, u) => s + cost(u, n), 0);
       l.forEach(u => { $(`[data-cost="${u.id}"]`).textContent = lei(cost(u, n)); });
       $('#pt').textContent = 'Total pentru ' + zile(n); $('#suma').textContent = lei(total);
       const d = dataBuna().split('-').reverse().join('.');
       $('#trimite').href = `https://wa.me/${TEL}?text=` + encodeURIComponent(`Bună ziua! Aș dori să închiriez:\n${l.map(u => '- ' + u.titlu).join('\n')}\nPerioada: ${zile(n)}${d ? ', din ' + d : ''}\nTotal estimat: ${lei(total)}\nSunt disponibile?`);
     };
+    // Fără dată sau cu un utilaj deja închiriat, comanda nu pleacă
+    $('#trimite').addEventListener('click', e => {
+      const oprit = arataLiber(l, re);
+      if (!oprit && dataBuna()) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      $('#liber').className = 'nu'; $('#data').focus(); $('#liber').scrollIntoView({ block: 'center', behavior: LIN });
+    });
     // Clientul intrat în cont găsește comanda și la „Comenzile mele”
     const idClient = dinCont('cont-id');
     if (idClient) {
@@ -343,6 +413,7 @@ ${c ? '' : '<p class="intro">Utilaje pentru construcții, renovări și grădin�
 
 citeste();
 meniu();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && $('#liber')) aduOcuparile().then(() => { const d = $('#data'); if (d && !d.matches(':focus') && !$('#telefon')?.matches(':focus')) d.onchange({ target: d }); }); });
 if ($('.fisa')) paginaUtilaj($('.fisa'));
 else if ($('.cont, .text')) $('#cauta').onsubmit = cautaInCatalog;
 else paginaPrincipala();

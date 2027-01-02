@@ -66,7 +66,8 @@ def intrebari(perioada_minima):
 def tarife(u):
     """Tarifele pe zi, săptămână și lună, pentru calculele din js/site.js."""
     t = u['tarife']
-    return f'data-tarife="{t["zi"]} {t.get("saptamana", 0)} {t.get("luna", 0)}"'
+    # „bucati” în utilaje.json: câte utilaje la fel are firma (dacă lipsește, unul)
+    return f'data-tarife="{t["zi"]} {t.get("saptamana", 0)} {t.get("luna", 0)}"' + (f' data-bucati="{u["bucati"]}"' if u.get('bucati', 1) > 1 else '')
 
 
 def meniu(categorii, rad, acasa, activ):
@@ -407,6 +408,7 @@ def admin(categorii):
     """Pagina firmei cu toate comenzile. Partea vie este în sursa/admin.js; accesul îl dau regulile bazei de date."""
     stari = ''.join(f'<button type="button" data-stare="{s}" aria-pressed="false">{n} <b>0</b></button>' for s, n in
                     (('trimisa', 'Noi'), ('confirmata', 'Confirmate'), ('finalizata', 'Finalizate'), ('anulata', 'Anulate'), ('', 'Toate')))
+    optiuni = ''.join(f'<optgroup label="{e(c)}">' + ''.join(f'<option value="{u["id"]}" {tarife(u)}>{e(titlu(u))}</option>' for u in l) + '</optgroup>' for c, l in categorii.items())
     continut = f'''<main class="lat cont admin" id="continut">
 <h1>Comenzile firmei</h1>
 <p data-admin="afara" hidden>Mai întâi <a href="cont.html#intra">intră în cont</a>.</p>
@@ -415,6 +417,15 @@ def admin(categorii):
 <div class="unelte"><label class="perioada-c">Arată<select id="perioada"></select></label>
 <label>Caută<input id="cauta-c" type="search" placeholder="Nume, telefon sau număr" autocomplete="off"></label>
 <button type="button" class="btn negru" id="din-nou">Actualizează</button></div>
+<details class="ocupate" id="adauga"><summary>Adaugă o închiriere</summary>
+<form id="f-adauga"><p>Pentru clienții care sună sau vin la sediu. Zilele se ocupă imediat și pe site.</p>
+<div class="unelte"><label>Utilaj<select name="utilaj" required><option value="">Alege</option>{optiuni}</select></label>
+<label>Data de început<input name="data" type="date" required></label>
+<label>Număr de zile<input name="zile" type="number" min="1" max="365" value="1" inputmode="numeric" required></label>
+<label>Nume client<input name="nume" required maxlength="200" autocomplete="off"></label>
+<label>Telefon<input name="telefon" type="tel" maxlength="30" autocomplete="off"></label>
+<button class="btn">Salvează</button></div><p id="stare-adauga" role="status"></p></form></details>
+<details class="ocupate"><summary>Utilaje închiriate (<span id="nr-ocupate">0</span>)</summary><ul id="ocupate"></ul></details>
 <div class="stari" id="stari" role="group" aria-label="Starea comenzii">{stari}</div>
 <p id="stare-comenzi" role="status"></p>
 <ul class="comenzi" id="comenzi"></ul>

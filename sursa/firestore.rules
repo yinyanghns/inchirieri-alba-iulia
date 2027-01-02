@@ -21,23 +21,32 @@ service cloud.firestore {
     // Comenzile: clientul le vede pe ale lui, firma pe toate. După trimitere se schimbă numai starea, numai de firmă.
     match /comenzi/{nr} {
       allow read: if sef() || (intrat() && resource.data.client == request.auth.uid);
+      // Clientul trimite comanda lui; firma poate adăuga o închiriere făcută la telefon sau la sediu (fără cont, deja confirmată)
       allow create: if intrat()
         && nr.matches('^[0-9]{6}-[A-Z0-9]{5}$')
         && request.resource.data.keys().hasOnly(['client', 'nume', 'email', 'telefon', 'utilaje', 'zile', 'data', 'total', 'stare', 'creat'])
         && request.resource.data.keys().hasAll(['client', 'nume', 'email', 'telefon', 'utilaje', 'zile', 'data', 'total', 'stare', 'creat'])
-        && request.resource.data.client == request.auth.uid
-        && request.resource.data.email == request.auth.token.email
+        && ((request.resource.data.client == request.auth.uid
+            && request.resource.data.email == request.auth.token.email
+            && request.resource.data.stare == 'trimisa')
+          || (sef() && request.resource.data.client == '' && request.resource.data.email == ''
+            && request.resource.data.stare == 'confirmata'))
         && request.resource.data.nume is string && request.resource.data.nume.size() <= 200
         && request.resource.data.telefon is string && request.resource.data.telefon.size() <= 30
         && request.resource.data.utilaje is list && request.resource.data.utilaje.size() > 0 && request.resource.data.utilaje.size() <= 60
         && request.resource.data.zile is int && request.resource.data.zile >= 1 && request.resource.data.zile <= 365
         && request.resource.data.data is string && request.resource.data.data.size() <= 10
         && request.resource.data.total is number && request.resource.data.total >= 0
-        && request.resource.data.stare == 'trimisa'
         && request.resource.data.creat == request.time;
       allow update: if sef()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stare'])
         && request.resource.data.stare in ['trimisa', 'confirmata', 'finalizata', 'anulata'];
+    }
+
+    // Zilele ocupate: le vede oricine (numai utilaje și date, fără clienți), le schimbă numai firma
+    match /ocupat/toate {
+      allow get: if true;
+      allow create, update: if sef() && request.resource.data.keys().hasOnly(['p']) && request.resource.data.p is map;
     }
   }
 }

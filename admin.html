@@ -9,7 +9,7 @@
 <link rel="icon" href="./foto/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./foto/icon.png">
 <script>document.documentElement.className = 'js'</script>
-<link rel="stylesheet" href="./css/stil.css?v=8b5b16fa">
+<link rel="stylesheet" href="./css/stil.css?v=b2765aa6">
 </head>
 <body data-rad="./">
 <a class="salt" href="#continut">Sari la conținut</a>
@@ -120,6 +120,15 @@
 <div class="unelte"><label class="perioada-c">Arată<select id="perioada"></select></label>
 <label>Caută<input id="cauta-c" type="search" placeholder="Nume, telefon sau număr" autocomplete="off"></label>
 <button type="button" class="btn negru" id="din-nou">Actualizează</button></div>
+<details class="ocupate" id="adauga"><summary>Adaugă o închiriere</summary>
+<form id="f-adauga"><p>Pentru clienții care sună sau vin la sediu. Zilele se ocupă imediat și pe site.</p>
+<div class="unelte"><label>Utilaj<select name="utilaj" required><option value="">Alege</option><optgroup label="Demolare"><option value="gsh-11-e" data-tarife="100 500 1500">Ciocan demolator Bosch GSH 11 E</option><option value="gsh-16-28" data-tarife="150 750 2000">Ciocan demolator Bosch GSH 16-28</option><option value="gsh-27-vc" data-tarife="180 900 2700">Ciocan demolator Bosch GSH 27 VC</option></optgroup><optgroup label="Găurire și foraj"><option value="gbh-2-26" data-tarife="35 175 500">Ciocan rotopercutor Bosch GBH 2-26 DFR</option><option value="gbh-5-40" data-tarife="70 350 1000">Ciocan rotopercutor Bosch GBH 5-40 DCE</option><option value="gbh-7-46" data-tarife="80 400 1200">Ciocan rotopercutor Bosch GBH 7-46 DE</option><option value="gbh-11" data-tarife="100 500 1500">Ciocan rotopercutor Bosch GBH 11 DE</option><option value="foreza-active" data-tarife="250 1200 3000">Foreză de pământ cu roți Active</option><option value="foreza-stihl" data-tarife="200 1000 2500">Foreză de pământ manuală Stihl</option></optgroup><optgroup label="Compactare"><option value="mikasa-mtx-70" data-tarife="150 750 2000">Mai compactor Mikasa MTX-70</option><option value="placa-100" data-tarife="100 500 2000">Placă compactoare 100 kg</option><option value="placa-90" data-tarife="100 500 2000">Placă compactoare 90 kg</option><option value="placa-80" data-tarife="100 500 2000">Placă compactoare 80 kg Dedra</option><option value="placa-65" data-tarife="100 500 2000">Placă compactoare 65 kg</option></optgroup><optgroup label="Generatoare și pompe"><option value="kde-280-ew" data-tarife="250 1250 2500">Generator electric Kipor KDE 280 EW</option><option value="kge-12e" data-tarife="150 750 2000">Generator electric Kipor KGE12E</option><option value="kge-6500x" data-tarife="100 500 1500">Generator electric Kipor KGE6500X</option><option value="motopompa" data-tarife="50 250 750">Motopompă Kipor</option></optgroup><optgroup label="Ridicare, sudură și vopsit"><option value="lift-geda" data-tarife="200 1000 3000">Lift de materiale GEDA</option><option value="aparat-sudura" data-tarife="70 350 1000">Aparat de sudură Telwin</option><option value="pistol-vopsit" data-tarife="30 100 250">Pistol de vopsit</option></optgroup><optgroup label="Betoane"><option value="taietor-beton" data-tarife="150 750 2000">Tăietor de beton</option><option value="vibrator-beton" data-tarife="100 500 1000">Vibrator de beton Dingo</option><option value="rigla-vibranta" data-tarife="100 500 1000">Riglă vibrantă 2,50 m Masalta</option><option value="slefuitor-beton" data-tarife="250 1250 2500">Șlefuitor de beton</option><option value="betoniera" data-tarife="60 300 900">Betonieră 160 litri</option></optgroup><optgroup label="Tăiere și șlefuire"><option value="circular" data-tarife="100 500 1000">Circular</option><option value="circular-mana" data-tarife="40 150 300">Circular de mână</option><option value="polizor" data-tarife="50 200 400">Polizor unghiular</option></optgroup><optgroup label="Grădină"><option value="foarfeca-gard-viu" data-tarife="30 130 300">Foarfecă pentru gard viu</option><option value="drujba" data-tarife="80 400 800">Drujbă Husqvarna 270</option></optgroup></select></label>
+<label>Data de început<input name="data" type="date" required></label>
+<label>Număr de zile<input name="zile" type="number" min="1" max="365" value="1" inputmode="numeric" required></label>
+<label>Nume client<input name="nume" required maxlength="200" autocomplete="off"></label>
+<label>Telefon<input name="telefon" type="tel" maxlength="30" autocomplete="off"></label>
+<button class="btn">Salvează</button></div><p id="stare-adauga" role="status"></p></form></details>
+<details class="ocupate"><summary>Utilaje închiriate (<span id="nr-ocupate">0</span>)</summary><ul id="ocupate"></ul></details>
 <div class="stari" id="stari" role="group" aria-label="Starea comenzii"><button type="button" data-stare="trimisa" aria-pressed="false">Noi <b>0</b></button><button type="button" data-stare="confirmata" aria-pressed="false">Confirmate <b>0</b></button><button type="button" data-stare="finalizata" aria-pressed="false">Finalizate <b>0</b></button><button type="button" data-stare="anulata" aria-pressed="false">Anulate <b>0</b></button><button type="button" data-stare="" aria-pressed="false">Toate <b>0</b></button></div>
 <p id="stare-comenzi" role="status"></p>
 <ul class="comenzi" id="comenzi"></ul>
@@ -134,8 +143,8 @@
 </div><div class="drepturi"><div class="lat">© Alba Utilaje, Alba Iulia. Imaginile cu utilajele în lucru sunt ilustrative, generate cu AI.</div></div></footer>
 <a class="ajutor" href="https://wa.me/40765860296" target="_blank" rel="noopener" aria-label="Scrie-ne pe WhatsApp" title="Scrie-ne pe WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 <div id="anunt" role="status" aria-live="polite"></div>
-<script src="./js/site.js?v=8b5b16fa"></script>
-<script src="./js/firebase.js?v=8b5b16fa"></script>
-<script src="./js/admin.js?v=8b5b16fa"></script>
+<script src="./js/site.js?v=b2765aa6"></script>
+<script src="./js/firebase.js?v=b2765aa6"></script>
+<script src="./js/admin.js?v=b2765aa6"></script>
 </body>
 </html>
