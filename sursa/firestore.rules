@@ -43,6 +43,19 @@ service cloud.firestore {
         && request.resource.data.stare in ['trimisa', 'confirmata', 'finalizata', 'anulata'];
     }
 
+    // Utilajele și consumabilele schimbate din aplicația firmei, și fotografiile lor: le vede oricine, le schimbă numai firma
+    match /catalog/site {
+      allow get: if true;
+      allow create, update: if sef() && request.resource.data.keys().hasOnly(['v', 'json'])
+        && request.resource.data.v is int && request.resource.data.json is string && request.resource.data.json.size() < 900000;
+    }
+    match /poze/{id} {
+      allow get: if true;
+      allow create: if sef() && id.matches('^[a-z0-9]{20}$') && request.resource.data.keys().hasOnly(['d'])
+        && request.resource.data.d is string && request.resource.data.d.size() < 900000;
+      allow delete: if sef();
+    }
+
     // Zilele ocupate: le vede oricine (numai utilaje și date, fără clienți), le schimbă numai firma
     match /ocupat/toate {
       allow get: if true;

@@ -349,7 +349,8 @@ function paginaPrincipala() {
     return { id: el.dataset.id, plus: copie };
   });
   const CONS = JSON.parse($('#date-consumabile').textContent);
-  const consLista = () => lista.cons.map(c => ({ ...c, nume: CONS[c.id][0], pret: CONS[c.id][1][c.v] || 0 }));
+  const adresaC = id => `consumabile/${CONS[id][3] ? 'nou.html?id=' + id : id + '.html'}`; // [nume, variante, fotografia din aplicație, adăugat din aplicație]
+  const consLista = () => lista.cons.map(c => ({ ...c, nume: CONS[c.id][0], pret: CONS[c.id][1][c.v] || 0, foto: CONS[c.id][2] || `foto/consumabile/${c.id}.jpg` }));
   const gaseste = id => UTILAJE.find(u => u.id === id);
   const utilaje = n => n === 1 ? '1 utilaj' : n + cuDe(n) + ' utilaje';
   const curata = () => { lista.iduri = lista.iduri.filter(gaseste); lista.cons = lista.cons.filter(c => Object.hasOwn(CONS, c.id) && Object.hasOwn(CONS[c.id][1], c.v)); };
@@ -375,7 +376,7 @@ function paginaPrincipala() {
     $('#grila').replaceChildren(...r.map(u => u.el));
     $('#gol').hidden = r.length > 0;
     const gasite = filtru.q.trim() ? Object.entries(CONS).filter(([, [nume]]) => cuvC.every(c => norm(nume).includes(c))) : [];
-    $('#si-cons').innerHTML = gasite.length ? 'Consumabile: ' + gasite.slice(0, 5).map(([id, [nume]]) => `<a href="consumabile/${id}.html">${esc(nume)}</a>`).join(', ') : '';
+    $('#si-cons').innerHTML = gasite.length ? 'Consumabile: ' + gasite.slice(0, 5).map(([id, [nume]]) => `<a href="${adresaC(id)}">${esc(nume)}</a>`).join(', ') : '';
     butoane();
   }
   function catalog() {
@@ -398,7 +399,7 @@ ${c ? '' : '<p class="intro">Utilaje pentru construcții, renovări și grădin�
     document.title = 'Lista mea | Alba Utilaje';
     const l = lista.iduri.map(gaseste), cons = consLista();
     if (!l.length && !cons.length) { main.innerHTML = '<h1>Lista mea</h1><p class="gol">Lista este goală. Adaugă utilajele de care ai nevoie și îți calculăm prețul.</p><a class="btn" href="#utilaje">Vezi utilajele</a>'; return; }
-    main.innerHTML = `<div class="lista"><h1>Lista mea</h1><ul class="randuri">${l.map(u => `<li><img src="${u.foto}" alt=""><a href="${u.url}">${esc(u.titlu)}</a><b data-cost="${u.id}"></b><button class="link" data-scoate="${u.id}" aria-label="Scoate ${esc(u.titlu)}">Scoate</button></li>`).join('')}${cons.map((c, i) => `<li class="cons"><img src="foto/consumabile/${c.id}.jpg" alt=""><div><a href="consumabile/${c.id}.html">${esc(c.nume)}</a><small>${esc(c.v)}</small><label>Bucăți <input type="number" min="1" max="99" inputmode="numeric" value="${c.n}" data-bucati="${i}"></label></div><b data-cost-c="${i}"></b><button class="link" data-scoate-c="${i}" aria-label="Scoate ${esc(c.nume)}, ${esc(c.v)}">Scoate</button></li>`).join('')}</ul>
+    main.innerHTML = `<div class="lista"><h1>Lista mea</h1><ul class="randuri">${l.map(u => `<li><img src="${u.foto}" alt=""><a href="${u.url}">${esc(u.titlu)}</a><b data-cost="${u.id}"></b><button class="link" data-scoate="${u.id}" aria-label="Scoate ${esc(u.titlu)}">Scoate</button></li>`).join('')}${cons.map((c, i) => `<li class="cons"><img src="${c.foto}" alt=""><div><a href="${adresaC(c.id)}">${esc(c.nume)}</a><small>${esc(c.v)}</small><label>Bucăți <input type="number" min="1" max="99" inputmode="numeric" value="${c.n}" data-bucati="${i}"></label></div><b data-cost-c="${i}"></b><button class="link" data-scoate-c="${i}" aria-label="Scoate ${esc(c.nume)}, ${esc(c.v)}">Scoate</button></li>`).join('')}</ul>
 <p class="inca"><a href="#utilaje">Adaugă alt utilaj</a> <a href="consumabile.html">Adaugă consumabile</a></p>
 <div class="rezerva">${l.length ? perioada() : ''}<div class="total"><span id="pt"></span><b id="suma"></b></div><p class="mic">${l.length ? 'Estimare. Rezervarea este valabilă după ce o confirmăm.' : 'Estimare.'}${cons.length ? ' Confirmăm noi prețul și stocul consumabilelor.' : ''}</p>
 <div class="butoane"><a class="btn" id="trimite" target="_blank" rel="noopener">Trimite pe WhatsApp</a><a class="btn negru" href="tel:+${TEL}">Sună: +40 765 860 296</a></div></div></div>`;
@@ -504,7 +505,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && $(
 consumabile();
 if ($('.consumabila')) paginaConsumabil($('.consumabila'));
 else if ($('.fisa')) paginaUtilaj($('.fisa'));
-else if ($('.cont, .text, .text-larg')) $('#cauta').onsubmit = cautaInCatalog;
+else if (!$('#date-consumabile')) $('#cauta').onsubmit = cautaInCatalog;
 else paginaPrincipala();
 // Clientul intrat în cont își vede numele în antet (îl pune sursa/cont.js)
 const semn = $('.cont-btn i');

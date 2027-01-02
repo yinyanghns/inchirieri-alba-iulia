@@ -11,3 +11,5 @@ Dacă firma are mai multe utilaje la fel, se pune `"bucati": 2` la utilaj, în `
 Consumabilele sunt în `consumabile.json`: `null` la preț înseamnă „Preț la cerere”, `pentru` spune la ce utilaje apar.
 Cât timp sunt doar exemple, `CONSUMABILE_PROVIZORII = True` în `genereaza.py` afișează avertismentul.
 Fiecare consumabil are pagina lui în `consumabile/`, făcută de `genereaza.py`. Fotografiile: `foto/consumabile/<id>.jpg` (mică) și `foto/consumabile/mari/<id>.jpg`, `-2`, `-3`, `-4` (întreagă și trei detalii, descrise la `detalii`).
+
+Prețurile, utilajele și consumabilele schimbate din aplicația de Windows a firmei stau în Firebase (`catalog/site`, fotografiile în `poze/`), iar `js/catalog.js` le pune peste paginile de aici. Șabloanele lui trebuie să rămână la fel ca în `genereaza.py`. Cele adăugate din aplicație se văd prin `utilaje/nou.html?id=…` și `consumabile/nou.html?id=…`.

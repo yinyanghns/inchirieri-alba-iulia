@@ -114,7 +114,10 @@ async function laGoogle() {
     state: stare, nonce: [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join(''), prompt: 'select_account', hl: 'ro',
   });
 }
-const raspuns = new URLSearchParams(location.hash.slice(1)), deLaGoogle = raspuns.has('state');
+const raspuns = new URLSearchParams(location.hash.slice(1)), dinAplicatie = raspuns.get('state')?.match(/^app\.(\d{4,5})\.[0-9a-f]{48}$/);
+// Aplicația firmei intră tot cu Google: răspunsul se dă mai departe programului de pe același calculator, care l-a cerut
+if (dinAplicatie) location.replace(`http://127.0.0.1:${dinAplicatie[1]}/${location.hash}`);
+const deLaGoogle = raspuns.has('state') && !dinAplicatie;
 if (deLaGoogle) history.replaceState(null, '', location.pathname);
 async function dinGoogle() {
   let plecare = {};

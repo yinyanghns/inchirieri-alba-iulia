@@ -61,9 +61,9 @@ def lista(texte):
     return '<ul>' + ''.join(f'<li>{e(t)}</li>' for t in texte) + '</ul>'
 
 
-def intrebari(perioada_minima):
+def intrebari(perioada_minima, prima=''):
     toate = [('Care este perioada minimă de închiriere?', perioada_minima)] + INTREBARI
-    return '\n'.join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in toate)
+    return '\n'.join(f'<details{prima if i == 0 else ""}><summary>{q}</summary><p>{r}</p></details>' for i, (q, r) in enumerate(toate))
 
 
 def tarife(u):
@@ -124,7 +124,7 @@ def galerie_consumabil(c):
 
 def fisa_consumabil(c, utilaje, categorii):
     variante = ''.join(f'<label><input type="radio" name="varianta" value="{e(v)}" data-pret="{"" if p is None else p}"' + daca(i == 0, 'checked') + f'><span>{e(v)}<small>{pret_ro(p)}</small></span></label>' for i, (v, p) in enumerate(c['variante'].items()))
-    potrivite = ''.join(f'<li><a href="../utilaje/{u["id"]}.html"><img src="../foto/{u["id"]}.jpg" alt="" width="600" height="600" loading="lazy">{e(titlu(u))}</a></li>' for u in utilaje if u['id'] in c['pentru'])
+    potrivite = ''.join(f'<li><a href="../utilaje/{u["id"]}.html"><img src="../foto/{u["id"]}.jpg" alt="" width="600" height="600" loading="lazy">{e(titlu(u))}</a></li>' for l in categorii.values() for u in l if u['id'] in c['pentru'])
     asemanatoare = '\n'.join(card_consumabil(x, '../') for x in CONSUMABILE if x['grup'] == c['grup'] and x is not c)
     avertisment = '<p class="nota">Secțiune în pregătire: produsul este un exemplu, iar imaginile sunt ilustrative, unele generate cu AI.</p>' if CONSUMABILE_PROVIZORII else ''
     main = f'''<main id="continut" class="lat" tabindex="-1">
@@ -191,7 +191,7 @@ def cadru(rad, titlu_pagina, descriere, continut, categorii, activ='', mesaj='',
 <script>document.documentElement.className = 'js'</script>
 <link rel="stylesheet" href="{rad}css/stil.css">
 </head>
-<body data-rad="{rad}">
+<body data-rad="{rad}"{' data-exemple' if CONSUMABILE_PROVIZORII else ''}>
 <a class="salt" href="#{'continut' if rad else 'utilaje'}">Sari la conținut</a>
 <header>
   <div class="bara"><div class="lat bara-in">
@@ -218,6 +218,7 @@ def cadru(rad, titlu_pagina, descriere, continut, categorii, activ='', mesaj='',
 </div><div class="drepturi"><div class="lat">© Alba Utilaje, Alba Iulia. Imaginile cu utilajele în lucru și cu consumabilele sunt ilustrative, generate sau editate cu AI.</div></div></footer>
 <a class="ajutor" href="https://wa.me/{TEL}{mesaj}" target="_blank" rel="noopener" aria-label="Scrie-ne pe WhatsApp" title="Scrie-ne pe WhatsApp">{WHATSAPP}</a>
 <div id="anunt" role="status" aria-live="polite"></div>
+<script src="{rad}js/catalog.js"></script>
 <script src="{rad}js/site.js"></script>
 </body>
 </html>
@@ -304,6 +305,8 @@ def index(utilaje, categorii):
     # Textele care depind de prețuri se schimbă singure odată cu ele
     fara_ora = ', '.join(e(titlu(u)) for u in utilaje if 'ora' not in u['tarife'])
     minim = f'Aproape toate utilajele se pot închiria și cu ora. De la o zi în sus: {fara_ora}.' if fara_ora else 'Toate utilajele se pot închiria și cu ora.'
+    # js/catalog.js reface răspunsul când tarifele se schimbă din aplicație
+    prima = f" data-fara-ora='{e(json.dumps({u['id']: titlu(u) for u in utilaje if 'ora' not in u['tarife']}, ensure_ascii=False))}'"
     cinci_zile = all(u['tarife'].get('saptamana', 0) <= 5 * u['tarife']['zi'] for u in utilaje)
     avantaj = 'O săptămână costă cel mult cât 5 zile' if cinci_zile else 'Cu cât închiriezi mai mult, cu atât plătești mai puțin pe zi'
     sus, jos = prima_pagina(utilaje, avantaj)
@@ -322,7 +325,7 @@ def index(utilaje, categorii):
 
 <section class="lat intrebari" id="intrebari">
   <h2>Întrebări frecvente</h2>
-{intrebari(minim)}
+{intrebari(minim, prima)}
 </section>
 
 {jos}
@@ -554,6 +557,7 @@ def confidentialitate(categorii):
 <li><strong>Parola:</strong> o păstrează Google Firebase în formă protejată. Noi nu o vedem.</li>
 <li><strong>Intrarea cu Google:</strong> primim de la Google numele, adresa de e-mail și, dacă ai, poza de profil. Nu primim parola ta Google.</li>
 <li><strong>Comenzile:</strong> utilajele, perioada, prețul estimat, telefonul și starea comenzii. Ne trebuie ca să pregătim închirierea.</li>
+<li><strong>Contractul de închiriere:</strong> numele, adresa, datele din actul de identitate și CNP-ul, utilajele, prețul și garanția. Le cerem la predare și le păstrăm pe calculatorul firmei, criptate, nu pe site.</li>
 <li><strong>Mesajele și apelurile:</strong> ce ne scrii pe WhatsApp sau ne spui la telefon, ca să îți răspundem.</li>
 </ul>
 <p>Folosim aceste date ca să facem ce ne-ai cerut: contul, comanda și contractul de închiriere. Unele acte, cum sunt facturile, trebuie păstrate prin lege. Nu vindem datele și nu le folosim pentru reclame.</p>
@@ -565,7 +569,7 @@ def confidentialitate(categorii):
 <li><strong>WhatsApp</strong> primește mesajul tău numai dacă alegi să ni-l trimiți pe acolo.</li>
 </ul>
 <h2>Ce rămâne în telefonul sau calculatorul tău</h2>
-<p>Site-ul păstrează în browser lista ta de utilaje și, dacă ai cont, faptul că ești intrat și comenzile care așteaptă să fie salvate. Sunt necesare ca site-ul să funcționeze. Nu folosim cookie-uri de reclamă sau de statistică.</p>
+<p>Site-ul păstrează în browser lista ta de utilaje, prețurile la zi și, dacă ai cont, faptul că ești intrat și comenzile care așteaptă să fie salvate. Sunt necesare ca site-ul să funcționeze. Nu folosim cookie-uri de reclamă sau de statistică.</p>
 <h2>Cât timp păstrăm datele</h2>
 <p>Datele contului și comenzile rămân cât timp ai cont. Dacă ne ceri să îl ștergem, le ștergem, în afară de cele pe care legea ne obligă să le păstrăm, cum sunt facturile.</p>
 <h2>Drepturile tale</h2>
@@ -573,6 +577,24 @@ def confidentialitate(categorii):
 <p>Dacă nu ești mulțumit, te poți plânge la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal: <a href="https://www.dataprotection.ro" target="_blank" rel="noopener">dataprotection.ro</a>.</p>
 </main>'''
     return cadru('./', 'Politica de confidențialitate | Alba Utilaje', 'Ce date folosește Alba Utilaje, de ce și ce drepturi ai.', continut, categorii).replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"' if FIRMA_PROVIZORIE else '<meta name="description"')
+
+
+def pagina_noua(fel, categorii):
+    """Pagina goală a utilajelor și consumabilelor adăugate din aplicația firmei: o umple js/catalog.js."""
+    continut = f'<main id="continut" class="lat" tabindex="-1" data-nou="{fel}"><p>Se încarcă…</p><noscript><p>Pentru această pagină este nevoie de JavaScript. Ne poți suna la {SUNA}.</p></noscript></main>'
+    return cadru('../', 'Alba Utilaje, Alba Iulia', 'Închirieri scule și utilaje în Alba Iulia.', continut, categorii, 'Consumabile' if fel == 'consumabil' else '').replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"')
+
+
+NEGASIT = '''<!doctype html>
+<html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Pagina nu există | Alba Utilaje</title>
+<body style="font:18px/1.5 sans-serif;margin:15vh auto;max-width:30em;padding:0 16px"><h1>Pagina nu există</h1><p><a id="acasa" href="/">Mergi la prima pagină</a></p>
+<script>
+// Utilajele adăugate din aplicația firmei nu au fișierul lor: utilaje/<id>.html duce la utilaje/nou.html?id=<id>
+const m = location.pathname.match(/^(.*\\/)(utilaje|consumabile)\\/([\\w-]+)\\.html$/);
+document.getElementById('acasa').href = m ? m[1] : location.pathname.replace(/[^/]*$/, '');
+if (m && m[3] !== 'nou') location.replace(m[1] + m[2] + '/nou.html?id=' + m[3]);
+</script></body></html>
+'''
 
 
 def scrie(cale, pagina):
@@ -606,7 +628,9 @@ def construieste():
     scrie(AICI / 'consumabile.html', pagina_consumabile(categorii))
     scrie(AICI / 'confidentialitate.html', confidentialitate(categorii))
     scrie(AICI / 'admin.html', admin(categorii))
-    pagini = {f"{u['id']}.html": fisa(u, categorii) for u in utilaje}
+    (AICI / '404.html').write_text(NEGASIT, encoding='utf-8')
+    scrie(AICI / 'consumabile/nou.html', pagina_noua('consumabil', categorii))
+    pagini = {f"{u['id']}.html": fisa(u, categorii) for u in utilaje} | {'nou.html': pagina_noua('utilaj', categorii)}
     for fisier, continut in pagini.items():
         scrie(dosar / fisier, continut)
     # Se șterg numai paginile utilajelor scoase din utilaje.json
