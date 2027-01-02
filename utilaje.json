@@ -335,6 +335,47 @@
     ]
   },
   {
+    "id": "ammann-atr68c",
+    "nume": "Mai compactor",
+    "model": "Ammann ATR68C",
+    "marca": "Ammann",
+    "categorie": "Compactare",
+    "tarife": {"ora": 45, "zi": 200, "saptamana": 1000, "luna": 3000},
+    "scurt": "Mai compactor pe benzină, pentru șanțuri și spații înguste.",
+    "descriere": [
+      "Bate pământul de 680 de ori pe minut și compactează până la 50 cm adâncime, în funcție de sol.",
+      "Mânerul amortizează vibrațiile, iar motorul se oprește singur când uleiul este prea puțin."
+    ],
+    "potrivit": [
+      "Șanțuri pentru țevi și cabluri",
+      "Umplutura de lângă fundații",
+      "Colțuri și suprafețe mici"
+    ],
+    "sfaturi": [
+      "Compactează în straturi subțiri, nu tot odată.",
+      "Pământul puțin umed se compactează mai bine decât cel uscat."
+    ],
+    "folosire": ["Materiale", "Pământ, argilă, nisip, balast"],
+    "protectie": "Căști antifonice, mănuși, bocanci de protecție",
+    "date": {
+      "Greutate": "68 kg",
+      "Forță de compactare": "11,5 kN",
+      "Talpă": "280 × 340 mm",
+      "Adâncime de compactare": "până la 50 cm",
+      "Motor": "Honda GXR120, benzină",
+      "Putere": "3 CP (2,2 kW)",
+      "Frecvență": "680 lovituri/min",
+      "Cursa tălpii": "65 mm",
+      "Viteză de avans": "13,5 m/min",
+      "Suprafață": "226,8 m²/h",
+      "Rezervor": "3,2 l"
+    },
+    "date_complete": true,
+    "foto": [
+      ["mari/ammann-atr68c.jpg", ""]
+    ]
+  },
+  {
     "id": "placa-100",
     "nume": "Placă compactoare 100 kg",
     "model": "",
@@ -379,23 +420,46 @@
   },
   {
     "id": "placa-80",
-    "nume": "Placă compactoare 80 kg",
-    "model": "Dedra",
+    "nume": "Placă compactoare 88 kg",
+    "model": "Dedra DED8830",
     "marca": "Dedra",
     "categorie": "Compactare",
     "tarife": {"ora": 35, "zi": 150, "saptamana": 750, "luna": 2250},
-    "in_lucru": {"foto": "placa-80.jpg"}, "scurt": "Placă compactoare Dedra de 80 kg pentru pavaje și alei.",
-    "descriere": ["Vibrează și tasează straturile de pietriș, nisip sau balast înainte de pavaj ori de turnarea betonului."],
-    "potrivit": ["Alei, curți și parcări cu pavaj", "Strat de balast sub șapă sau fundație", "Umpluturi de nisip și pietriș"],
+    "scurt": "Placă compactoare Dedra pe benzină, cu covor de cauciuc pentru pavaj.",
+    "descriere": [
+      "Vibrează și tasează straturile de pietriș, nisip sau balast înainte de pavaj ori de turnarea betonului. Compactează până la 20 cm adâncime.",
+      "Are roți de transport, iar viteza se reglează din manetă. Covorul de cauciuc inclus protejează pavelele."
+    ],
+    "potrivit": [
+      "Alei, curți și parcări cu pavaj",
+      "Strat de balast sub șapă sau fundație",
+      "Umpluturi de nisip și pietriș"
+    ],
     "sfaturi": [
       "Întinde materialul în straturi subțiri și treci de mai multe ori.",
-      "Pe pavaj, pune un covor de cauciuc sub placă, ca să nu zgârii pietrele."
+      "Pe pavaj, pune covorul de cauciuc sub placă, ca să nu zgârii pietrele."
     ],
     "folosire": ["Materiale", "Nisip, pietriș, balast, pavaj"],
     "protectie": "Căști antifonice, mănuși, bocanci de protecție",
-    "date": {"Greutate": "80 kg"},
-    "date_complete": false,
-    "foto": [["placa-80.jpg", ""]]
+    "date": {
+      "Greutate": "88 kg",
+      "Forță centrifugă": "15,5 kN",
+      "Talpă": "420 × 550 mm",
+      "Adâncime de compactare": "20 cm",
+      "Motor": "Loncin, benzină, în 4 timpi",
+      "Putere": "5,5 CP (4,1 kW)",
+      "Capacitate cilindrică": "196 cm³",
+      "Frecvență": "5.800 bătăi/min",
+      "Viteză de avans": "14,4 m/min",
+      "Rezervor": "3,6 l"
+    },
+    "date_complete": true,
+    "foto": [
+      ["mari/placa-80.jpg", ""],
+      ["mari/placa-80-2.jpg", "Văzută din față"],
+      ["mari/placa-80-3.jpg", "Mânerul și roțile de transport"],
+      ["mari/placa-80-4.jpg", "Motorul și talpa"]
+    ]
   },
   {
     "id": "placa-65",
@@ -445,6 +509,47 @@
     "foto": [["kde-280-ew.jpg", ""]]
   },
   {
+    "id": "trh-221",
+    "nume": "Generator de sudură",
+    "model": "TRH-221 Honda",
+    "marca": "Honda",
+    "categorie": "Generatoare și pompe",
+    "tarife": {"ora": 60, "zi": 300, "saptamana": 1500, "luna": 4500},
+    "scurt": "Generator pe benzină care și sudează, până la 200 A.",
+    "descriere": [
+      "Sudezi acolo unde nu ai curent și, în plus, alimentezi scule la 230 V sau trifazat.",
+      "Este mic și ușor de transportat, potrivit pentru șantiere și lucrări de întreținere."
+    ],
+    "potrivit": [
+      "Sudură pe șantier, fără priză",
+      "Garduri, porți și structuri metalice",
+      "Scule monofazate și trifazate"
+    ],
+    "sfaturi": [
+      "Folosește-l numai afară: gazele de eșapament sunt toxice.",
+      "Oprește-l și lasă-l să se răcească înainte să pui benzină.",
+      "Curăță rugina și vopseaua din zona sudată."
+    ],
+    "folosire": ["Alimentează", "Sudură cu electrod, scule electrice, iluminat"],
+    "protectie": "Mască de sudură, mănuși de sudură, haine groase, căști antifonice",
+    "date": {
+      "Curent de sudare": "200 A, curent continuu",
+      "Electrozi": "până la 4 mm",
+      "Putere trifazată": "6,5 kVA",
+      "Putere monofazată": "3,5 kVA",
+      "Motor": "Honda GX390, benzină",
+      "Ciclu de lucru": "200 A la 40%, 170 A la 60%",
+      "Turație": "3.000 rot/min",
+      "Clasă de protecție": "IP23",
+      "Greutate": "86 kg",
+      "Dimensiuni": "800 × 500 × 500 mm"
+    },
+    "date_complete": true,
+    "foto": [
+      ["mari/trh-221.jpg", ""]
+    ]
+  },
+  {
     "id": "kge-12e",
     "nume": "Generator electric",
     "model": "Kipor KGE12E",
@@ -481,6 +586,47 @@
       ["mari/kge-12e.jpg", ""],
       ["mari/kge-12e-2.jpg", "Panoul cu prize"],
       ["mari/kge-12e-3.jpg", "Rezervorul și panoul"]
+    ]
+  },
+  {
+    "id": "kde-12ea",
+    "nume": "Generator electric",
+    "model": "Kipor KDE12EA",
+    "marca": "Kipor",
+    "categorie": "Generatoare și pompe",
+    "tarife": {"ora": 45, "zi": 200, "saptamana": 1000, "luna": 3000},
+    "scurt": "Generator diesel de 9,5 kVA, cu pornire electrică.",
+    "descriere": [
+      "Poate alimenta mai multe scule odată: betonieră, ciocan demolator, iluminat.",
+      "Panoul digital arată tensiunea și curentul, iar generatorul se oprește singur când uleiul este prea puțin."
+    ],
+    "potrivit": [
+      "Șantiere fără curent",
+      "Pene de curent",
+      "Evenimente în aer liber"
+    ],
+    "sfaturi": [
+      "Folosește-l numai afară: gazele de eșapament sunt toxice.",
+      "Merge numai cu motorină. Oprește-l și lasă-l să se răcească înainte să alimentezi.",
+      "La pornire, motoarele electrice cer mult mai mult curent decât în timpul lucrului."
+    ],
+    "folosire": ["Alimentează", "Scule electrice, betoniere, pompe, iluminat"],
+    "protectie": "Căști antifonice, mănuși",
+    "date": {
+      "Putere maximă": "9,5 kVA",
+      "Putere nominală": "8,5 kVA",
+      "Combustibil": "motorină",
+      "Greutate": "200 kg",
+      "Tensiune": "230 V, monofazat",
+      "Motor": "Kipor KD2V80G, 2 cilindri, 794 cm³",
+      "Pornire": "electrică",
+      "Turație": "3.000 rot/min",
+      "Nivel de zgomot": "85 dB(A) la 7 m",
+      "Dimensiuni": "1.030 × 600 × 790 mm"
+    },
+    "date_complete": true,
+    "foto": [
+      ["mari/kde-12ea.jpg", ""]
     ]
   },
   {
@@ -526,38 +672,59 @@
   {
     "id": "lift-geda",
     "nume": "Lift de materiale",
-    "model": "GEDA",
+    "model": "GEDA Lift 250 Comfort",
     "marca": "GEDA",
     "categorie": "Ridicare, sudură și vopsit",
     "tarife": {"zi": 300, "saptamana": 1500, "luna": 4500},
-    "in_lucru": {"foto": "lift-geda.jpg"}, "scurt": "Lift înclinat pentru urcat materiale la etaj și pe acoperiș.",
+    "in_lucru": {"foto": "lift-geda.jpg"},
+    "scurt": "Lift înclinat pentru urcat materiale la etaj și pe acoperiș.",
     "descriere": [
       "Urcă țigle, saci, plăci și scule pe o șină rezemată de clădire, fără cărat pe scară.",
       "Este doar pentru materiale. Transportul persoanelor este interzis."
     ],
-    "potrivit": ["Acoperișuri și mansarde", "Renovări la etaj", "Montaj de panouri solare"],
-    "sfaturi": ["Ține liberă zona de sub lift cât timp lucrează.", "Măsoară înălțimea până la streașină înainte să ne suni."],
+    "potrivit": [
+      "Acoperișuri și mansarde",
+      "Renovări la etaj",
+      "Montaj de panouri solare"
+    ],
+    "sfaturi": [
+      "Ține liberă zona de sub lift cât timp lucrează.",
+      "Măsoară înălțimea până la streașină înainte să ne suni."
+    ],
     "folosire": ["Urcă", "Țigle, saci, plăci, cărămidă, scule"],
     "protectie": "Cască, mănuși, bocanci de protecție",
-    "date": {"Sarcină maximă": "250 kg", "Viteză de ridicare": "30 m/min", "Putere": "1,3 kW", "Alimentare": "230 V"},
-    "model_din_foto": "GEDA Lift 250 Comfort",
-    "date_complete": false,
+    "date": {
+      "Sarcină maximă": "250 kg",
+      "Lungimea șinei": "15,5 m",
+      "Viteză de ridicare": "30 m/min",
+      "Alimentare": "230 V, 16 A",
+      "Putere": "1,3 kW"
+    },
+    "date_complete": true,
     "foto": [
       ["mari/lift-geda.jpg", ""],
       ["mari/lift-geda-2.jpg", "Platforma de încărcare"],
-      ["mari/lift-geda-3.jpg", "Troliul și picioarele"]
+      ["mari/lift-geda-3.jpg", "Troliul și picioarele"],
+      ["mari/lift-geda-4.jpg", "La lucru, pe fațadă"]
     ]
   },
   {
     "id": "taietor-beton",
     "nume": "Tăietor de beton",
-    "model": "",
-    "marca": "",
+    "model": "Masalta MF16-2",
+    "marca": "Masalta",
     "categorie": "Betoane",
     "tarife": {"ora": 55, "zi": 200, "saptamana": 1000, "luna": 3000},
-    "in_lucru": {"foto": "taietor-beton.jpg"}, "scurt": "Mașină de tăiat beton și asfalt, cu disc diamantat.",
-    "descriere": ["Taie drept în plăci de beton, șape și asfalt. Se împinge pe roți, de-a lungul liniei trasate."],
-    "potrivit": ["Rosturi în șape și platforme", "Șanțuri în beton și asfalt", "Reparații de drumuri și trotuare"],
+    "scurt": "Mașină de tăiat beton și asfalt, până la 140 mm adâncime.",
+    "descriere": [
+      "Taie drept în plăci de beton, șape și asfalt, cu disc diamantat de 300–400 mm. Se împinge pe roți, de-a lungul liniei trasate.",
+      "Rezervorul de apă de 37 l răcește discul și reduce praful."
+    ],
+    "potrivit": [
+      "Rosturi în șape și platforme",
+      "Șanțuri în beton și asfalt",
+      "Reparații de drumuri și trotuare"
+    ],
     "sfaturi": [
       "Trasează linia înainte să începi.",
       "Taie în mai multe treceri, din ce în ce mai adânc.",
@@ -565,20 +732,39 @@
     ],
     "folosire": ["Materiale", "Beton, șapă, asfalt"],
     "protectie": "Mănuși, ochelari, căști antifonice, bocanci de protecție",
-    "date": {},
-    "date_complete": false,
-    "foto": [["taietor-beton.jpg", ""]]
+    "date": {
+      "Adâncime maximă de tăiere": "140 mm",
+      "Disc": "300–400 mm",
+      "Motor": "Loncin G390F, benzină",
+      "Putere": "9,6 kW",
+      "Capacitate cilindrică": "389 cm³",
+      "Turație": "2.400 rot/min",
+      "Rezervor de apă": "37 l",
+      "Pornire": "la sfoară",
+      "Dimensiuni": "1.550 × 600 × 950 mm"
+    },
+    "date_complete": true,
+    "foto": [
+      ["mari/taietor-beton.jpg", ""]
+    ]
   },
   {
     "id": "aparat-sudura",
     "nume": "Aparat de sudură",
-    "model": "Telwin",
+    "model": "Telwin Technology 236 XT",
     "marca": "Telwin",
     "categorie": "Ridicare, sudură și vopsit",
     "tarife": {"ora": 25, "zi": 100, "saptamana": 500, "luna": 1500},
-    "in_lucru": {"foto": "aparat-sudura.jpg"}, "scurt": "Aparat de sudură Telwin pentru confecții metalice și reparații.",
-    "descriere": ["Pentru porți, garduri, balustrade, structuri metalice și reparații."],
-    "potrivit": ["Porți, garduri și balustrade", "Structuri metalice", "Reparații"],
+    "scurt": "Invertor de sudură cu electrod, de 200 A, ușor și la valiză.",
+    "descriere": [
+      "Sudează cu electrod învelit, de 1,6–4 mm. Se alimentează la o priză monofazată de 230 V și vine în valiză, cu cablurile de sudură.",
+      "Pentru porți, garduri, balustrade, structuri metalice și reparații."
+    ],
+    "potrivit": [
+      "Porți, garduri și balustrade",
+      "Structuri metalice",
+      "Reparații"
+    ],
     "sfaturi": [
       "Curăță rugina și vopseaua din zona sudată.",
       "Ține materialele inflamabile departe.",
@@ -587,25 +773,39 @@
     "folosire": ["Materiale", "Oțel și alte metale"],
     "protectie": "Mască de sudură, mănuși de sudură, haine groase, bocanci",
     "date": {
-      "Curent maxim": "230 A",
-      "Procedee": "MIG-MAG, electrod (MMA), TIG",
-      "Alimentare": "400 V, trifazat",
-      "Dimensiuni": "620 × 260 × 490 mm"
+      "Curent de sudare": "5–200 A",
+      "Electrozi": "1,6–4 mm",
+      "Alimentare": "230 V, monofazat",
+      "Dimensiuni": "420 × 182 × 292 mm",
+      "Ciclu de lucru": "200 A la 35%, 140 A la 60%",
+      "Putere absorbită maximă": "6 kW",
+      "Grad de protecție": "IP23",
+      "Greutate cu valiză": "10,55 kg"
     },
-    "model_din_foto": "Telwin Electromig 220 Synergic",
-    "date_complete": false,
-    "foto": [["aparat-sudura.jpg", ""]]
+    "date_complete": true,
+    "foto": [
+      ["mari/aparat-sudura.jpg", ""],
+      ["mari/aparat-sudura-2.jpg", "Panoul de comandă"],
+      ["mari/aparat-sudura-3.jpg", "Văzut din lateral"]
+    ]
   },
   {
     "id": "vibrator-beton",
     "nume": "Vibrator de beton",
-    "model": "Dingo",
+    "model": "Dingo Enar",
     "marca": "Dingo",
     "categorie": "Betoane",
     "tarife": {"ora": 40, "zi": 150, "saptamana": 750, "luna": 2250},
-    "in_lucru": {"foto": "vibrator-beton.jpg"}, "scurt": "Vibrator electric care scoate aerul din betonul proaspăt.",
-    "descriere": ["Scoate bulele de aer din betonul turnat în cofraje. Betonul iese mai dens și mai rezistent."],
-    "potrivit": ["Stâlpi și grinzi", "Fundații și ziduri de sprijin", "Plăci și planșee"],
+    "in_lucru": {"foto": "vibrator-beton.jpg"},
+    "scurt": "Vibrator electric care scoate aerul din betonul proaspăt.",
+    "descriere": [
+      "Scoate bulele de aer din betonul turnat în cofraje. Betonul iese mai dens și mai rezistent."
+    ],
+    "potrivit": [
+      "Stâlpi și grinzi",
+      "Fundații și ziduri de sprijin",
+      "Plăci și planșee"
+    ],
     "sfaturi": [
       "Introdu lancea repede și scoate-o încet.",
       "Oprește-te când nu mai ies bule de aer.",
@@ -613,63 +813,98 @@
     ],
     "folosire": ["Materiale", "Beton proaspăt"],
     "protectie": "Mănuși, ochelari, căști antifonice, cizme de cauciuc",
-    "date": {"Greutate motor": "5,8 kg", "Putere": "2.300 W", "Alimentare": "230 V"},
+    "date": {
+      "Putere": "2.300 W",
+      "Cap vibrator": "48 mm",
+      "Alimentare": "230 V",
+      "Greutate motor": "4,8 kg",
+      "Turație în gol": "18.000 rot/min",
+      "Turație în lucru": "12.000–14.000 rot/min",
+      "Randament": "până la 35 m³/h"
+    },
     "date_complete": true,
     "foto": [
       ["mari/vibrator-beton.jpg", ""],
       ["mari/vibrator-beton-2.jpg", "Motorul electric"],
-      ["mari/vibrator-beton-3.jpg", "Lancea vibratoare"]
+      ["mari/vibrator-beton-3.jpg", "Cureaua de umăr și capetele vibratoare"]
     ]
   },
   {
     "id": "rigla-vibranta",
-    "nume": "Riglă vibrantă 2,50 m",
-    "model": "Masalta",
+    "nume": "Riglă vibrantă 4,90 m",
+    "model": "Masalta MCD",
     "marca": "Masalta",
     "categorie": "Betoane",
     "tarife": {"ora": 40, "zi": 150, "saptamana": 750, "luna": 2250},
-    "in_lucru": {"foto": "rigla-vibranta.jpg"}, "scurt": "Riglă vibrantă de 2,50 m pentru nivelat beton proaspăt.",
+    "in_lucru": {"foto": "rigla-vibranta.jpg"},
+    "scurt": "Riglă vibrantă cu lamă de 4,90 m, pentru nivelat beton proaspăt.",
     "descriere": [
-      "Nivelează și compactează betonul în aceeași trecere. Cu o lamă de 2,50 m termini repede platforme, alei și pardoseli."
+      "Nivelează și compactează betonul în aceeași trecere. Cu o lamă de 4,90 m termini repede platforme, alei și pardoseli."
     ],
-    "potrivit": ["Pardoseli și platforme din beton", "Alei și terase", "Șape"],
-    "sfaturi": ["Întinde betonul aproape la cotă înainte de trecere.", "Trage rigla încet și constant."],
+    "potrivit": [
+      "Pardoseli și platforme din beton",
+      "Alei și terase",
+      "Șape"
+    ],
+    "sfaturi": [
+      "Întinde betonul aproape la cotă înainte de trecere.",
+      "Trage rigla încet și constant."
+    ],
     "folosire": ["Materiale", "Beton proaspăt, șapă"],
     "protectie": "Mănuși, căști antifonice, cizme de cauciuc",
-    "date": {"Lungime": "2,50 m", "Motor": "benzină"},
+    "date": {
+      "Lungime lamă": "4,90 m",
+      "Greutate lamă": "11,6 kg",
+      "Motor": "benzină",
+      "Prindere": "pe bilă"
+    },
     "date_complete": false,
     "foto": [
       ["mari/rigla-vibranta.jpg", ""],
       ["mari/rigla-vibranta-2.jpg", "Motorul"],
-      ["mari/rigla-vibranta-3.jpg", "Prinderea lamei"]
+      ["mari/rigla-vibranta-3.jpg", "Prinderea lamei"],
+      ["mari/rigla-vibranta-4.jpg", "Lama"]
     ]
   },
   {
     "id": "slefuitor-beton",
     "nume": "Șlefuitor de beton",
-    "model": "",
-    "marca": "",
+    "model": "Masalta MT36-2",
+    "marca": "Masalta",
     "categorie": "Betoane",
     "tarife": {"ora": 55, "zi": 300, "saptamana": 1500, "luna": 4500},
-    "in_lucru": {"foto": "slefuitor-beton.jpg"}, "scurt": "Mașină cu palete pentru finisat și netezit pardoseli din beton.",
+    "in_lucru": {"foto": "slefuitor-beton.jpg"},
+    "scurt": "Mașină cu palete de 910 mm, pentru finisat și netezit pardoseli din beton.",
     "descriere": [
       "Este cunoscută și ca „elicopter”. Paletele netezesc betonul proaspăt după ce a început să se întărească.",
       "Rezultatul este o pardoseală netedă pentru garaje, hale și terase."
     ],
-    "potrivit": ["Garaje și hale", "Terase și platforme", "Pardoseli industriale"],
+    "potrivit": [
+      "Garaje și hale",
+      "Terase și platforme",
+      "Pardoseli industriale"
+    ],
     "sfaturi": [
       "Începe când poți călca pe beton și lași doar o urmă de câțiva milimetri.",
       "Treci de mai multe ori, cu paletele din ce în ce mai înclinate."
     ],
     "folosire": ["Materiale", "Beton proaspăt, început de priză"],
     "protectie": "Căști antifonice, mănuși, bocanci de protecție",
-    "date": {},
-    "date_complete": false,
+    "date": {
+      "Diametru de lucru": "910 mm",
+      "Greutate": "82 kg",
+      "Motor": "Loncin G200F, benzină",
+      "Putere": "4,8 kW",
+      "Diametru apărătoare": "940 mm",
+      "Capacitate cilindrică": "196 cm³",
+      "Nivel de zgomot": "98 dB(A)",
+      "Dimensiuni": "1.800 × 970 × 910 mm"
+    },
+    "date_complete": true,
     "foto": [
       ["mari/slefuitor-beton.jpg", ""],
-      ["mari/slefuitor-beton-2.jpg", "Motorul"],
-      ["mari/slefuitor-beton-3.jpg", "Paletele și cadrul de protecție"],
-      ["mari/slefuitor-beton-4.jpg", "Mânerul"]
+      ["mari/slefuitor-beton-2.jpg", "Văzut din spate"],
+      ["mari/slefuitor-beton-3.jpg", "Motorul și paletele"]
     ]
   },
   {
@@ -881,33 +1116,40 @@
   {
     "id": "generator-honda",
     "nume": "Generator electric",
-    "model": "Honda",
+    "model": "Honda EC5000",
     "marca": "Honda",
     "categorie": "Generatoare și pompe",
     "tarife": {"ora": 35, "zi": 150, "saptamana": 750, "luna": 2250},
-    "scurt": "Generator electric Honda pentru scule mici și locuri fără curent.",
+    "scurt": "Generator Honda pe benzină, de 5 kVA, pentru șantier și locuri fără curent.",
     "descriere": [
-      "Îl folosești acolo unde nu ai priză: pe șantier, la cabană sau la un eveniment.",
+      "Îl folosești acolo unde nu ai priză: pe șantier, la cabană sau la un eveniment. Cadrul metalic îl protejează la transport.",
       "Spune-ne ce vrei să conectezi și îți confirmăm dacă puterea este potrivită."
     ],
     "potrivit": [
-      "Scule electrice mici",
-      "Iluminat și încărcat acumulatori",
-      "Cabane, rulote și evenimente"
+      "Șantiere fără curent",
+      "Pene de curent",
+      "Cabane și evenimente în aer liber"
     ],
     "sfaturi": [
       "Folosește-l numai afară: gazele de eșapament sunt toxice.",
       "Oprește-l și lasă-l să se răcească înainte să pui benzină.",
       "Ferește-l de ploaie."
     ],
-    "folosire": [
-      "Alimentează",
-      "Scule mici, iluminat, încărcătoare"
-    ],
+    "folosire": ["Alimentează", "Scule electrice, pompe, iluminat"],
     "protectie": "Căști antifonice, mănuși",
-    "date": {},
-    "date_complete": false,
-    "foto": [["mari/generator-honda.jpg", ""]]
+    "date": {
+      "Putere maximă": "5 kVA",
+      "Putere continuă": "4,5 kW",
+      "Motor": "Honda GX390, benzină",
+      "Tensiune": "230 V",
+      "Pornire": "la sfoară",
+      "Rezervor": "6,2 l",
+      "Dimensiuni": "800 × 550 × 540 mm"
+    },
+    "date_complete": true,
+    "foto": [
+      ["mari/generator-honda.jpg", ""]
+    ]
   },
   {
     "id": "compresor",
