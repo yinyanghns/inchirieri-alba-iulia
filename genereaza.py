@@ -6,6 +6,7 @@ Anunțurile, produsele vedetă și recenziile de pe prima pagină se schimbă î
 După orice schimbare, rulează:  python3 genereaza.py
 Numărul de telefon apare aici și în js/site.js.
 """
+import hashlib
 import json
 import re
 import unicodedata
@@ -14,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 AICI = Path(__file__).resolve().parent
-TEL, TEL_TEXT = '40765860296', '0765 860 296'
+TEL, TEL_TEXT = '40765860296', '+40 765 860 296'
 # PROVIZORIU: aici se pun denumirea legală și CUI-ul adevărat; când sunt bune, FIRMA_PROVIZORIE = False
 FIRMA, CUI, FIRMA_PROVIZORIE = 'Alba Utilaje', '00000000', True
 HARTA = 'https://goo.gl/maps/hnvUH8uBSNNuC3gB8'
@@ -188,6 +189,10 @@ def prima_pagina(utilaje, avantaj):
 </ul>
 <p class="toate"><a class="btn" href="#utilaje">Vezi toate utilajele</a></p>
 </div></section>
+<section class="lat aplicatie" aria-labelledby="aplicatie">
+<div class="spune"><h2 id="aplicatie"><small>În curând</small>Aplicația Alba Utilaje</h2><p>Utilajele potrivite, direct pe telefonul tău.</p><p class="sisteme"><span>Android</span><span>iPhone</span></p></div>
+<div class="mana"><img src="foto/aplicatie.webp" alt="Site-ul Alba Utilaje pe un telefon ținut de o mână cu mănușă de lucru" width="900" height="1236" loading="lazy"></div>
+</section>
 </div>'''
     # Numai recenzii adevărate, de la clienți. Cât timp nu sunt, rămâne doar invitația.
     sageti = '<div class="doar-js sageti"><button type="button" data-rand="-1" aria-label="Recenziile dinainte">‹</button><button type="button" data-rand="1" aria-label="Recenziile următoare">›</button></div>'
@@ -455,6 +460,12 @@ def confidentialitate(categorii):
     return cadru('./', 'Politica de confidențialitate | Alba Utilaje', 'Ce date folosește Alba Utilaje, de ce și ce drepturi ai.', continut, categorii).replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"' if FIRMA_PROVIZORIE else '<meta name="description"')
 
 
+def scrie(cale, pagina):
+    """Scrie pagina și pune versiunea la css și js, ca schimbările să se vadă imediat la toți."""
+    semn = hashlib.sha1(b''.join(f.read_bytes() for d in ('css', 'js') for f in sorted((AICI / d).iterdir()) if f.is_file())).hexdigest()[:8]
+    cale.write_text(re.sub(r'((?:href|src)="[^"?:]*(?:css|js)/[a-z]+\.(?:css|js))"', rf'\1?v={semn}"', pagina), encoding='utf-8')
+
+
 def construieste():
     utilaje = json.loads((AICI / 'utilaje.json').read_text(encoding='utf-8'))
     categorii = {}
@@ -468,13 +479,13 @@ def construieste():
                 raise SystemExit(f"{u['id']}: lipsește fotografia foto/{f}")
     dosar = AICI / 'utilaje'
     dosar.mkdir(exist_ok=True)
-    (AICI / 'index.html').write_text(index(utilaje, categorii), encoding='utf-8')
-    (AICI / 'cont.html').write_text(cont(categorii), encoding='utf-8')
-    (AICI / 'confidentialitate.html').write_text(confidentialitate(categorii), encoding='utf-8')
-    (AICI / 'admin.html').write_text(admin(categorii), encoding='utf-8')
+    scrie(AICI / 'index.html', index(utilaje, categorii))
+    scrie(AICI / 'cont.html', cont(categorii))
+    scrie(AICI / 'confidentialitate.html', confidentialitate(categorii))
+    scrie(AICI / 'admin.html', admin(categorii))
     pagini = {f"{u['id']}.html": fisa(u, categorii) for u in utilaje}
     for fisier, continut in pagini.items():
-        (dosar / fisier).write_text(continut, encoding='utf-8')
+        scrie(dosar / fisier, continut)
     # Se șterg numai paginile utilajelor scoase din utilaje.json
     for f in dosar.glob('*.html'):
         if f.name not in pagini:

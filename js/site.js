@@ -1,4 +1,6 @@
 (() => {
+// Versiunea pusă de genereaza.py după „?”: la o schimbare, browserul ia fișierele noi, nu pe cele ținute minte
+const VERSIUNE = ((document.currentScript?.src || '').match(/\?.*/) || [''])[0];
 const TEL = '40765860296', RAD = document.body.dataset.rad || '';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], main = $('main');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -67,7 +69,7 @@ function arataSalvarea(nr, gata) {
 addEventListener('comenzi-duse', () => arataSalvarea(nrAratat, true));
 function incarcaContul() {
   if ($('#js-cont')) return;
-  ['firebase', 'cont'].forEach(n => { const s = document.createElement('script'); s.src = RAD + 'js/' + n + '.js'; s.async = false; s.id = 'js-' + n; document.body.append(s); });
+  ['firebase', 'cont'].forEach(n => { const s = document.createElement('script'); s.src = RAD + 'js/' + n + '.js' + VERSIUNE; s.async = false; s.id = 'js-' + n; document.body.append(s); });
 }
 const adresaListei = () => RAD + 'index.html' + (memorie ? '' : '?lista=' + encodeURIComponent(JSON.stringify(lista))) + '#lista';
 let ceas;
@@ -246,7 +248,7 @@ ${c ? '' : '<p class="intro">Utilaje pentru construcții, renovări și grădin�
 <label><span>Preț pe zi</span><select id="f-pret" data-f="pret">${opt('', 'Oricare', 'pret')}${opt('0-50', 'Până la 50 RON', 'pret')}${opt('51-100', '51–100 RON', 'pret')}${opt('101-9999', 'Peste 100 RON', 'pret')}</select></label>
 <label><span>Ordonează</span><select id="f-sort" data-f="sort">${opt('', 'Implicit', 'sort')}${opt('sus', 'Preț crescător', 'sort')}${opt('jos', 'Preț descrescător', 'sort')}</select></label></div>
 <div class="cate" id="cate" aria-live="polite"></div><h2 class="ascuns">Utilaje</h2><ul class="grila" id="grila"></ul>
-<p class="gol" id="gol" hidden>Nu am găsit niciun utilaj. Încearcă alt cuvânt sau sună-ne la <a href="tel:+${TEL}">0765 860 296</a>.</p>`;
+<p class="gol" id="gol" hidden>Nu am găsit niciun utilaj. Încearcă alt cuvânt sau sună-ne la <a href="tel:+${TEL}">+40 765 860 296</a>.</p>`;
     deseneazaGrila();
     document.title = (c ? c.nume + ' | Alba Utilaje' : 'Alba Utilaje | Închirieri scule și utilaje în Alba Iulia');
   }
@@ -257,7 +259,7 @@ ${c ? '' : '<p class="intro">Utilaje pentru construcții, renovări și grădin�
     main.innerHTML = `<div class="lista"><h1>Lista mea</h1><ul class="randuri">${l.map(u => `<li><img src="${u.foto}" alt=""><a href="${u.url}">${esc(u.titlu)}</a><b data-cost="${u.id}"></b><button class="link" data-scoate="${u.id}" aria-label="Scoate ${esc(u.titlu)}">Scoate</button></li>`).join('')}</ul>
 <p class="inca"><a href="#utilaje">Adaugă alt utilaj</a></p>
 <div class="rezerva">${perioada()}<div class="total"><span id="pt"></span><b id="suma"></b></div><p class="mic">Estimare. Rezervarea este valabilă după ce o confirmăm.</p>
-<div class="butoane"><a class="btn" id="trimite" target="_blank" rel="noopener">Trimite pe WhatsApp</a><a class="btn negru" href="tel:+${TEL}">Sună: 0765 860 296</a></div></div></div>`;
+<div class="butoane"><a class="btn" id="trimite" target="_blank" rel="noopener">Trimite pe WhatsApp</a><a class="btn negru" href="tel:+${TEL}">Sună: +40 765 860 296</a></div></div></div>`;
     const re = () => {
       const n = lista.zile, total = l.reduce((s, u) => s + cost(u, n), 0);
       l.forEach(u => { $(`[data-cost="${u.id}"]`).textContent = lei(cost(u, n)); });
