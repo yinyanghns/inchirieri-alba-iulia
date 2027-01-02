@@ -1,13 +1,12 @@
 // Pagina „Contul meu”: cont nou, intrare cu e-mail sau cu Google, parolă uitată.
 // Din acest fișier se face js/cont.js (vezi sursa/README.md). Parolele ajung numai la Firebase.
-import { initializeApp } from 'firebase/app';
 import {
-  initializeAuth, browserLocalPersistence, connectAuthEmulator, onAuthStateChanged, OAuthProvider,
-  createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithCredential, sendEmailVerification, sendPasswordResetEmail, signOut, updateProfile,
+  onAuthStateChanged, OAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  signInWithCredential, sendEmailVerification, sendPasswordResetEmail, signOut, updateProfile,
 } from 'firebase/auth';
-import { getFirestore, connectFirestoreEmulator, collection, doc, getDoc, getDocs, setDoc, query, where, orderBy, limit, serverTimestamp, Timestamp } from 'firebase/firestore/lite';
+import { collection, doc, getDoc, getDocs, setDoc, query, where, serverTimestamp } from 'firebase/firestore/lite';
+import { auth, bd, $, $$, esc, lei, ziua, STARI, perioade, interval, detalii } from './comun.js';
 
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const ERORI = {
   'auth/email-already-in-use': 'Există deja un cont cu acest e-mail. Intră în cont.',
   'auth/invalid-email': 'Adresa de e-mail nu este corectă.',
@@ -36,7 +35,7 @@ function arata() {
   $$('.file a, .cont-meniu a').forEach(a => { if (a.hash === '#' + vedere) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   // Pe telefon meniul contului se derulează lateral: cel ales rămâne la vedere
   const ales = $('.cont-meniu [aria-current]'); if (ales) ales.parentElement.scrollLeft = ales.offsetLeft - 16;
-  document.title = $(`[data-titlu=${vedere}]`).textContent + ' | Închirieri scule și utilaje';
+  document.title = $(`[data-titlu=${vedere}]`).textContent + ' | Alba Utilaje';
   spune('');
   if (!utilizator) return;
   $('#cine').textContent = utilizator.displayName || utilizator.email;
@@ -49,12 +48,6 @@ function arata() {
 }
 addEventListener('hashchange', arata);
 
-const auth = window.FIREBASE && initializeAuth(initializeApp(window.FIREBASE), { persistence: browserLocalPersistence });
-const bd = auth && getFirestore(auth.app);
-const esc = s => String(s).replace(/[&<>"']/g, x => `&#${x.charCodeAt(0)};`), lei = n => Number(n).toLocaleString('ro-RO') + ' RON';
-const ziua = d => d.toLocaleDateString('ro-RO', { day: 'numeric', month: 'short', year: 'numeric' });
-const STARI = { trimisa: 'Trimisă', confirmata: 'Confirmată', finalizata: 'Finalizată', anulata: 'Anulată' };
-
 // Comenzile făcute din „Lista mea” (js/site.js le lasă în localStorage) ajung în contul clientului
 let duce = null;
 const duComenzile = () => duce ||= (async () => {
@@ -63,44 +56,35 @@ const duComenzile = () => duce ||= (async () => {
     const citeste = () => JSON.parse(localStorage.getItem('comenzi-noi') || '[]');
     for (const { client, nr, ...c } of citeste()) {
       if (client !== auth.currentUser?.uid) continue;
-      const loc = doc(bd, 'clienti', client, 'comenzi', nr);
-      await setDoc(loc, { ...c, stare: 'trimisa', creat: serverTimestamp() }).catch(async er => { if (!(await getDoc(loc)).exists()) throw er; });
+      const u = auth.currentUser, loc = doc(bd, 'comenzi', nr);
+      await setDoc(loc, { telefon: '', ...c, client, nume: u.displayName || u.email, email: u.email, stare: 'trimisa', creat: serverTimestamp() }).catch(async er => { if (!(await getDoc(loc)).exists()) throw er; });
       localStorage.setItem('comenzi-noi', JSON.stringify(citeste().filter(x => x.nr !== nr)));
     }
   } finally { duce = null; }
 })();
 window.duComenzile = () => duComenzile().catch(er => console.warn(er.code || er));
 
-function perioade() {
-  const s = $('#perioada'), acum = new Date().getFullYear(), primul = Math.min(acum, new Date(utilizator.metadata.creationTime).getFullYear() || acum);
-  s.innerHTML = '<option value="3l">Ultimele 3 luni</option><option value="6l">Ultimele 6 luni</option><option value="12l">Ultimul an</option>'
-    + Array.from({ length: acum - primul + 1 }, (_, i) => `<option>${acum - i}</option>`).join('');
-}
 let cererea = 0;
 async function comenzi() {
-  const a = ++cererea, v = $('#perioada').value, text = $('#stare-comenzi'), l = $('#comenzi');
+  const a = ++cererea, [de, pana] = interval($('#perioada').value), text = $('#stare-comenzi'), l = $('#comenzi');
   text.textContent = 'Se încarcă…'; l.innerHTML = '';
-  let de = new Date(), pana = null;
-  if (v.endsWith('l')) { const zi = de.getDate(); de.setDate(1); de.setMonth(de.getMonth() - parseInt(v)); de.setDate(Math.min(zi, new Date(de.getFullYear(), de.getMonth() + 1, 0).getDate())); de.setHours(0, 0, 0, 0); }
-  else { de = new Date(+v, 0, 1); pana = new Date(+v + 1, 0, 1); }
   try {
     await duComenzile();
-    const r = await getDocs(query(collection(bd, 'clienti', utilizator.uid, 'comenzi'), where('creat', '>=', Timestamp.fromDate(de)), ...(pana ? [where('creat', '<', Timestamp.fromDate(pana))] : []), orderBy('creat', 'desc'), limit(300)));
+    const r = await getDocs(query(collection(bd, 'comenzi'), where('client', '==', utilizator.uid)));
     if (a !== cererea) return;
-    text.textContent = r.empty ? 'Nu ai nicio comandă în această perioadă.' : '';
-    l.innerHTML = r.docs.map(x => {
-      const c = x.data(), n = c.zile === 1 ? 'o zi' : c.zile + (c.zile % 100 > 0 && c.zile % 100 < 20 ? ' zile' : ' de zile');
-      return `<li><details><summary><span><b>${ziua(c.creat.toDate())}</b><small>Nr. ${esc(x.id)}</small></span><i>${esc(STARI[c.stare] || c.stare)}</i><b>${lei(c.total)}</b><span class="vezi-c">Vezi</span></summary>
-<ul>${c.utilaje.map(u => `<li><img src="foto/${encodeURIComponent(u.id)}.jpg" alt="" width="56" height="56" loading="lazy"><a href="utilaje/${encodeURIComponent(u.id)}.html">${esc(u.titlu)}</a><span>${lei(u.cost)}</span></li>`).join('')}</ul><p>Perioada: ${n}${c.data ? ', din ' + esc(c.data.split('-').reverse().join('.')) : ''}. Preț estimat.</p></details></li>`;
-    }).join('');
+    const ale = r.docs.map(x => ({ nr: x.id, c: x.data() })).filter(x => x.c.creat >= de && x.c.creat < pana).sort((x, y) => y.c.creat.toMillis() - x.c.creat.toMillis());
+    text.textContent = ale.length ? '' : 'Nu ai nicio comandă în această perioadă.';
+    l.innerHTML = ale.map(({ nr, c }) => `<li><details><summary><span><b>${ziua(c.creat.toDate())}</b><small>Nr. ${esc(nr)}</small></span><i class="s-${esc(c.stare)}">${esc(STARI[c.stare] || c.stare)}</i><b>${lei(c.total)}</b><span class="vezi-c">Vezi</span></summary>${detalii(c)}</details></li>`).join('');
   } catch (er) {
     console.warn(er.code || er);
     if (a === cererea) text.textContent = 'Nu am putut încărca comenzile. Încearcă din nou mai târziu.';
   }
 }
+// Telefonul din „Datele mele” apare singur în „Lista mea”
+const telefonulMeu = async uid => { const r = await getDoc(doc(bd, 'clienti', uid)); return r.exists() ? r.data().telefon || '' : ''; };
 async function date() {
   const f = $('#f-date'); f.nume.value = utilizator.displayName || '';
-  try { const r = await getDoc(doc(bd, 'clienti', utilizator.uid)); if (r.exists() && !f.telefon.value) f.telefon.value = r.data().telefon || ''; } catch (er) { console.warn(er.code || er); }
+  try { const t = await telefonulMeu(utilizator.uid); f.telefon.value ||= t; } catch (er) { console.warn(er.code || er); }
 }
 
 const eroare = er => { spune(ERORI[er.code] || 'Ceva nu a mers. Încearcă din nou sau sună-ne.'); console.warn(er.code || er); };
@@ -138,10 +122,10 @@ async function dinGoogle() {
 
 arata();
 if (auth && PAGINA) {
-  if (window.FIREBASE.proba) { connectAuthEmulator(auth, window.FIREBASE.proba, { disableWarnings: true }); connectFirestoreEmulator(bd, '127.0.0.1', 8180); }
   auth.languageCode = 'ro';
   let seFace = false;
-  const pune = u => { utilizator = u; tine(u); if (u && PAGINA) perioade(); arata(); if (u) window.duComenzile(); };
+  const pune = u => { utilizator = u; tine(u); if (u) perioade($('#perioada'), new Date(u.metadata.creationTime).getFullYear() || 2027); arata();
+    $('#firma').hidden = true; if (u) getDoc(doc(bd, 'admini', u.uid)).then(x => { $('#firma').hidden = !x.exists(); }, () => {}); if (u) window.duComenzile(); };
   const gata = deLaGoogle ? dinGoogle().then(() => null, er => er) : Promise.resolve();
   gata.then(er => onAuthStateChanged(auth, u => { $('#campuri').disabled = false; if (!seFace) pune(u); if (er) { eroare(er); er = null; } }));
   $('#f-creeaza').onsubmit = cu(async (d, f) => {
@@ -175,8 +159,11 @@ if (auth && PAGINA) {
   $('#schimba').onclick = cu(async () => { await sendPasswordResetEmail(auth, auth.currentUser.email); spune('Ți-am trimis un e-mail ca să alegi o parolă nouă.', true); });
 } else if (auth) {
   // Pe celelalte pagini: doar duce comenzile noi în cont
-  if (window.FIREBASE.proba) { connectAuthEmulator(auth, window.FIREBASE.proba, { disableWarnings: true }); connectFirestoreEmulator(bd, '127.0.0.1', 8180); }
-  onAuthStateChanged(auth, u => { tine(u); if (u) window.duComenzile(); });
+  onAuthStateChanged(auth, async u => {
+    tine(u); if (!u) return;
+    window.duComenzile();
+    const camp = $('#telefon'); if (camp) try { const t = await telefonulMeu(u.uid); camp.value ||= t; } catch (er) { console.warn(er.code || er); }
+  });
 } else if (PAGINA) {
   $('#in-curand').hidden = false;
 }

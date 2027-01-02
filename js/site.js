@@ -48,7 +48,7 @@ function noteazaComanda(client, utilaje) {
   const acum = new Date(), litere = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const nr = azi().slice(2).replaceAll('-', '') + '-' + [...crypto.getRandomValues(new Uint8Array(5))].map(x => litere[x % 32]).join('');
   try {
-    localStorage.setItem('comenzi-noi', JSON.stringify([...JSON.parse(dinCont('comenzi-noi') || '[]'), { ...c, nr }]));
+    localStorage.setItem('comenzi-noi', JSON.stringify([...JSON.parse(dinCont('comenzi-noi') || '[]'), { ...c, nr, telefon: $('#telefon').value.trim() }]));
     localStorage.setItem('ultima-comanda', JSON.stringify({ semnatura, nr, cand: +acum }));
   } catch (e) { return ''; }
   window.duComenzile?.();
@@ -237,10 +237,10 @@ ${c ? '' : '<p class="intro">Utilaje pentru construcții, renovări și grădin�
 <div class="cate" id="cate" aria-live="polite"></div><h2 class="ascuns">Utilaje</h2><ul class="grila" id="grila"></ul>
 <p class="gol" id="gol" hidden>Nu am găsit niciun utilaj. Încearcă alt cuvânt sau sună-ne la <a href="tel:+${TEL}">0765 860 296</a>.</p>`;
     deseneazaGrila();
-    document.title = (c ? c.nume + ' | ' : '') + 'Închirieri scule și utilaje în Alba Iulia';
+    document.title = (c ? c.nume + ' | Alba Utilaje' : 'Alba Utilaje | Închirieri scule și utilaje în Alba Iulia');
   }
   function paginaLista() {
-    document.title = 'Lista mea | Închirieri Alba Iulia';
+    document.title = 'Lista mea | Alba Utilaje';
     const l = lista.iduri.map(gaseste);
     if (!l.length) { main.innerHTML = '<h1>Lista mea</h1><p class="gol">Lista este goală. Adaugă utilajele de care ai nevoie și îți calculăm prețul.</p><a class="btn" href="#utilaje">Vezi utilajele</a>'; return; }
     main.innerHTML = `<div class="lista"><h1>Lista mea</h1><ul class="randuri">${l.map(u => `<li><img src="${u.foto}" alt=""><a href="${u.url}">${esc(u.titlu)}</a><b data-cost="${u.id}"></b><button class="link" data-scoate="${u.id}" aria-label="Scoate ${esc(u.titlu)}">Scoate</button></li>`).join('')}</ul>
@@ -258,6 +258,7 @@ ${c ? '' : '<p class="intro">Utilaje pentru construcții, renovări și grădin�
     const idClient = dinCont('cont-id');
     if (idClient) {
       incarcaContul();
+      $('.rezerva .total').insertAdjacentHTML('beforebegin', '<div class="tel-c"><label for="telefon">Telefonul tău</label><input id="telefon" type="tel" autocomplete="tel" maxlength="30"></div>');
       $('.rezerva .mic').textContent += ' O găsești și în contul tău, la „Comenzile mele”.';
       $('#trimite').addEventListener('click', e => {
         re();

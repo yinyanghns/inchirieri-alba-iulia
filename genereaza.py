@@ -101,7 +101,8 @@ def cadru(rad, titlu_pagina, descriere, continut, categorii, activ='', mesaj='',
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titlu_pagina)}</title>
 <meta name="description" content="{e(descriere)}">
-<link rel="icon" href="{rad}foto/logo.png">
+<link rel="icon" href="{rad}foto/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{rad}foto/icon.png">
 <script>document.documentElement.className = 'js'</script>
 <link rel="stylesheet" href="{rad}css/stil.css">
 </head>
@@ -109,13 +110,13 @@ def cadru(rad, titlu_pagina, descriere, continut, categorii, activ='', mesaj='',
 <a class="salt" href="#{'continut' if rad else 'utilaje'}">Sari la conținut</a>
 <header>
   <div class="bara"><div class="lat bara-in">
-    <a class="logo" href="{acasa or '#acasa'}" aria-label="Pagina principală"><img src="{rad}foto/logo.png" alt="Scule &amp; Utilaje Construcții, închiriere" width="76" height="76"></a>
+    <a class="logo" href="{acasa or '#acasa'}" aria-label="Pagina principală"><picture><source media="(max-width:700px)" srcset="{rad}foto/logo-mic.svg"><img src="{rad}foto/logo.svg" alt="Alba Utilaje, închirieri pentru construcții" width="451" height="100"></picture></a>
     <form id="cauta" class="cauta" role="search">
       <input id="q" type="search" placeholder="Ce utilaj cauți?" aria-label="Caută un utilaj" autocomplete="off">
       <button aria-label="Caută"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/></svg></button>
     </form>
-    <a class="tel" href="tel:+{TEL}">{TEL_TEXT}</a>
-{buton}    <a class="lista-btn" href="{acasa}#lista">Lista mea <b id="nr">0</b></a>
+    <a class="tel" href="tel:+{TEL}" aria-label="Sună: {TEL_TEXT}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.600 3.500h3l1.500 4.300-2 1.700a12.500 12.500 0 0 0 5.400 5.400l1.700-2 4.300 1.500v3a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4.600 5.700a2 2 0 0 1 2-2.200z"/></svg><span>{TEL_TEXT}</span></a>
+{buton}    <a class="lista-btn" href="{acasa}#lista" title="Lista mea"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 4h2.700l2.600 11.200h10l2.200-8H6.200"/><circle cx="9" cy="19.300" r="1.300"/><circle cx="16.800" cy="19.300" r="1.300"/></svg><span class="ascuns">Lista mea</span> <b id="nr">0</b></a>
   </div></div>
   <nav class="meniu" aria-label="Categorii"><ul class="lat">
 {meniu(categorii, rad, acasa, activ)}
@@ -129,7 +130,7 @@ def cadru(rad, titlu_pagina, descriere, continut, categorii, activ='', mesaj='',
   <div><h2>Informații</h2><ul><li><a href="{acasa}#cum">Cum închiriezi</a></li><li><a href="{acasa}#intrebari">Întrebări frecvente</a></li><li><a href="{acasa}#recenzii">Recenzii</a></li><li class="doar-js"><a href="{acasa}#lista">Lista mea</a></li>{f'<li><a href="{rad}cont.html">Contul meu</a></li>' if CONT_LA_VEDERE else ''}</ul></div>
   <div><h2>Contact</h2><ul><li>{SUNA}</li><li>Strada 9 Mai nr. 3, Alba Iulia, 510033</li><li><a href="{HARTA}" target="_blank" rel="noopener">Vezi pe hartă</a></li></ul></div>
   <div><h2>Program</h2><ul><li>Luni–Vineri: 08:00–20:00</li><li>Weekend: închis</li></ul></div>
-</div><div class="drepturi"><div class="lat">© Închirieri Scule și Utilaje, Alba Iulia. Imaginile cu utilajele în lucru sunt ilustrative, generate cu AI.</div></div></footer>
+</div><div class="drepturi"><div class="lat">© Alba Utilaje, Alba Iulia. Imaginile cu utilajele în lucru sunt ilustrative, generate cu AI.</div></div></footer>
 <a class="ajutor" href="https://wa.me/{TEL}{mesaj}" target="_blank" rel="noopener" aria-label="Scrie-ne pe WhatsApp" title="Scrie-ne pe WhatsApp">{WHATSAPP}</a>
 <div id="anunt" role="status" aria-live="polite"></div>
 <script src="{rad}js/site.js"></script>
@@ -234,7 +235,7 @@ def index(utilaje, categorii):
 
 {jos}
 '''
-    return cadru('', 'Închirieri scule și utilaje în Alba Iulia', 'Închiriere de scule și utilaje pentru construcții în Alba Iulia: ciocane demolatoare, compactoare, generatoare, betoniere. Prețuri pe oră, zi, săptămână și lună.', main, categorii, dupa=dupa)
+    return cadru('', 'Alba Utilaje | Închirieri scule și utilaje în Alba Iulia', 'Alba Utilaje: închiriere de scule și utilaje pentru construcții în Alba Iulia: ciocane demolatoare, compactoare, generatoare, betoniere. Prețuri pe oră, zi, săptămână și lună.', main, categorii, dupa=dupa)
 
 
 def galerie(u):
@@ -306,7 +307,7 @@ def fisa(u, categorii):
 </div>
 </main>'''
     mesaj = '?text=' + quote(f'Bună ziua! Mă interesează: {nume}.')
-    return cadru('../', f'Închiriere {mic(nume)} | Alba Iulia', f"{u['scurt']} Închiriere în Alba Iulia, {t['zi']} RON pe zi.", main, categorii, cat, mesaj)
+    return cadru('../', f'Închiriere {mic(nume)} | Alba Utilaje, Alba Iulia', f"{u['scurt']} Închiriere în Alba Iulia, {t['zi']} RON pe zi.", main, categorii, cat, mesaj)
 
 
 def cont(categorii):
@@ -321,7 +322,7 @@ def cont(categorii):
 <noscript><p>Pentru cont este nevoie de JavaScript. Ne poți suna la {SUNA}.</p></noscript>
 <div class="cont-pagina doar-js">
 <nav class="cont-meniu" aria-label="Contul meu" data-vedere="contul comenzi facturi date acces" hidden>
-<a href="#contul">Acasă</a><b>Închirieri</b><a href="#comenzi">Comenzile mele</a><a href="#facturi">Facturile mele</a><b>Cont</b><a href="#date">Datele mele</a><a href="#acces">Date de acces</a>
+<a href="#contul">Acasă</a><b>Închirieri</b><a href="#comenzi">Comenzile mele</a><a href="#facturi">Facturile mele</a><b>Cont</b><a href="#date">Datele mele</a><a href="#acces">Date de acces</a><a href="admin.html" id="firma" hidden>Comenzile firmei</a>
 </nav>
 <div class="cont-cutie">
 <h1 data-vedere="creeaza" data-titlu="creeaza">Creează cont</h1>
@@ -388,10 +389,32 @@ def cont(categorii):
 </div>
 </div>
 </main>'''
-    pagina = cadru('./', 'Creează cont | Închirieri scule și utilaje', 'Creează un cont sau intră în contul tău la Închirieri scule și utilaje, Alba Iulia.', continut, categorii)
+    pagina = cadru('./', 'Creează cont | Alba Utilaje', 'Creează un cont sau intră în contul tău la Alba Utilaje, Alba Iulia.', continut, categorii)
     if not CONT_LA_VEDERE:
         pagina = pagina.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"')
     return pagina.replace('<script src="./js/site.js"></script>', '<script src="./js/site.js"></script>\n<script src="./js/firebase.js"></script>\n<script src="./js/cont.js"></script>')
+
+
+def admin(categorii):
+    """Pagina firmei cu toate comenzile. Partea vie este în sursa/admin.js; accesul îl dau regulile bazei de date."""
+    stari = ''.join(f'<button type="button" data-stare="{s}" aria-pressed="false">{n} <b>0</b></button>' for s, n in
+                    (('trimisa', 'Noi'), ('confirmata', 'Confirmate'), ('finalizata', 'Finalizate'), ('anulata', 'Anulate'), ('', 'Toate')))
+    continut = f'''<main class="lat cont admin" id="continut">
+<h1>Comenzile firmei</h1>
+<p data-admin="afara" hidden>Mai întâi <a href="cont.html#intra">intră în cont</a>.</p>
+<div data-admin="nu" hidden><p>Acest cont nu are acces la comenzile firmei.</p><p>ID-ul contului: <code id="idul"></code></p></div>
+<div data-admin="da" hidden>
+<div class="unelte"><label class="perioada-c">Arată<select id="perioada"></select></label>
+<label>Caută<input id="cauta-c" type="search" placeholder="Nume, telefon sau număr" autocomplete="off"></label>
+<button type="button" class="btn negru" id="din-nou">Actualizează</button></div>
+<div class="stari" id="stari" role="group" aria-label="Starea comenzii">{stari}</div>
+<p id="stare-comenzi" role="status"></p>
+<ul class="comenzi" id="comenzi"></ul>
+</div>
+</main>'''
+    pagina = cadru('./', 'Comenzile firmei | Alba Utilaje', 'Pagina firmei.', continut, categorii)
+    return (pagina.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"')
+            .replace('<script src="./js/site.js"></script>', '<script src="./js/site.js"></script>\n<script src="./js/firebase.js"></script>\n<script src="./js/admin.js"></script>'))
 
 
 def construieste():
@@ -409,6 +432,7 @@ def construieste():
     dosar.mkdir(exist_ok=True)
     (AICI / 'index.html').write_text(index(utilaje, categorii), encoding='utf-8')
     (AICI / 'cont.html').write_text(cont(categorii), encoding='utf-8')
+    (AICI / 'admin.html').write_text(admin(categorii), encoding='utf-8')
     pagini = {f"{u['id']}.html": fisa(u, categorii) for u in utilaje}
     for fisier, continut in pagini.items():
         (dosar / fisier).write_text(continut, encoding='utf-8')
