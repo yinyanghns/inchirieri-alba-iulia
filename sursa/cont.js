@@ -2,8 +2,8 @@
 // Din acest fișier se face js/cont.js (vezi sursa/README.md). Parolele ajung numai la Firebase.
 import { initializeApp } from 'firebase/app';
 import {
-  initializeAuth, browserLocalPersistence, browserPopupRedirectResolver, connectAuthEmulator, onAuthStateChanged, GoogleAuthProvider,
-  createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, sendEmailVerification, sendPasswordResetEmail, signOut, updateProfile,
+  initializeAuth, browserLocalPersistence, connectAuthEmulator, onAuthStateChanged, OAuthProvider,
+  createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithCredential, sendEmailVerification, sendPasswordResetEmail, signOut, updateProfile,
 } from 'firebase/auth';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -18,7 +18,6 @@ const ERORI = {
   'auth/user-disabled': 'Acest cont este oprit. Sună-ne.',
   'auth/too-many-requests': 'Prea multe încercări. Așteaptă câteva minute și încearcă din nou.',
   'auth/network-request-failed': 'Nu există conexiune la internet. Încearcă din nou.',
-  'auth/popup-blocked': 'Browserul a blocat fereastra Google. Permite ferestrele pop-up și încearcă din nou.',
 };
 const spune = (text, bine) => { const m = $('#mesaj'); m.textContent = text; m.className = text ? bine ? 'bine' : 'rau' : ''; if (text) m.scrollIntoView({ block: 'center' }); };
 const tine = nume => { try { if (nume) localStorage.setItem('cont', nume); else localStorage.removeItem('cont'); } catch (e) {} window.arataContul?.(); };
@@ -37,16 +36,39 @@ function arata() {
 }
 addEventListener('hashchange', arata);
 
-const auth = window.FIREBASE && initializeAuth(initializeApp(window.FIREBASE), { persistence: browserLocalPersistence, popupRedirectResolver: browserPopupRedirectResolver });
+const auth = window.FIREBASE && initializeAuth(initializeApp(window.FIREBASE), { persistence: browserLocalPersistence });
+const eroare = er => { spune(ERORI[er.code] || 'Ceva nu a mers. Încearcă din nou sau sună-ne.'); console.warn(er.code || er); };
 // Cât timp se lucrează, butoanele nu se pot apăsa de două ori
 const cu = f => async e => {
   e.preventDefault();
   const camp = $('#campuri'), d = e.target.tagName === 'FORM' ? Object.fromEntries(new FormData(e.target)) : {};
   spune(''); camp.disabled = true;
   try { await f(d, e.target); }
-  catch (er) { if (!/popup-closed|cancelled-popup/.test(er.code)) { spune(ERORI[er.code] || 'Ceva nu a mers. Încearcă din nou sau sună-ne.'); console.warn(er.code || er); } }
+  catch (er) { eroare(er); }
   camp.disabled = false;
 };
+
+// Google: clientul pleacă la Google în aceeași filă și se întoarce aici cu răspunsul în adresă.
+// Fereastra pop-up a Firebase nu merge în Safari pe iPhone.
+const aleator = () => [...crypto.getRandomValues(new Uint8Array(24))].map(x => x.toString(16).padStart(2, '0')).join('');
+async function laGoogle() {
+  const stare = aleator(), cod = aleator();
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(cod));
+  localStorage.setItem('google', JSON.stringify({ stare, cod }));
+  location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({
+    client_id: window.FIREBASE.clientGoogle, redirect_uri: location.origin + location.pathname, response_type: 'id_token', scope: 'openid email profile',
+    state: stare, nonce: [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join(''), prompt: 'select_account', hl: 'ro',
+  });
+}
+const raspuns = new URLSearchParams(location.hash.slice(1)), deLaGoogle = raspuns.has('state');
+if (deLaGoogle) history.replaceState(null, '', location.pathname);
+async function dinGoogle() {
+  let plecare = {};
+  try { plecare = JSON.parse(localStorage.getItem('google')) || {}; localStorage.removeItem('google'); } catch (e) {}
+  if (raspuns.get('error') === 'access_denied') return;
+  if (!raspuns.get('id_token') || raspuns.get('state') !== plecare.stare) throw new Error('google: ' + (raspuns.get('error') || 'stare'));
+  await signInWithCredential(auth, new OAuthProvider('google.com').credential({ idToken: raspuns.get('id_token'), rawNonce: plecare.cod }));
+}
 
 arata();
 if (auth) {
@@ -54,7 +76,8 @@ if (auth) {
   auth.languageCode = 'ro';
   let seFace = false;
   const pune = u => { utilizator = u; tine(u && (u.displayName || u.email)); arata(); };
-  onAuthStateChanged(auth, u => { $('#campuri').disabled = false; if (!seFace) pune(u); });
+  const gata = deLaGoogle ? dinGoogle().then(() => null, er => er) : Promise.resolve();
+  gata.then(er => onAuthStateChanged(auth, u => { $('#campuri').disabled = false; if (!seFace) pune(u); if (er) { eroare(er); er = null; } }));
   $('#f-creeaza').onsubmit = cu(async (d, f) => {
     if (!d.nume.trim()) { spune('Scrie numele tău.'); return; }
     seFace = true;
@@ -71,7 +94,7 @@ if (auth) {
     await sendPasswordResetEmail(auth, d.email.trim()).catch(e => { if (e.code !== 'auth/user-not-found') throw e; });
     spune('Dacă există un cont cu acest e-mail, vei primi un mesaj ca să alegi o parolă nouă.', true);
   });
-  $('#google').onclick = cu(() => signInWithPopup(auth, new GoogleAuthProvider()));
+  $('#google').onclick = cu(laGoogle);
   $('#retrimite').onclick = cu(async () => { await sendEmailVerification(auth.currentUser); spune('Ți-am trimis din nou e-mailul.', true); });
   $('#iesi').onclick = cu(async () => { await signOut(auth); location.hash = 'intra'; });
 } else {
