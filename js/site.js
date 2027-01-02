@@ -3,6 +3,7 @@
 const VERSIUNE = ((document.currentScript?.src || '').match(/\?.*/) || [''])[0];
 const TEL = '40765860296', RAD = document.body.dataset.rad || '';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], main = $('main');
+const FARA_CONS = document.body.hasAttribute('data-fara-consumabile'); // „consumabile_pornite” din acasa.json
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const lei = n => n.toLocaleString('ro-RO', n % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {}) + ' RON';
@@ -91,7 +92,7 @@ function citeste() {
   try { l = JSON.parse(memorie ? localStorage.getItem('lista') : new URLSearchParams(location.search).get('lista')); } catch (e) {}
   l = l || {};
   lista = { iduri: Array.isArray(l.iduri) ? l.iduri : [], zile: nrZile(l.zile), data: typeof l.data === 'string' ? l.data : '',
-    cons: (Array.isArray(l.cons) ? l.cons : []).filter(c => c && typeof c.id === 'string' && typeof c.v === 'string').map(c => ({ id: c.id, v: c.v, n: bucati(c.n) })) };
+    cons: (Array.isArray(l.cons) && !FARA_CONS ? l.cons : []).filter(c => c && typeof c.id === 'string' && typeof c.v === 'string').map(c => ({ id: c.id, v: c.v, n: bucati(c.n) })) };
 }
 const bucati = n => Math.min(99, Math.max(1, Math.floor(+n) || 1));
 function salveaza() { try { localStorage.setItem('lista', JSON.stringify(lista)); } catch (e) {} $('#nr').textContent = lista.iduri.length + lista.cons.length; }
@@ -399,7 +400,7 @@ ${c ? '' : '<p class="intro">Utilaje pentru construcții, renovări și grădin�
     const l = lista.iduri.map(gaseste), cons = consLista();
     if (!l.length && !cons.length) { main.innerHTML = '<h1>Lista mea</h1><p class="gol">Lista este goală. Adaugă utilajele de care ai nevoie și îți calculăm prețul.</p><a class="btn" href="#utilaje">Vezi utilajele</a>'; return; }
     main.innerHTML = `<div class="lista"><h1>Lista mea</h1><ul class="randuri">${l.map(u => `<li><img src="${u.foto}" alt=""><a href="${u.url}">${esc(u.titlu)}</a><b data-cost="${u.id}"></b><button class="link" data-scoate="${u.id}" aria-label="Scoate ${esc(u.titlu)}">Scoate</button></li>`).join('')}${cons.map((c, i) => `<li class="cons"><img src="${c.foto}" alt=""><div><a href="${adresaC(c.id)}">${esc(c.nume)}</a><small>${esc(c.v)}</small><label>Bucăți <input type="number" min="1" max="99" inputmode="numeric" value="${c.n}" data-bucati="${i}"></label></div><b data-cost-c="${i}"></b><button class="link" data-scoate-c="${i}" aria-label="Scoate ${esc(c.nume)}, ${esc(c.v)}">Scoate</button></li>`).join('')}</ul>
-<p class="inca"><a href="#utilaje">Adaugă alt utilaj</a> <a href="consumabile.html">Adaugă consumabile</a></p>
+<p class="inca"><a href="#utilaje">Adaugă alt utilaj</a>${FARA_CONS ? '' : ' <a href="consumabile.html">Adaugă consumabile</a>'}</p>
 <div class="rezerva">${l.length ? perioada() : ''}<div class="total"><span id="pt"></span><b id="suma"></b></div><p class="mic">${l.length ? 'Estimare. Rezervarea este valabilă după ce o confirmăm.' : 'Estimare.'}${cons.length ? ' Confirmăm noi prețul și stocul consumabilelor.' : ''}</p>
 <div class="butoane"><a class="btn" id="trimite" target="_blank" rel="noopener">Trimite pe WhatsApp</a><a class="btn negru" href="tel:+${TEL}">Sună: +40 765 860 296</a></div></div></div>`;
     const re = () => {

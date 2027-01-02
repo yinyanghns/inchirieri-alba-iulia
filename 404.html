@@ -5,5 +5,5 @@
 // Utilajele adăugate din aplicația firmei nu au fișierul lor: utilaje/<id>.html duce la utilaje/nou.html?id=<id>
 const m = location.pathname.match(/^(.*\/)(utilaje|consumabile)\/([\w-]+)\.html$/);
 document.getElementById('acasa').href = m ? m[1] : location.pathname.replace(/[^/]*$/, '');
-if (m && m[3] !== 'nou') location.replace(m[1] + m[2] + '/nou.html?id=' + m[3]);
+if (m && m[2] === 'utilaje' && m[3] !== 'nou') location.replace(m[1] + m[2] + '/nou.html?id=' + m[3]);
 </script></body></html>

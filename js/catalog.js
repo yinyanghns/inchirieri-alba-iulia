@@ -135,7 +135,7 @@ function listaNoua(cat) {
 
 function aplica(cat) {
   listaNoua(cat);
-  const U = Object.values(cat.utilaje || {}), C = Object.values(cat.consumabile || {}), main = $('main');
+  const U = Object.values(cat.utilaje || {}), C = corp.hasAttribute('data-fara-consumabile') ? [] : Object.values(cat.consumabile || {}), main = $('main');
   const id = new URLSearchParams(location.search).get('id'), generica = main.dataset.nou;
   // Meniul
   for (const u of U) {
