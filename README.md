@@ -8,6 +8,8 @@ Cine poate vedea toate comenzile: un document gol `admini/<id-ul contului>`, ad�
 Zilele ocupate stau în `ocupat/toate` (public, fără numele clienților) și se schimbă când firma confirmă, finalizează sau anulează o comandă.
 Dacă firma are mai multe utilaje la fel, se pune `"bucati": 2` la utilaj, în `utilaje.json`.
 
+Vizitele: `js/numara.js` trimite câte un document în `vizite` când se închide o pagină (ce s-a văzut, pe ce s-a apăsat, ce s-a căutat), fără nimic despre vizitator. Aplicația firmei le adună pe zile în `statistica/<zi>` și le șterge. Produsele vedetă puse din aplicație stau în `catalog/site`, la `vedete`.
+
 Consumabilele sunt în `consumabile.json`: `null` la preț înseamnă „Preț la cerere”, `pentru` spune la ce utilaje apar.
 Cât timp sunt doar exemple, `CONSUMABILE_PROVIZORII = True` în `genereaza.py` afișează avertismentul.
 Fiecare consumabil are pagina lui în `consumabile/`, făcută de `genereaza.py`. Fotografiile: `foto/consumabile/<id>.jpg` (mică) și `foto/consumabile/mari/<id>.jpg`, `-2`, `-3`, `-4` (întreagă și trei detalii, descrise la `detalii`).

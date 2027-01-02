@@ -72,6 +72,25 @@ service cloud.firestore {
       allow delete: if sef();
     }
 
+    // Vizitele site-ului, fără să spună cine este vizitatorul. Oricine poate adăuga; numai firma le citește, le adună pe zile și le șterge
+    match /vizite/{id} {
+      allow read: if sef();
+      // Numai cât există: două aparate nu pot aduna de două ori aceleași vizite
+      allow delete: if sef() && resource != null;
+      allow create: if id.matches('^[a-z0-9]{20}$')
+        && request.resource.data.keys().hasOnly(['nou', 'tel', 'din', 'ce', 'creat'])
+        && request.resource.data.keys().hasAll(['nou', 'tel', 'din', 'ce', 'creat'])
+        && request.resource.data.nou is bool && request.resource.data.tel is bool
+        && request.resource.data.din in ['direct', 'google', 'facebook', 'instagram', 'whatsapp', 'tiktok', 'youtube', 'bing', 'olx', 'altul']
+        && request.resource.data.ce is list && request.resource.data.ce.size() > 0 && request.resource.data.ce.size() <= 40
+        && request.resource.data.ce.join('|').size() <= 2500 && request.resource.data.ce.join('|').matches('^[a-z0-9:|. -]+$')
+        && request.resource.data.creat == request.time;
+    }
+    match /statistica/{zi} {
+      allow read: if sef();
+      allow create, update: if sef() && zi.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
     // Zilele ocupate: le vede oricine (numai utilaje și date, fără clienți), le schimbă numai firma
     match /ocupat/toate {
       allow get: if true;

@@ -131,7 +131,7 @@ function aplica(cat) {
   }
   for (const c of C) pune(legate('.meniu', 'consumabile', c), coloana('consumabile.html#' + slug(c.grup)), !c.ascuns && inMeniuC(c));
 
-  if ($('#date-consumabile')) acasa(U, C);
+  if ($('#date-consumabile')) { acasa(U, C); vedete(cat.vedete?.l); }
   else if (generica === 'utilaj' || $('.fisa[data-id]')) {
     const cheie = generica ? id : $('.fisa').dataset.id, u = Object.hasOwn(cat.utilaje || {}, cheie) && cat.utilaje[cheie];
     if (generica && !u || u?.ascuns) return lipsa(main, 'Acest utilaj nu mai este disponibil', '../index.html#utilaje', 'Vezi utilajele');
@@ -198,6 +198,13 @@ function acasa(U, C) {
     if (v.length) pune(v, v[0].parentElement, !c.ascuns && `<li><a href="${adresaC(c)}"><img src="${foto(micaC(c), '')}" alt="" width="200" height="200" loading="lazy">${e(c.nume)}</a></li>`);
   }
   d.textContent = JSON.stringify(CONS);
+}
+
+// Produsele vedetă puse din aplicație, în ordinea lor. Fiecare este copia fișei din catalog
+function vedete(l) {
+  const rand = $('.vedete .rand'), fise = Array.isArray(l) ? l.map(id => $$('.categorie .card').find(x => x.id === id)).filter(Boolean) : [];
+  if (!rand || fise.length < 4) return;
+  rand.replaceChildren(...fise.map(x => { const c = x.cloneNode(true); c.dataset.id = c.id; c.removeAttribute('id'); c.classList.add('vedeta'); return c; }));
 }
 
 // ——— Aducerea datelor. Ce s-a adus ultima dată se pune imediat; dacă între timp s-a schimbat ceva, pagina se reia o dată ———

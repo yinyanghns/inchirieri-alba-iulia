@@ -220,6 +220,7 @@ def cadru(rad, titlu_pagina, descriere, continut, categorii, activ='', mesaj='',
 <div id="anunt" role="status" aria-live="polite"></div>
 <script src="{rad}js/catalog.js"></script>
 <script src="{rad}js/site.js"></script>
+<script src="{rad}js/numara.js"></script>
 </body>
 </html>
 '''
@@ -538,6 +539,9 @@ def confidentialitate(categorii):
 </ul>
 <h2>Ce rămâne în telefonul sau calculatorul tău</h2>
 <p>Site-ul păstrează în browser lista ta de utilaje, prețurile la zi și, dacă ai cont, faptul că ești intrat și comenzile care așteaptă să fie salvate. Sunt necesare ca site-ul să funcționeze. Nu folosim cookie-uri de reclamă sau de statistică.</p>
+<h2>Cum numărăm vizitele</h2>
+<p>Numărăm câte vizite are site-ul, ce pagini se văd, pe ce butoane se apasă, ce se caută, dacă vizita este de pe telefon și de pe ce fel de site vine (de exemplu Google). Așa aflăm ce utilaje sunt căutate.</p>
+<p>Aceste numere nu spun cine ești: nu salvăm adresa IP lângă ele, nu le legăm de contul tău și nu punem nimic în browser pentru ele. După ce le adunăm pe zile, ștergem rândurile din care au fost făcute. Dacă browserul tău cere să nu fii urmărit (Global Privacy Control), nu numărăm nimic.</p>
 <h2>Cât timp păstrăm datele</h2>
 <p>Datele contului și comenzile rămân cât timp ai cont. Dacă ne ceri să îl ștergem, le ștergem, în afară de cele pe care legea ne obligă să le păstrăm, cum sunt facturile.</p>
 <h2>Drepturile tale</h2>
