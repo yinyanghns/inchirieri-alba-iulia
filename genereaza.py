@@ -437,7 +437,7 @@ def cont(categorii):
 <noscript><p>Pentru cont este nevoie de JavaScript. Ne poți suna la {SUNA}.</p></noscript>
 <div class="cont-pagina doar-js">
 <nav class="cont-meniu" aria-label="Contul meu" data-vedere="contul comenzi facturi date acces" hidden>
-<a href="#contul">Acasă</a><b>Închirieri</b><a href="#comenzi">Comenzile mele</a><a href="#facturi">Facturile mele</a><b>Cont</b><a href="#date">Datele mele</a><a href="#acces">Date de acces</a><a href="admin.html" id="firma" hidden>Comenzile firmei</a>
+<a href="#contul">Acasă</a><b>Închirieri</b><a href="#comenzi">Comenzile mele</a><a href="#facturi">Facturile mele</a><b>Cont</b><a href="#date">Datele mele</a><a href="#acces">Date de acces</a>
 </nav>
 <div class="cont-cutie">
 <h1 data-vedere="creeaza" data-titlu="creeaza">Creează cont</h1>
@@ -509,38 +509,6 @@ def cont(categorii):
     if not CONT_LA_VEDERE:
         pagina = pagina.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"')
     return pagina.replace('<script src="./js/site.js"></script>', '<script src="./js/site.js"></script>\n<script src="./js/firebase.js"></script>\n<script src="./js/cont.js"></script>')
-
-
-def admin(categorii):
-    """Pagina firmei cu toate comenzile. Partea vie este în sursa/admin.js; accesul îl dau regulile bazei de date."""
-    stari = ''.join(f'<button type="button" data-stare="{s}" aria-pressed="false">{n} <b>0</b></button>' for s, n in
-                    (('trimisa', 'Noi'), ('confirmata', 'Confirmate'), ('finalizata', 'Finalizate'), ('anulata', 'Anulate'), ('', 'Toate')))
-    optiuni = ''.join(f'<optgroup label="{e(c)}">' + ''.join(f'<option value="{u["id"]}" {tarife(u)}>{e(titlu(u))}</option>' for u in l) + '</optgroup>' for c, l in categorii.items())
-    continut = f'''<main class="lat cont admin" id="continut">
-<h1>Comenzile firmei</h1>
-<p data-admin="afara" hidden>Mai întâi <a href="cont.html#intra">intră în cont</a>.</p>
-<div data-admin="nu" hidden><p>Acest cont nu are acces la comenzile firmei.</p><p>ID-ul contului: <code id="idul"></code></p></div>
-<div data-admin="da" hidden>
-<div class="unelte"><label class="perioada-c">Arată<select id="perioada"></select></label>
-<label>Caută<input id="cauta-c" type="search" placeholder="Nume, telefon sau număr" autocomplete="off"></label>
-<button type="button" class="btn negru" id="din-nou">Actualizează</button></div>
-<details class="ocupate" id="adauga"><summary>Adaugă o închiriere</summary>
-<form id="f-adauga"><p>Pentru clienții care sună sau vin la sediu. Zilele se ocupă imediat și pe site.</p>
-<div class="unelte"><label>Utilaj<select name="utilaj" required><option value="">Alege</option>{optiuni}</select></label>
-<label>Data de început<input name="data" type="date" required></label>
-<label>Număr de zile<input name="zile" type="number" min="1" max="365" value="1" inputmode="numeric" required></label>
-<label>Nume client<input name="nume" required maxlength="200" autocomplete="off"></label>
-<label>Telefon<input name="telefon" type="tel" maxlength="30" autocomplete="off"></label>
-<button class="btn">Salvează</button></div><p id="stare-adauga" role="status"></p></form></details>
-<details class="ocupate"><summary>Utilaje închiriate (<span id="nr-ocupate">0</span>)</summary><ul id="ocupate"></ul></details>
-<div class="stari" id="stari" role="group" aria-label="Starea comenzii">{stari}</div>
-<p id="stare-comenzi" role="status"></p>
-<ul class="comenzi" id="comenzi"></ul>
-</div>
-</main>'''
-    pagina = cadru('./', 'Comenzile firmei | Alba Utilaje', 'Pagina firmei.', continut, categorii)
-    return (pagina.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"')
-            .replace('<script src="./js/site.js"></script>', '<script src="./js/site.js"></script>\n<script src="./js/firebase.js"></script>\n<script src="./js/admin.js"></script>'))
 
 
 def confidentialitate(categorii):
@@ -627,7 +595,6 @@ def construieste():
     scrie(AICI / 'cont.html', cont(categorii))
     scrie(AICI / 'consumabile.html', pagina_consumabile(categorii))
     scrie(AICI / 'confidentialitate.html', confidentialitate(categorii))
-    scrie(AICI / 'admin.html', admin(categorii))
     (AICI / '404.html').write_text(NEGASIT, encoding='utf-8')
     scrie(AICI / 'consumabile/nou.html', pagina_noua('consumabil', categorii))
     pagini = {f"{u['id']}.html": fisa(u, categorii) for u in utilaje} | {'nou.html': pagina_noua('utilaj', categorii)}

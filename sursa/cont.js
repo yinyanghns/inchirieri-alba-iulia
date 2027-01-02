@@ -131,8 +131,7 @@ arata();
 if (auth && PAGINA) {
   auth.languageCode = 'ro';
   let seFace = false;
-  const pune = u => { utilizator = u; tine(u); if (u) perioade($('#perioada'), new Date(u.metadata.creationTime).getFullYear() || 2027); arata();
-    $('#firma').hidden = true; if (u) getDoc(doc(bd, 'admini', u.uid)).then(x => { $('#firma').hidden = !x.exists(); }, () => {}); if (u) window.duComenzile(); };
+  const pune = u => { utilizator = u; tine(u); if (u) perioade($('#perioada'), new Date(u.metadata.creationTime).getFullYear() || 2027); arata(); if (u) window.duComenzile(); };
   const gata = deLaGoogle ? dinGoogle().then(() => null, er => er) : Promise.resolve();
   gata.then(er => onAuthStateChanged(auth, u => { $('#campuri').disabled = false; if (!seFace) pune(u); if (er) { eroare(er); er = null; } }));
   $('#f-creeaza').onsubmit = cu(async (d, f) => {

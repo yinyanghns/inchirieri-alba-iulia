@@ -1,4 +1,4 @@
-// Ce folosesc și „Contul meu” (cont.js), și pagina firmei (admin.js)
+// Ce folosește „Contul meu” (cont.js): legătura cu Firebase și comenzile
 import { initializeApp } from 'firebase/app';
 import { initializeAuth, browserLocalPersistence, connectAuthEmulator } from 'firebase/auth';
 import { getFirestore, connectFirestoreEmulator, Timestamp } from 'firebase/firestore/lite';

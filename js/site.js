@@ -42,7 +42,6 @@ function primaLibera(p, utilaje, de, n) {
   }
   return '';
 }
-window.inchirieri = { cost, plusZile, ziuaRo, ocupatDe };
 let ocupari = null, aduse = 0;
 async function aduOcuparile() {
   if (Date.now() - aduse < 2e4) return;
