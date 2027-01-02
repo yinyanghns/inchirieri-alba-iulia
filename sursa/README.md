@@ -3,7 +3,7 @@
     npm install firebase esbuild
     npx esbuild sursa/cont.js --bundle --minify --format=iife --target=es2020 --outfile=js/cont.js
 
-`firestore.rules` sunt regulile bazei de date (Firebase > Firestore Database > Reguli). Comenzile stau în `comenzi/<numar>`, datele clienților în `clienti/<id>`.
+`firestore.rules` sunt regulile bazei de date (Firebase > Firestore Database > Reguli). Comenzile stau în `comenzi/<numar>`, datele clienților în `clienti/<id>`, cheltuielile firmei în `cheltuieli` și `acte` (numai pentru firmă).
 Cine poate vedea toate comenzile: un document gol `admini/<id-ul contului>`, adăugat de mână în Firebase.
 Zilele ocupate stau în `ocupat/toate` (public, fără numele clienților) și se schimbă când firma confirmă, finalizează sau anulează o comandă.
 Dacă firma are mai multe utilaje la fel, se pune `"bucati": 2` la utilaj, în `utilaje.json`.
