@@ -38,6 +38,26 @@ function arataCategoria() {
   const r = a.getBoundingClientRect(), z = m.getBoundingClientRect();
   if (r.left < z.left || r.right > z.right) m.scrollLeft += r.left - z.left - (z.width - r.width) / 2;
 }
+const dinCont = cheie => { try { return localStorage.getItem(cheie) || ''; } catch (e) { return ''; } };
+// Comanda așteaptă în telefon până o duce sursa/cont.js în cont, chiar dacă WhatsApp se deschide peste pagină
+function noteazaComanda(client, utilaje) {
+  const c = { client, utilaje: utilaje.map(u => ({ id: u.id, titlu: u.titlu, cost: cost(u, lista.zile) })), zile: lista.zile, data: dataBuna() };
+  c.total = c.utilaje.reduce((s, u) => s + u.cost, 0);
+  const semnatura = JSON.stringify(c), ultima = JSON.parse(dinCont('ultima-comanda') || '{}');
+  if (ultima.semnatura === semnatura && Date.now() - ultima.cand < 36e5) return ultima.nr;
+  const acum = new Date(), litere = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const nr = azi().slice(2).replaceAll('-', '') + '-' + [...crypto.getRandomValues(new Uint8Array(5))].map(x => litere[x % 32]).join('');
+  try {
+    localStorage.setItem('comenzi-noi', JSON.stringify([...JSON.parse(dinCont('comenzi-noi') || '[]'), { ...c, nr }]));
+    localStorage.setItem('ultima-comanda', JSON.stringify({ semnatura, nr, cand: +acum }));
+  } catch (e) { return ''; }
+  window.duComenzile?.();
+  return nr;
+}
+function incarcaContul() {
+  if ($('#js-cont')) return;
+  ['firebase', 'cont'].forEach(n => { const s = document.createElement('script'); s.src = RAD + 'js/' + n + '.js'; s.async = false; s.id = 'js-' + n; document.body.append(s); });
+}
 const adresaListei = () => RAD + 'index.html' + (memorie ? '' : '?lista=' + encodeURIComponent(JSON.stringify(lista))) + '#lista';
 let ceas;
 function anunta(t) { const a = $('#anunt'); a.textContent = t; a.classList.add('da'); clearTimeout(ceas); ceas = setTimeout(() => a.classList.remove('da'), 2200); }
@@ -234,6 +254,17 @@ ${c ? '' : '<p class="intro">Utilaje pentru construcții, renovări și grădin�
       const d = dataBuna().split('-').reverse().join('.');
       $('#trimite').href = `https://wa.me/${TEL}?text=` + encodeURIComponent(`Bună ziua! Aș dori să închiriez:\n${l.map(u => '- ' + u.titlu).join('\n')}\nPerioada: ${zile(n)}${d ? ', din ' + d : ''}\nTotal estimat: ${lei(total)}\nSunt disponibile?`);
     };
+    // Clientul intrat în cont găsește comanda și la „Comenzile mele”
+    const idClient = dinCont('cont-id');
+    if (idClient) {
+      incarcaContul();
+      $('.rezerva .mic').textContent += ' O găsești și în contul tău, la „Comenzile mele”.';
+      $('#trimite').addEventListener('click', e => {
+        re();
+        const nr = noteazaComanda(idClient, l);
+        if (nr) e.currentTarget.href += encodeURIComponent('\nComanda nr. ' + nr);
+      });
+    }
     legaPerioada(re); re();
   }
   reia = () => { curata(); if (location.hash === '#lista') paginaLista(); else butoane(); };
@@ -300,13 +331,15 @@ meniu();
 if ($('.fisa')) paginaUtilaj($('.fisa'));
 else if ($('.cont')) $('#cauta').onsubmit = cautaInCatalog;
 else paginaPrincipala();
-// Clientul intrat în cont își vede inițiala în antet (numele îl pune sursa/cont.js)
-const semn = $('.cont-btn i'), desen = semn?.innerHTML;
+// Clientul intrat în cont își vede numele în antet (îl pune sursa/cont.js)
+const semn = $('.cont-btn i');
 window.arataContul = () => {
   if (!semn) return;
   let nume = '';
   try { nume = localStorage.getItem('cont') || ''; } catch (e) {}
-  if (nume) semn.textContent = [...nume][0].toUpperCase(); else semn.innerHTML = desen;
+  const b = semn.parentElement;
+  b.classList.toggle('intrat', !!nume);
+  b.querySelector('span').textContent = nume ? nume.split(/[\s@]/)[0] : 'Contul meu';
 };
 arataContul();
 salveaza();

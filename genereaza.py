@@ -85,15 +85,15 @@ def meniu(categorii, rad, acasa, activ):
     return '\n'.join(intrari)
 
 
-# False: pagina cont.html există, dar niciun buton nu duce la ea (pentru probe)
+# False: butonul „Contul meu” apare numai la cine este deja intrat în cont (pentru probe)
 CONT_LA_VEDERE = False
 
 
 def cadru(rad, titlu_pagina, descriere, continut, categorii, activ='', mesaj='', dupa=''):
     """Antetul, meniul și subsolul, la fel pe toate paginile. rad: calea până la index ('' sau '../')."""
     acasa = rad + 'index.html' if rad else ''
-    buton = f'''    <a class="cont-btn" href="{rad}cont.html" aria-label="Contul meu"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c.8-4 4-6 8-6s7.200 2 8 6"/></svg></i><span>Contul meu</span></a>
-''' if CONT_LA_VEDERE else ''
+    buton = f'''    <a class="cont-btn{"" if CONT_LA_VEDERE else " doar-intrat"}" href="{rad}cont.html" aria-label="Contul meu"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c.8-4 4-6 8-6s7.200 2 8 6"/></svg></i><span>Contul meu</span></a>
+'''
     return f'''<!doctype html>
 <html lang="ro" class="fara-js">
 <head>
@@ -319,11 +319,19 @@ def cont(categorii):
     email = camp('E-mail', 'email', 'email', 'email', ' maxlength="200"')
     continut = f'''<main class="lat cont" id="continut">
 <noscript><p>Pentru cont este nevoie de JavaScript. Ne poți suna la {SUNA}.</p></noscript>
-<div class="cont-cutie doar-js">
+<div class="cont-pagina doar-js">
+<nav class="cont-meniu" aria-label="Contul meu" data-vedere="contul comenzi facturi date acces" hidden>
+<a href="#contul">Acasă</a><b>Închirieri</b><a href="#comenzi">Comenzile mele</a><a href="#facturi">Facturile mele</a><b>Cont</b><a href="#date">Datele mele</a><a href="#acces">Date de acces</a>
+</nav>
+<div class="cont-cutie">
 <h1 data-vedere="creeaza" data-titlu="creeaza">Creează cont</h1>
 <h1 data-vedere="intra" data-titlu="intra" hidden>Intră în cont</h1>
 <h1 data-vedere="parola" data-titlu="parola" hidden>Ai uitat parola?</h1>
 <h1 data-vedere="contul" data-titlu="contul" hidden>Contul meu</h1>
+<h1 data-vedere="comenzi" data-titlu="comenzi" hidden>Comenzile mele</h1>
+<h1 data-vedere="facturi" data-titlu="facturi" hidden>Facturile mele</h1>
+<h1 data-vedere="date" data-titlu="date" hidden>Datele mele</h1>
+<h1 data-vedere="acces" data-titlu="acces" hidden>Date de acces</h1>
 <nav class="file" aria-label="Cont" data-vedere="creeaza intra"><a href="#creeaza" aria-current="page">Cont nou</a><a href="#intra">Am deja cont</a></nav>
 <p id="in-curand" hidden>Conturile se deschid în curând. Până atunci, poți închiria prin telefon sau WhatsApp.</p>
 <p id="mesaj" role="status" aria-live="polite"></p>
@@ -352,11 +360,32 @@ def cont(categorii):
 </form>
 <div data-vedere="contul" hidden>
 <p class="salut">Bună, <b id="cine"></b></p>
-<p id="adresa"></p>
 <p id="neconfirmat">E-mailul nu este încă confirmat. <button type="button" class="link" id="retrimite">Trimite din nou mesajul</button></p>
-<p class="butoane"><a class="btn" href="index.html#utilaje">Vezi utilajele</a> <button type="button" class="link" id="iesi">Ieși din cont</button></p>
+<p>De aici îți vezi comenzile, facturile și datele tale.</p>
+<p class="butoane"><a class="btn" href="#comenzi">Comenzile mele</a> <button type="button" class="btn negru" id="iesi">Ieși din cont</button></p>
+<p><a href="index.html#intrebari">Întrebări frecvente</a></p>
+</div>
+<div data-vedere="comenzi" hidden>
+<label class="perioada-c">Arată<select id="perioada"></select></label>
+<p id="stare-comenzi" role="status"></p>
+<ul class="comenzi" id="comenzi"></ul>
+<p><a href="#facturi">Vezi facturile mele</a></p>
+</div>
+<div data-vedere="facturi" hidden>
+<p class="gol">Încă nu ai facturi. Când vei avea, le vei putea descărca de aici.</p>
+</div>
+<form id="f-date" data-vedere="date" hidden>
+<label>Nume și prenume<span class="cutie"><input name="nume" type="text" autocomplete="name" required maxlength="100"></span></label>
+<label>Telefon<span class="cutie"><input name="telefon" type="tel" autocomplete="tel" maxlength="30"></span></label>
+<button class="btn">Salvează</button>
+</form>
+<div data-vedere="acces" hidden>
+<h2>E-mail</h2><p id="adresa"></p>
+<h2>Parolă</h2><p id="cu-google">Intri în cont cu Google, deci nu ai nevoie de parolă aici.</p>
+<p><button type="button" class="btn" id="schimba">Schimbă parola</button></p>
 </div>
 </fieldset>
+</div>
 </div>
 </main>'''
     pagina = cadru('./', 'Creează cont | Închirieri scule și utilaje', 'Creează un cont sau intră în contul tău la Închirieri scule și utilaje, Alba Iulia.', continut, categorii)

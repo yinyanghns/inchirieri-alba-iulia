@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Fiecare client vede numai datele și comenzile lui. Tot restul este închis.
+    match /clienti/{uid} {
+      function alMeu() { return request.auth != null && request.auth.uid == uid; }
+      allow read: if alMeu();
+      allow create, update: if alMeu()
+        && request.resource.data.keys().hasOnly(['nume', 'telefon'])
+        && request.resource.data.nume is string && request.resource.data.nume.size() <= 100
+        && request.resource.data.telefon is string && request.resource.data.telefon.size() <= 30;
+
+      match /comenzi/{nr} {
+        allow read: if alMeu();
+        // Comanda se trimite o singură dată; clientul nu o poate schimba sau șterge după aceea
+        allow create: if alMeu()
+          && nr.matches('^[0-9]{6}-[A-Z0-9]{5}$')
+          && request.resource.data.keys().hasOnly(['utilaje', 'zile', 'data', 'total', 'stare', 'creat'])
+          && request.resource.data.keys().hasAll(['utilaje', 'zile', 'data', 'total', 'stare', 'creat'])
+          && request.resource.data.utilaje is list && request.resource.data.utilaje.size() > 0 && request.resource.data.utilaje.size() <= 60
+          && request.resource.data.zile is int && request.resource.data.zile >= 1 && request.resource.data.zile <= 365
+          && request.resource.data.data is string && request.resource.data.data.size() <= 10
+          && request.resource.data.total is number && request.resource.data.total >= 0
+          && request.resource.data.stare == 'trimisa'
+          && request.resource.data.creat == request.time;
+      }
+    }
+  }
+}

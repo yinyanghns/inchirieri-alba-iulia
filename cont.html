@@ -20,6 +20,7 @@
       <button aria-label="Caută"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/></svg></button>
     </form>
     <a class="tel" href="tel:+40765860296">0765 860 296</a>
+    <a class="cont-btn doar-intrat" href="./cont.html" aria-label="Contul meu"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c.8-4 4-6 8-6s7.200 2 8 6"/></svg></i><span>Contul meu</span></a>
     <a class="lista-btn" href="./index.html#lista">Lista mea <b id="nr">0</b></a>
   </div></div>
   <nav class="meniu" aria-label="Categorii"><ul class="lat">
@@ -112,11 +113,19 @@
 </header>
 <main class="lat cont" id="continut">
 <noscript><p>Pentru cont este nevoie de JavaScript. Ne poți suna la <a href="tel:+40765860296">0765 860 296</a>.</p></noscript>
-<div class="cont-cutie doar-js">
+<div class="cont-pagina doar-js">
+<nav class="cont-meniu" aria-label="Contul meu" data-vedere="contul comenzi facturi date acces" hidden>
+<a href="#contul">Acasă</a><b>Închirieri</b><a href="#comenzi">Comenzile mele</a><a href="#facturi">Facturile mele</a><b>Cont</b><a href="#date">Datele mele</a><a href="#acces">Date de acces</a>
+</nav>
+<div class="cont-cutie">
 <h1 data-vedere="creeaza" data-titlu="creeaza">Creează cont</h1>
 <h1 data-vedere="intra" data-titlu="intra" hidden>Intră în cont</h1>
 <h1 data-vedere="parola" data-titlu="parola" hidden>Ai uitat parola?</h1>
 <h1 data-vedere="contul" data-titlu="contul" hidden>Contul meu</h1>
+<h1 data-vedere="comenzi" data-titlu="comenzi" hidden>Comenzile mele</h1>
+<h1 data-vedere="facturi" data-titlu="facturi" hidden>Facturile mele</h1>
+<h1 data-vedere="date" data-titlu="date" hidden>Datele mele</h1>
+<h1 data-vedere="acces" data-titlu="acces" hidden>Date de acces</h1>
 <nav class="file" aria-label="Cont" data-vedere="creeaza intra"><a href="#creeaza" aria-current="page">Cont nou</a><a href="#intra">Am deja cont</a></nav>
 <p id="in-curand" hidden>Conturile se deschid în curând. Până atunci, poți închiria prin telefon sau WhatsApp.</p>
 <p id="mesaj" role="status" aria-live="polite"></p>
@@ -145,11 +154,32 @@
 </form>
 <div data-vedere="contul" hidden>
 <p class="salut">Bună, <b id="cine"></b></p>
-<p id="adresa"></p>
 <p id="neconfirmat">E-mailul nu este încă confirmat. <button type="button" class="link" id="retrimite">Trimite din nou mesajul</button></p>
-<p class="butoane"><a class="btn" href="index.html#utilaje">Vezi utilajele</a> <button type="button" class="link" id="iesi">Ieși din cont</button></p>
+<p>De aici îți vezi comenzile, facturile și datele tale.</p>
+<p class="butoane"><a class="btn" href="#comenzi">Comenzile mele</a> <button type="button" class="btn negru" id="iesi">Ieși din cont</button></p>
+<p><a href="index.html#intrebari">Întrebări frecvente</a></p>
+</div>
+<div data-vedere="comenzi" hidden>
+<label class="perioada-c">Arată<select id="perioada"></select></label>
+<p id="stare-comenzi" role="status"></p>
+<ul class="comenzi" id="comenzi"></ul>
+<p><a href="#facturi">Vezi facturile mele</a></p>
+</div>
+<div data-vedere="facturi" hidden>
+<p class="gol">Încă nu ai facturi. Când vei avea, le vei putea descărca de aici.</p>
+</div>
+<form id="f-date" data-vedere="date" hidden>
+<label>Nume și prenume<span class="cutie"><input name="nume" type="text" autocomplete="name" required maxlength="100"></span></label>
+<label>Telefon<span class="cutie"><input name="telefon" type="tel" autocomplete="tel" maxlength="30"></span></label>
+<button class="btn">Salvează</button>
+</form>
+<div data-vedere="acces" hidden>
+<h2>E-mail</h2><p id="adresa"></p>
+<h2>Parolă</h2><p id="cu-google">Intri în cont cu Google, deci nu ai nevoie de parolă aici.</p>
+<p><button type="button" class="btn" id="schimba">Schimbă parola</button></p>
 </div>
 </fieldset>
+</div>
 </div>
 </main>
 

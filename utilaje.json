@@ -6,7 +6,7 @@
     "marca": "Bosch",
     "categorie": "Demolare",
     "tarife": {"ora": 30, "zi": 100, "saptamana": 500, "luna": 1500},
-    "scurt": "Ciocan demolator de 10 kg pentru spart beton, zidărie și gresie.",
+    "in_lucru": {"foto": "gsh-11-e.jpg"}, "scurt": "Ciocan demolator de 10 kg pentru spart beton, zidărie și gresie.",
     "descriere": [
       "Bun pentru demolări la podea și la perete. Are forță pentru șape, zidărie și beton, dar rămâne ușor de manevrat.",
       "Lucrează doar prin lovire. Dacă ai nevoie și de găuri, alege un ciocan rotopercutor."
@@ -41,7 +41,7 @@
     "marca": "Bosch",
     "categorie": "Demolare",
     "tarife": {"ora": 40, "zi": 150, "saptamana": 750, "luna": 2000},
-    "scurt": "Ciocan demolator greu pentru beton, fundații și asfalt.",
+    "in_lucru": {"foto": "gsh-16-28.jpg"}, "scurt": "Ciocan demolator greu pentru beton, fundații și asfalt.",
     "descriere": [
       "Făcut pentru lucrări grele la nivelul solului: plăci de beton, fundații mici, trotuare și asfalt.",
       "Cele aproape 18 kg te ajută: ciocanul apasă singur, iar tu îl conduci."
@@ -76,7 +76,7 @@
     "marca": "Bosch",
     "categorie": "Demolare",
     "tarife": {"ora": 45, "zi": 180, "saptamana": 900, "luna": 2700},
-    "scurt": "Cel mai puternic ciocan demolator pe care îl avem, pentru beton gros și asfalt.",
+    "in_lucru": {"foto": "gsh-27-vc.jpg"}, "scurt": "Cel mai puternic ciocan demolator pe care îl avem, pentru beton gros și asfalt.",
     "descriere": [
       "Pentru demolări grele: plăci groase, fundații din beton armat, drumuri și platforme. Cu 62 J la fiecare lovitură, termini mai repede decât cu un ciocan mic.",
       "Mânerele amortizate reduc vibrațiile care ajung la mâini."
@@ -146,7 +146,7 @@
     "marca": "Bosch",
     "categorie": "Găurire și foraj",
     "tarife": {"ora": 20, "zi": 70, "saptamana": 350, "luna": 1000},
-    "scurt": "Rotopercutor SDS-max pentru găuri mari în beton și dăltuire.",
+    "in_lucru": {"foto": "gbh-5-40.jpg"}, "scurt": "Rotopercutor SDS-max pentru găuri mari în beton și dăltuire.",
     "descriere": [
       "Face și găuri, și demolări ușoare. Este potrivit pentru instalații: treceri de țevi, doze, ancore mari și canale în zid."
     ],
@@ -178,7 +178,7 @@
     "marca": "Bosch",
     "categorie": "Găurire și foraj",
     "tarife": {"ora": 25, "zi": 80, "saptamana": 400, "luna": 1200},
-    "scurt": "Rotopercutor puternic pentru găuri de până la 45 mm în beton.",
+    "in_lucru": {"foto": "gbh-7-46.jpg"}, "scurt": "Rotopercutor puternic pentru găuri de până la 45 mm în beton.",
     "descriere": [
       "Pentru găuri mari și dese în beton: ancore, armături, treceri de instalații.",
       "Poate și dăltui, așa că pentru spargerile mici nu ai nevoie de alt ciocan."
@@ -207,7 +207,7 @@
     "marca": "Bosch",
     "categorie": "Găurire și foraj",
     "tarife": {"ora": 30, "zi": 100, "saptamana": 500, "luna": 1500},
-    "scurt": "Cel mai mare rotopercutor pe care îl avem, pentru găuri de până la 52 mm în beton.",
+    "in_lucru": {"foto": "gbh-11.jpg"}, "scurt": "Cel mai mare rotopercutor pe care îl avem, pentru găuri de până la 52 mm în beton.",
     "descriere": [
       "Pentru găuri mari și adânci în beton și pentru demolări medii.",
       "Are 11 kg, așa că lucrează cel mai bine la podea și în partea de jos a pereților."
@@ -240,7 +240,7 @@
     "marca": "Active",
     "categorie": "Găurire și foraj",
     "tarife": {"ora": 50, "zi": 250, "saptamana": 1200, "luna": 3000},
-    "scurt": "Foreză pe roată, cu motor pe benzină, pentru multe găuri în pământ.",
+    "in_lucru": {"foto": "foreza-active.jpg"}, "scurt": "Foreză pe roată, cu motor pe benzină, pentru multe găuri în pământ.",
     "descriere": [
       "Cadrul cu roată duce greutatea și preia răsucirea burghiului. O poate folosi un singur om.",
       "Este alegerea bună când ai multe găuri de făcut, de exemplu la un gard lung."
@@ -275,7 +275,7 @@
     "marca": "Stihl",
     "categorie": "Găurire și foraj",
     "tarife": {"ora": 45, "zi": 200, "saptamana": 1000, "luna": 2500},
-    "scurt": "Foreză manuală ușoară, de 10 kg, pentru găuri în pământ.",
+    "in_lucru": {"foto": "foreza-stihl.jpg"}, "scurt": "Foreză manuală ușoară, de 10 kg, pentru găuri în pământ.",
     "descriere": [
       "Se cară ușor și ajunge și în locurile înguste, unde foreza pe roată nu încape. O poate folosi un singur om."
     ],
@@ -305,7 +305,7 @@
     "marca": "Mikasa",
     "categorie": "Compactare",
     "tarife": {"ora": 35, "zi": 150, "saptamana": 750, "luna": 2000},
-    "scurt": "Mai compactor pe benzină, pentru șanțuri și spații înguste.",
+    "in_lucru": {"foto": "mikasa-mtx-70.jpg"}, "scurt": "Mai compactor pe benzină, pentru șanțuri și spații înguste.",
     "descriere": [
       "Bate pământul de până la 695 de ori pe minut. Talpa îngustă intră în șanțuri, lângă fundații și în jurul stâlpilor, unde placa compactoare nu ajunge."
     ],
@@ -364,7 +364,7 @@
     "marca": "",
     "categorie": "Compactare",
     "tarife": {"ora": 25, "zi": 100, "saptamana": 500, "luna": 2000},
-    "scurt": "Placă compactoare de 90 kg pentru pavaje, alei și fundații.",
+    "in_lucru": {"foto": "placa-90.jpg"}, "scurt": "Placă compactoare de 90 kg pentru pavaje, alei și fundații.",
     "descriere": ["Vibrează și tasează straturile de pietriș, nisip sau balast înainte de pavaj ori de turnarea betonului."],
     "potrivit": ["Alei, curți și parcări cu pavaj", "Strat de balast sub șapă sau fundație", "Umpluturi de nisip și pietriș"],
     "sfaturi": [
@@ -384,7 +384,7 @@
     "marca": "Dedra",
     "categorie": "Compactare",
     "tarife": {"ora": 25, "zi": 100, "saptamana": 500, "luna": 2000},
-    "scurt": "Placă compactoare Dedra de 80 kg pentru pavaje și alei.",
+    "in_lucru": {"foto": "placa-80.jpg"}, "scurt": "Placă compactoare Dedra de 80 kg pentru pavaje și alei.",
     "descriere": ["Vibrează și tasează straturile de pietriș, nisip sau balast înainte de pavaj ori de turnarea betonului."],
     "potrivit": ["Alei, curți și parcări cu pavaj", "Strat de balast sub șapă sau fundație", "Umpluturi de nisip și pietriș"],
     "sfaturi": [
@@ -404,7 +404,7 @@
     "marca": "",
     "categorie": "Compactare",
     "tarife": {"ora": 25, "zi": 100, "saptamana": 500, "luna": 2000},
-    "scurt": "Placă compactoare ușoară, de 65 kg, pentru alei și suprafețe mici.",
+    "in_lucru": {"foto": "placa-65.jpg"}, "scurt": "Placă compactoare ușoară, de 65 kg, pentru alei și suprafețe mici.",
     "descriere": [
       "Vibrează și tasează straturile de pietriș, nisip sau balast înainte de pavaj ori de turnarea betonului.",
       "Este cea mai ușoară pe care o avem: se transportă și se manevrează mai simplu."
@@ -427,7 +427,7 @@
     "marca": "Kipor",
     "categorie": "Generatoare și pompe",
     "tarife": {"ora": 50, "zi": 250, "saptamana": 1250, "luna": 2500},
-    "scurt": "Generator electric Kipor pentru șantier și locuri fără curent.",
+    "in_lucru": {"foto": "kde-280-ew.jpg"}, "scurt": "Generator electric Kipor pentru șantier și locuri fără curent.",
     "descriere": [
       "Alimentează scule electrice, betoniere, pompe și iluminat acolo unde nu ai priză.",
       "Spune-ne ce vrei să conectezi și îți confirmăm dacă puterea este potrivită."
@@ -451,7 +451,7 @@
     "marca": "Kipor",
     "categorie": "Generatoare și pompe",
     "tarife": {"ora": 35, "zi": 150, "saptamana": 750, "luna": 2000},
-    "scurt": "Generator pe benzină de 9,5 kVA, cu pornire electrică.",
+    "in_lucru": {"foto": "kge-12e.jpg"}, "scurt": "Generator pe benzină de 9,5 kVA, cu pornire electrică.",
     "descriere": [
       "Poate alimenta mai multe scule odată: betonieră, ciocan demolator, iluminat.",
       "Cu rezervorul plin, de 25 l, lucrează aproximativ 5 ore."
@@ -490,7 +490,7 @@
     "marca": "Kipor",
     "categorie": "Generatoare și pompe",
     "tarife": {"ora": 25, "zi": 100, "saptamana": 500, "luna": 1500},
-    "scurt": "Generator pe benzină de 5,5 kVA, cu autonomie de 10 ore.",
+    "in_lucru": {"foto": "kge-6500x.jpg"}, "scurt": "Generator pe benzină de 5,5 kVA, cu autonomie de 10 ore.",
     "descriere": [
       "Bun pentru o zi întreagă de lucru cu scule electrice obișnuite și iluminat.",
       "Cu rezervorul plin, de 30 l, lucrează aproximativ 10 ore."
@@ -530,7 +530,7 @@
     "marca": "GEDA",
     "categorie": "Ridicare, sudură și vopsit",
     "tarife": {"zi": 200, "saptamana": 1000, "luna": 3000},
-    "scurt": "Lift înclinat pentru urcat materiale la etaj și pe acoperiș.",
+    "in_lucru": {"foto": "lift-geda.jpg"}, "scurt": "Lift înclinat pentru urcat materiale la etaj și pe acoperiș.",
     "descriere": [
       "Urcă țigle, saci, plăci și scule pe o șină rezemată de clădire, fără cărat pe scară.",
       "Este doar pentru materiale. Transportul persoanelor este interzis."
@@ -555,7 +555,7 @@
     "marca": "",
     "categorie": "Betoane",
     "tarife": {"ora": 45, "zi": 150, "saptamana": 750, "luna": 2000},
-    "scurt": "Mașină de tăiat beton și asfalt, cu disc diamantat.",
+    "in_lucru": {"foto": "taietor-beton.jpg"}, "scurt": "Mașină de tăiat beton și asfalt, cu disc diamantat.",
     "descriere": ["Taie drept în plăci de beton, șape și asfalt. Se împinge pe roți, de-a lungul liniei trasate."],
     "potrivit": ["Rosturi în șape și platforme", "Șanțuri în beton și asfalt", "Reparații de drumuri și trotuare"],
     "sfaturi": [
@@ -576,7 +576,7 @@
     "marca": "Telwin",
     "categorie": "Ridicare, sudură și vopsit",
     "tarife": {"ora": 15, "zi": 70, "saptamana": 350, "luna": 1000},
-    "scurt": "Aparat de sudură Telwin pentru confecții metalice și reparații.",
+    "in_lucru": {"foto": "aparat-sudura.jpg"}, "scurt": "Aparat de sudură Telwin pentru confecții metalice și reparații.",
     "descriere": ["Pentru porți, garduri, balustrade, structuri metalice și reparații."],
     "potrivit": ["Porți, garduri și balustrade", "Structuri metalice", "Reparații"],
     "sfaturi": [
@@ -603,7 +603,7 @@
     "marca": "Dingo",
     "categorie": "Betoane",
     "tarife": {"ora": 30, "zi": 100, "saptamana": 500, "luna": 1000},
-    "scurt": "Vibrator electric care scoate aerul din betonul proaspăt.",
+    "in_lucru": {"foto": "vibrator-beton.jpg"}, "scurt": "Vibrator electric care scoate aerul din betonul proaspăt.",
     "descriere": ["Scoate bulele de aer din betonul turnat în cofraje. Betonul iese mai dens și mai rezistent."],
     "potrivit": ["Stâlpi și grinzi", "Fundații și ziduri de sprijin", "Plăci și planșee"],
     "sfaturi": [
@@ -628,7 +628,7 @@
     "marca": "Masalta",
     "categorie": "Betoane",
     "tarife": {"ora": 30, "zi": 100, "saptamana": 500, "luna": 1000},
-    "scurt": "Riglă vibrantă de 2,50 m pentru nivelat beton proaspăt.",
+    "in_lucru": {"foto": "rigla-vibranta.jpg"}, "scurt": "Riglă vibrantă de 2,50 m pentru nivelat beton proaspăt.",
     "descriere": [
       "Nivelează și compactează betonul în aceeași trecere. Cu o lamă de 2,50 m termini repede platforme, alei și pardoseli."
     ],
@@ -651,7 +651,7 @@
     "marca": "",
     "categorie": "Betoane",
     "tarife": {"ora": 45, "zi": 250, "saptamana": 1250, "luna": 2500},
-    "scurt": "Mașină cu palete pentru finisat și netezit pardoseli din beton.",
+    "in_lucru": {"foto": "slefuitor-beton.jpg"}, "scurt": "Mașină cu palete pentru finisat și netezit pardoseli din beton.",
     "descriere": [
       "Este cunoscută și ca „elicopter”. Paletele netezesc betonul proaspăt după ce a început să se întărească.",
       "Rezultatul este o pardoseală netedă pentru garaje, hale și terase."
@@ -679,7 +679,7 @@
     "marca": "Kipor",
     "categorie": "Generatoare și pompe",
     "tarife": {"ora": 15, "zi": 50, "saptamana": 250, "luna": 750},
-    "scurt": "Motopompă Kipor pentru evacuat și mutat apă, fără curent electric.",
+    "in_lucru": {"foto": "motopompa.jpg"}, "scurt": "Motopompă Kipor pentru evacuat și mutat apă, fără curent electric.",
     "descriere": ["Scoate apa din subsoluri, gropi de fundație și bazine sau o mută pentru irigat."],
     "potrivit": ["Subsoluri și gropi inundate", "Golirea bazinelor", "Irigat"],
     "sfaturi": [
@@ -700,7 +700,7 @@
     "marca": "",
     "categorie": "Tăiere și șlefuire",
     "tarife": {"ora": 30, "zi": 100, "saptamana": 500, "luna": 1000},
-    "scurt": "Circular cu disc diamantat, pentru tăieri drepte în gresie, piatră și beton.",
+    "in_lucru": {"foto": "circular.jpg"}, "scurt": "Circular cu disc diamantat, pentru tăieri drepte în gresie, piatră și beton.",
     "descriere": [
       "Taie drept și curat plăci de gresie, marmură, piatră și beton. Discul se răcește cu apă, deci faci mult mai puțin praf."
     ],
@@ -723,7 +723,7 @@
     "marca": "",
     "categorie": "Betoane",
     "tarife": {"ora": 15, "zi": 60, "saptamana": 300, "luna": 900},
-    "scurt": "Betonieră de 160 de litri pentru beton, mortar și tencuială.",
+    "in_lucru": {"foto": "betoniera.jpg"}, "scurt": "Betonieră de 160 de litri pentru beton, mortar și tencuială.",
     "descriere": [
       "Amestecă uniform beton și mortar pentru fundații mici, alei, ziduri și tencuieli. Are roți, așa că se mută ușor pe șantier."
     ],
@@ -750,7 +750,7 @@
     "marca": "",
     "categorie": "Grădină",
     "tarife": {"ora": 10, "zi": 30, "saptamana": 130, "luna": 300},
-    "scurt": "Foarfecă pentru tuns garduri vii, tufe și arbuști.",
+    "in_lucru": {"foto": "foarfeca-gard-viu.jpg"}, "scurt": "Foarfecă pentru tuns garduri vii, tufe și arbuști.",
     "descriere": ["Taie drept și curat. Lama lungă te ajută să termini repede și să păstrezi linia gardului."],
     "potrivit": ["Garduri vii", "Tufe și arbuști decorativi", "Crengi subțiri"],
     "sfaturi": [
@@ -799,7 +799,7 @@
     "marca": "",
     "categorie": "Tăiere și șlefuire",
     "tarife": {"ora": 10, "zi": 40, "saptamana": 150, "luna": 300},
-    "scurt": "Circular de mână pentru tăieri drepte în lemn.",
+    "in_lucru": {"foto": "circular-mana.jpg"}, "scurt": "Circular de mână pentru tăieri drepte în lemn.",
     "descriere": ["Taie repede scânduri, grinzi, OSB și placaj. Talpa se înclină pentru tăieri oblice."],
     "potrivit": ["Scânduri și grinzi", "OSB, placaj și PAL", "Acoperișuri și terase din lemn"],
     "sfaturi": ["Fixează bine piesa înainte să tai.", "Reglează adâncimea astfel încât discul să treacă puțin de lemn."],
@@ -827,7 +827,7 @@
     "marca": "",
     "categorie": "Ridicare, sudură și vopsit",
     "tarife": {"ora": 5, "zi": 30, "saptamana": 100, "luna": 250},
-    "scurt": "Pistol electric pentru vopsit garduri, uși, mobilă și pereți.",
+    "in_lucru": {"foto": "pistol-vopsit.jpg"}, "scurt": "Pistol electric pentru vopsit garduri, uși, mobilă și pereți.",
     "descriere": [
       "Pulverizează vopseaua uniform, fără urme de pensulă. Termini mai repede, mai ales la garduri, grilaje și suprafețe cu multe colțuri."
     ],
@@ -854,7 +854,7 @@
     "marca": "",
     "categorie": "Tăiere și șlefuire",
     "tarife": {"ora": 15, "zi": 50, "saptamana": 200, "luna": 400},
-    "scurt": "Polizor unghiular pentru tăiat și șlefuit metal, piatră și beton.",
+    "in_lucru": {"foto": "polizor.jpg"}, "scurt": "Polizor unghiular pentru tăiat și șlefuit metal, piatră și beton.",
     "descriere": ["Cu discul potrivit, taie fier, țevi, gresie și piatră sau curăță suduri și rugină."],
     "potrivit": ["Tăiat fier-beton, țevi și profile", "Curățat suduri și rugină", "Tăiat gresie și piatră"],
     "sfaturi": [
