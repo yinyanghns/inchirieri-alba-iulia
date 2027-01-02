@@ -201,7 +201,7 @@ def cadru(rad, titlu_pagina, descriere, continut, categorii, activ='', mesaj='',
 <a class="salt" href="#{'continut' if rad else 'utilaje'}">Sari la conținut</a>
 <header>
   <div class="bara"><div class="lat bara-in">
-    <a class="logo" href="{acasa or '#acasa'}" aria-label="Pagina principală"><picture><source media="(max-width:700px)" srcset="{rad}foto/logo-mic.svg"><img src="{rad}foto/logo.svg" alt="Alba Utilaje, închirieri pentru construcții" width="451" height="100"></picture></a>
+    <a class="logo" href="{acasa or '#acasa'}" aria-label="Pagina principală"><picture><source media="(max-width:700px)" srcset="{rad}foto/logo-mic.svg"><img src="{rad}foto/logo.svg" alt="Alba Utilaje, închirieri pentru construcții" width="467" height="100"></picture></a>
     <form id="cauta" class="cauta" role="search">
       <input id="q" type="search" placeholder="Ce utilaj cauți?" aria-label="Caută un utilaj" autocomplete="off">
       <button aria-label="Caută"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/></svg></button>
@@ -535,10 +535,11 @@ def confidentialitate(categorii):
 <p>{e(FIRMA)}, CUI {CUI}{' (provizoriu)' if FIRMA_PROVIZORIE else ''}, Strada 9 Mai nr. 3, Alba Iulia, 510033. Telefon: {SUNA}. Noi răspundem de datele tale.</p>
 <h2>Ce date folosim și de ce</h2>
 <ul>
-<li><strong>Contul tău:</strong> numele, adresa de e-mail și, dacă îl scrii, telefonul. Ne trebuie ca să intri în cont și să te putem contacta.</li>
+<li><strong>Contul tău:</strong> numele, adresa de e-mail și, dacă îl scrii, telefonul. Ne trebuie ca să intri în cont și să te putem contacta. Apar și în lista noastră de clienți, cu ziua în care ți-ai făcut contul.</li>
 <li><strong>Parola:</strong> o păstrează Google Firebase în formă protejată. Noi nu o vedem.</li>
 <li><strong>Intrarea cu Google:</strong> primim de la Google numele, adresa de e-mail și, dacă ai, poza de profil. Nu primim parola ta Google.</li>
 <li><strong>Comenzile:</strong> utilajele, perioada, prețul estimat, telefonul și starea comenzii. Ne trebuie ca să pregătim închirierea.</li>
+<li><strong>Fișa de client:</strong> numele, telefonul, e-mailul, adresa, datele firmei tale și notițe despre închirieri. Ne trebuie ca să pregătim mai repede următoarea închiriere. O văd numai oamenii noștri.</li>
 <li><strong>Contractul de închiriere:</strong> numele, adresa, datele din actul de identitate și CNP-ul, utilajele, prețul și garanția. Le cerem la predare și le păstrăm pe calculatorul firmei, criptate, nu pe site.</li>
 <li><strong>Mesajele și apelurile:</strong> ce ne scrii pe WhatsApp sau ne spui la telefon, ca să îți răspundem.</li>
 </ul>

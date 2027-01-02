@@ -9,13 +9,26 @@ service cloud.firestore {
       allow get: if intrat() && request.auth.uid == uid;
     }
 
-    // Datele clientului: numai ale lui
+    // Conturile de pe site: fiecare om le scrie pe ale lui, firma le vede în lista de clienți
     match /clienti/{uid} {
-      allow get: if intrat() && request.auth.uid == uid;
+      allow get: if intrat() && request.auth.uid == uid || sef();
+      allow list: if sef();
       allow create, update: if intrat() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['nume', 'telefon'])
+        && request.resource.data.keys().hasOnly(['nume', 'telefon', 'email', 'creat'])
+        && (!('email' in request.resource.data) || request.resource.data.email == request.auth.token.email)
+        && (!('creat' in request.resource.data) || (request.resource.data.creat is timestamp && request.resource.data.creat <= request.time))
         && request.resource.data.nume is string && request.resource.data.nume.size() <= 100
         && request.resource.data.telefon is string && request.resource.data.telefon.size() <= 30;
+    }
+    // Fișele de client scrise de firmă
+    match /fise/{id} {
+      allow read, delete: if sef();
+      allow create, update: if sef() && id.matches('^[a-z0-9]{20}$')
+        && request.resource.data.keys().hasOnly(['nume', 'telefon', 'email', 'adresa', 'firma', 'cui', 'reg', 'note', 'chei', 'cine', 'la'])
+        && request.resource.data.nume is string && request.resource.data.nume.size() > 0 && request.resource.data.nume.size() <= 200
+        && request.resource.data.note is string && request.resource.data.note.size() <= 2000
+        && request.resource.data.chei is list && request.resource.data.chei.size() <= 80
+        && request.resource.data.la == request.time;
     }
 
     // Comenzile: clientul le vede pe ale lui, firma pe toate. După trimitere se schimbă numai starea, numai de firmă.

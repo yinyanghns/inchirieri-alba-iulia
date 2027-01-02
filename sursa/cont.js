@@ -4,7 +4,7 @@ import {
   onAuthStateChanged, OAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword,
   signInWithCredential, sendEmailVerification, sendPasswordResetEmail, signOut, updateProfile,
 } from 'firebase/auth';
-import { collection, doc, getDoc, getDocs, setDoc, query, where, serverTimestamp } from 'firebase/firestore/lite';
+import { collection, doc, getDoc, getDocs, setDoc, query, where, serverTimestamp, Timestamp } from 'firebase/firestore/lite';
 import { auth, bd, $, $$, esc, lei, ziua, STARI, perioade, interval, detalii } from './comun.js';
 
 const ERORI = {
@@ -21,7 +21,7 @@ const ERORI = {
 };
 const spune = (text, bine) => { const m = $('#mesaj'); m.textContent = text; m.className = text ? bine ? 'bine' : 'rau' : ''; if (text) m.scrollIntoView({ block: 'center' }); };
 const tine = u => {
-  try { if (u) { localStorage.setItem('cont', u.displayName || u.email); localStorage.setItem('cont-id', u.uid); } else ['cont', 'cont-id', 'ultima-comanda'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  try { if (u) { localStorage.setItem('cont', u.displayName || u.email); localStorage.setItem('cont-id', u.uid); } else ['cont', 'cont-id', 'ultima-comanda', 'inscris'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
   window.arataContul?.();
 };
 const PAGINA = !!$('.cont'), IN_CONT = ['contul', 'comenzi', 'facturi', 'date', 'acces'];
@@ -67,6 +67,15 @@ const duComenzile = () => duce ||= (async () => {
   } finally { duce = null; dispatchEvent(new Event('comenzi-duse')); }
 })();
 window.duComenzile = () => duComenzile().catch(er => console.warn(er.code || er));
+
+// Contul apare în lista de clienți a firmei: numele, e-mailul și ziua în care a fost făcut. Se scrie o singură dată
+async function inscrie(u) {
+  const semn = u.uid + ' ' + u.email; try { if (localStorage.getItem('inscris') === semn) return; } catch (e) {}
+  const loc = doc(bd, 'clienti', u.uid), d = (await getDoc(loc)).data();
+  if (d?.email !== u.email) await setDoc(loc, { nume: (d?.nume || u.displayName || u.email).slice(0, 100), telefon: d?.telefon || '', email: u.email, creat: Timestamp.fromMillis(Date.parse(u.metadata.creationTime) || Date.now() - 60000) });
+  try { localStorage.setItem('inscris', semn); } catch (e) {}
+}
+const inLista = u => inscrie(u).catch(er => console.warn(er.code || er));
 
 let cererea = 0;
 async function comenzi() {
@@ -129,7 +138,7 @@ arata();
 if (auth && PAGINA) {
   auth.languageCode = 'ro';
   let seFace = false;
-  const pune = u => { utilizator = u; tine(u); if (u) perioade($('#perioada'), new Date(u.metadata.creationTime).getFullYear() || 2027); arata(); if (u) window.duComenzile(); };
+  const pune = u => { utilizator = u; tine(u); if (u) perioade($('#perioada'), new Date(u.metadata.creationTime).getFullYear() || 2027); arata(); if (u) { window.duComenzile(); inLista(u); } };
   const gata = deLaGoogle ? dinGoogle().then(() => null, er => er) : Promise.resolve();
   gata.then(er => onAuthStateChanged(auth, u => { $('#campuri').disabled = false; if (!seFace) pune(u); if (er) { eroare(er); er = null; } }));
   $('#f-creeaza').onsubmit = cu(async (d, f) => {
@@ -156,7 +165,7 @@ if (auth && PAGINA) {
     const nume = d.nume.trim();
     if (!nume) { spune('Scrie numele tău.'); return; }
     await updateProfile(auth.currentUser, { displayName: nume });
-    await setDoc(doc(bd, 'clienti', auth.currentUser.uid), { nume, telefon: d.telefon.trim() });
+    await setDoc(doc(bd, 'clienti', auth.currentUser.uid), { nume, telefon: d.telefon.trim() }, { merge: true });
     tine(auth.currentUser); $('#cine').textContent = nume;
     spune('Datele au fost salvate.', true);
   });
@@ -165,7 +174,7 @@ if (auth && PAGINA) {
   // Pe celelalte pagini: doar duce comenzile noi în cont
   onAuthStateChanged(auth, async u => {
     tine(u); if (!u) return;
-    window.duComenzile();
+    window.duComenzile(); inLista(u);
     const camp = $('#telefon'); if (camp) try { const t = await telefonulMeu(u.uid); camp.value ||= t; } catch (er) { console.warn(er.code || er); }
   });
 } else if (PAGINA) {
