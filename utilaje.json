@@ -877,5 +877,465 @@
       ["mari/polizor-2.jpg", "Discul și apărătoarea"],
       ["mari/polizor-3.jpg", "Mânerul și acumulatorul"]
     ]
+  },
+  {
+    "id": "generator-honda",
+    "nume": "Generator electric",
+    "model": "Honda",
+    "marca": "Honda",
+    "categorie": "Generatoare și pompe",
+    "tarife": {"ora": 35, "zi": 150, "saptamana": 750, "luna": 2250},
+    "scurt": "Generator electric Honda pentru scule mici și locuri fără curent.",
+    "descriere": [
+      "Îl folosești acolo unde nu ai priză: pe șantier, la cabană sau la un eveniment.",
+      "Spune-ne ce vrei să conectezi și îți confirmăm dacă puterea este potrivită."
+    ],
+    "potrivit": [
+      "Scule electrice mici",
+      "Iluminat și încărcat acumulatori",
+      "Cabane, rulote și evenimente"
+    ],
+    "sfaturi": [
+      "Folosește-l numai afară: gazele de eșapament sunt toxice.",
+      "Oprește-l și lasă-l să se răcească înainte să pui benzină.",
+      "Ferește-l de ploaie."
+    ],
+    "folosire": [
+      "Alimentează",
+      "Scule mici, iluminat, încărcătoare"
+    ],
+    "protectie": "Căști antifonice, mănuși",
+    "date": {},
+    "date_complete": false,
+    "foto": [["mari/generator-honda.jpg", ""]]
+  },
+  {
+    "id": "compresor",
+    "nume": "Compresor de aer",
+    "model": "",
+    "marca": "",
+    "categorie": "Generatoare și pompe",
+    "tarife": {"ora": 25, "zi": 100, "saptamana": 500, "luna": 1500},
+    "scurt": "Compresor de aer pentru scule pneumatice, suflat și umflat.",
+    "descriere": [
+      "Dă aer comprimat pentru pistoale de bătut cuie, pistoale de vopsit și pentru curățat.",
+      "Spune-ne ce sculă vrei să folosești și îți confirmăm dacă debitul ajunge."
+    ],
+    "potrivit": [
+      "Pistoale de bătut cuie și capsatoare",
+      "Suflat praful din găuri și rosturi",
+      "Umflat anvelope"
+    ],
+    "sfaturi": [
+      "Ține-l pe un loc drept și aerisit.",
+      "Nu îndrepta jetul de aer spre oameni.",
+      "La sfârșit, scoate aerul și apa din rezervor."
+    ],
+    "folosire": [
+      "Alimentează",
+      "Scule pneumatice"
+    ],
+    "protectie": "Ochelari, căști antifonice",
+    "date": {},
+    "date_complete": false,
+    "foto": [["mari/compresor.jpg", ""]]
+  },
+  {
+    "id": "drujba-beton",
+    "nume": "Drujbă de beton",
+    "model": "",
+    "marca": "",
+    "categorie": "Betoane",
+    "tarife": {"ora": 55, "zi": 200, "saptamana": 1000, "luna": 3000},
+    "scurt": "Motodebitator cu disc diamantat, pentru tăiat beton, borduri și asfalt.",
+    "descriere": [
+      "Taie drept și repede în beton, borduri, pavaj și asfalt. Se ține în mână, așa că ajungi și unde tăietorul pe roți nu încape."
+    ],
+    "potrivit": [
+      "Borduri și dale",
+      "Deschideri în ziduri și plăci",
+      "Șanțuri înguste în beton sau asfalt"
+    ],
+    "sfaturi": [
+      "Taie cu apă: discul ține mai mult și se face mai puțin praf.",
+      "Verifică înainte să nu fie cabluri sau țevi în perete ori în placă.",
+      "Ține-o cu ambele mâini și nu tăia deasupra umerilor.",
+      "Nu o folosi în spații închise: gazele de eșapament sunt toxice."
+    ],
+    "folosire": [
+      "Materiale",
+      "Beton, piatră, asfalt, borduri"
+    ],
+    "protectie": "Mască de praf, ochelari, căști antifonice, mănuși, bocanci de protecție",
+    "date": {},
+    "date_complete": false,
+    "foto": [["mari/drujba-beton.jpg", ""]]
+  },
+  {
+    "id": "drujba-bca",
+    "nume": "Drujbă de BCA",
+    "model": "",
+    "marca": "",
+    "categorie": "Tăiere și șlefuire",
+    "tarife": {"ora": 40, "zi": 150, "saptamana": 750, "luna": 2250},
+    "scurt": "Ferăstrău electric pentru tăiat blocuri de BCA și cărămidă cu goluri.",
+    "descriere": [
+      "Taie blocurile dintr-o trecere, drept și fără apă. Zidăria merge mai repede, iar bucățile ies la măsură."
+    ],
+    "potrivit": [
+      "Blocuri de BCA",
+      "Cărămidă cu goluri",
+      "Ajustări la colțuri, uși și ferestre"
+    ],
+    "sfaturi": [
+      "Spune-ne ce material tai, ca să îți dăm lamele potrivite.",
+      "Așază blocul pe ceva stabil înainte să tai.",
+      "Nu o folosi la beton armat."
+    ],
+    "folosire": [
+      "Materiale",
+      "BCA, cărămidă cu goluri"
+    ],
+    "protectie": "Mască de praf, ochelari, căști antifonice, mănuși",
+    "date": {},
+    "date_complete": false,
+    "foto": [["mari/drujba-bca.jpg", ""]]
+  },
+  {
+    "id": "elevator",
+    "nume": "Elevator electric",
+    "model": "",
+    "marca": "",
+    "categorie": "Ridicare, sudură și vopsit",
+    "tarife": {"ora": 25, "zi": 100, "saptamana": 500, "luna": 1500},
+    "scurt": "Electropalan cu cablu și cârlig, pentru ridicat materiale la etaj.",
+    "descriere": [
+      "Ridică găleți cu mortar, saci și cărămidă la etaj sau pe schelă, fără să le mai cari pe scări.",
+      "Spune-ne ce vrei să ridici și la ce înălțime și îți confirmăm dacă este potrivit."
+    ],
+    "potrivit": [
+      "Mortar și tencuială",
+      "Saci, cărămidă și țiglă",
+      "Materiale pentru schelă și acoperiș"
+    ],
+    "sfaturi": [
+      "Fixează-l bine înainte să ridici ceva.",
+      "Nu sta și nu lăsa pe nimeni sub sarcină.",
+      "Nu ridica oameni cu el.",
+      "Verifică înainte cablul și cârligul."
+    ],
+    "folosire": [
+      "Ridică",
+      "Găleți, saci, cărămidă"
+    ],
+    "protectie": "Cască, mănuși, bocanci de protecție",
+    "date": {},
+    "date_complete": false,
+    "foto": [["mari/elevator.jpg", ""]]
+  },
+  {
+    "id": "motocultor",
+    "nume": "Motocultor",
+    "model": "",
+    "marca": "",
+    "categorie": "Grădină",
+    "tarife": {"ora": 40, "zi": 150, "saptamana": 750, "luna": 2250},
+    "scurt": "Motocultor pe benzină pentru mărunțit și afânat pământul.",
+    "descriere": [
+      "Pregătește repede grădina pentru semănat sau pentru gazon. Mărunțește pământul și îl lasă afânat."
+    ],
+    "potrivit": [
+      "Grădini de legume",
+      "Pregătit terenul pentru gazon",
+      "Solarii"
+    ],
+    "sfaturi": [
+      "Scoate înainte pietrele, sârmele și rădăcinile mari.",
+      "Lucrează când pământul nu este ud.",
+      "Ține picioarele departe de cuțite."
+    ],
+    "folosire": [
+      "Pentru",
+      "Pământ de grădină"
+    ],
+    "protectie": "Bocanci de protecție, mănuși, căști antifonice",
+    "date": {},
+    "date_complete": false,
+    "foto": [["mari/motocultor.jpg", ""]]
+  },
+  {
+    "id": "motocoasa",
+    "nume": "Motocoasă",
+    "model": "",
+    "marca": "",
+    "categorie": "Grădină",
+    "tarife": {"ora": 30, "zi": 150, "saptamana": 750, "luna": 2250},
+    "scurt": "Motocoasă pe benzină pentru iarbă înaltă, buruieni și mărăcini.",
+    "descriere": [
+      "Ajunge unde mașina de tuns gazon nu poate: pe margini, pe pante, pe lângă garduri și copaci."
+    ],
+    "potrivit": [
+      "Iarbă înaltă și buruieni",
+      "Margini, șanțuri și pante",
+      "Curți și terenuri neîngrijite"
+    ],
+    "sfaturi": [
+      "Adună înainte pietrele și sârmele din iarbă.",
+      "Ține oamenii și animalele la cel puțin 15 metri.",
+      "Oprește motorul înainte să cureți capul de tăiere."
+    ],
+    "folosire": [
+      "Taie",
+      "Iarbă, buruieni, mărăcini"
+    ],
+    "protectie": "Vizieră sau ochelari, căști antifonice, mănuși, bocanci",
+    "date": {},
+    "date_complete": false,
+    "foto": [["mari/motocoasa.jpg", ""]]
+  },
+  {
+    "id": "taietor-faianta",
+    "nume": "Tăietor de faianță",
+    "model": "",
+    "marca": "",
+    "categorie": "Tăiere și șlefuire",
+    "tarife": {"ora": 15, "zi": 100, "saptamana": 500, "luna": 1500},
+    "scurt": "Tăietor manual pentru faianță și gresie, fără praf și fără zgomot.",
+    "descriere": [
+      "Zgârie placa și o rupe drept pe linie. Bun pentru băi, bucătării și pardoseli."
+    ],
+    "potrivit": [
+      "Faianță pentru băi și bucătării",
+      "Gresie pentru pardoseli",
+      "Lucrări în locuințe, fără praf"
+    ],
+    "sfaturi": [
+      "Trasează linia dintr-o singură trecere.",
+      "Încearcă întâi pe o placă spartă.",
+      "Pentru gresie groasă sau tăieturi în colț, întreabă-ne de circularul cu disc diamantat."
+    ],
+    "folosire": [
+      "Materiale",
+      "Faianță, gresie"
+    ],
+    "protectie": "Ochelari, mănuși",
+    "date": {},
+    "date_complete": false,
+    "foto": [["mari/taietor-faianta.jpg", ""]]
+  },
+  {
+    "id": "tun-caldura",
+    "nume": "Tun de căldură",
+    "model": "",
+    "marca": "",
+    "categorie": "Generatoare și pompe",
+    "tarife": {"ora": 25, "zi": 100, "saptamana": 500, "luna": 1500},
+    "scurt": "Tun de căldură pentru încălzit și uscat spații mari.",
+    "descriere": [
+      "Încălzește repede o hală, un garaj sau un șantier și ajută la uscarea tencuielii și a șapei.",
+      "Spune-ne cât de mare este spațiul și îți confirmăm dacă este potrivit."
+    ],
+    "potrivit": [
+      "Uscat tencuială, șapă și vopsea",
+      "Hale, garaje și ateliere",
+      "Șantiere pe timp de iarnă"
+    ],
+    "sfaturi": [
+      "Aerisește bine spațiul cât timp merge.",
+      "Ține-l la cel puțin 3 metri de lucruri care pot lua foc.",
+      "Nu îl lăsa nesupravegheat și nu dormi lângă el."
+    ],
+    "folosire": [
+      "Pentru",
+      "Încălzit și uscat"
+    ],
+    "protectie": "Mănuși",
+    "date": {},
+    "date_complete": false,
+    "foto": [["mari/tun-caldura.jpg", ""]]
+  },
+  {
+    "id": "ghilotina",
+    "nume": "Ghilotină pentru pavaj",
+    "model": "",
+    "marca": "",
+    "categorie": "Tăiere și șlefuire",
+    "tarife": {"ora": 20, "zi": 100, "saptamana": 400, "luna": 1500},
+    "scurt": "Ghilotină manuală pentru rupt pavele și borduri, fără praf și fără curent.",
+    "descriere": [
+      "Rupe pavelele la măsură, dintr-o apăsare. Este mai rapidă și mai curată decât tăierea cu discul."
+    ],
+    "potrivit": [
+      "Alei și curți pavate",
+      "Borduri și margini",
+      "Bucăți pentru colțuri și curbe"
+    ],
+    "sfaturi": [
+      "Pune-o pe un loc drept și tare.",
+      "Reglează cuțitul după grosimea pavelei.",
+      "Ține mâinile departe de cuțit."
+    ],
+    "folosire": [
+      "Materiale",
+      "Pavele, borduri subțiri, dale"
+    ],
+    "protectie": "Ochelari, mănuși, bocanci de protecție",
+    "date": {},
+    "date_complete": false,
+    "foto": [["mari/ghilotina.jpg", ""]]
+  },
+  {
+    "id": "spalator-presiune",
+    "nume": "Spălător cu presiune",
+    "model": "",
+    "marca": "",
+    "categorie": "Generatoare și pompe",
+    "tarife": {"ora": 40, "zi": 150, "saptamana": 750, "luna": 2250},
+    "scurt": "Spălător cu presiune pentru curți, fațade, utilaje și mașini.",
+    "descriere": [
+      "Scoate noroiul, mușchiul și murdăria veche cu puțină apă.",
+      "La închiriere se lasă o garanție de 2.000 RON."
+    ],
+    "potrivit": [
+      "Curți, alei și terase",
+      "Fațade și garduri",
+      "Mașini și utilaje"
+    ],
+    "sfaturi": [
+      "Pornește apa înainte să pornești motorul.",
+      "Ține lancea la distanță de lemn, vopsea și cauciuc.",
+      "Nu îndrepta jetul spre oameni, animale sau prize.",
+      "Iarna, golește-l de apă: înghețul îl strică."
+    ],
+    "folosire": [
+      "Curăță",
+      "Pavaj, beton, fațade, mașini"
+    ],
+    "protectie": "Ochelari, cizme de cauciuc, mănuși",
+    "date": {},
+    "date_complete": false,
+    "foto": [["mari/spalator-presiune.jpg", ""]]
+  },
+  {
+    "id": "motosuflanta",
+    "nume": "Motosuflantă",
+    "model": "",
+    "marca": "",
+    "categorie": "Grădină",
+    "tarife": {"ora": 25, "zi": 100, "saptamana": 500, "luna": 1500},
+    "scurt": "Suflantă pe benzină pentru frunze, praf și resturi.",
+    "descriere": [
+      "Curăță repede curți, alei și parcări. Se poartă în spate, așa că ai mâinile libere pentru tub."
+    ],
+    "potrivit": [
+      "Frunze căzute",
+      "Curți, alei și parcări",
+      "Praf și resturi de pe șantier"
+    ],
+    "sfaturi": [
+      "Suflă cu vântul, nu împotriva lui.",
+      "Nu îndrepta jetul spre oameni, animale sau mașini.",
+      "Este zgomotoasă: nu o folosi dimineața devreme sau seara târziu."
+    ],
+    "folosire": [
+      "Suflă",
+      "Frunze, praf, resturi ușoare"
+    ],
+    "protectie": "Ochelari, căști antifonice, mască de praf",
+    "date": {},
+    "date_complete": false,
+    "foto": [["mari/motosuflanta.jpg", ""]]
+  },
+  {
+    "id": "pompa-submersibila",
+    "nume": "Pompă submersibilă",
+    "model": "",
+    "marca": "",
+    "categorie": "Generatoare și pompe",
+    "tarife": {"ora": 25, "zi": 100, "saptamana": 500, "luna": 1500},
+    "scurt": "Pompă electrică submersibilă pentru scos apa din subsoluri și gropi.",
+    "descriere": [
+      "Se lasă direct în apă și o scoate afară prin furtun. Bună pentru inundații, fundații și fântâni.",
+      "Spune-ne cât de adâncă și cât de murdară este apa și îți confirmăm dacă este potrivită."
+    ],
+    "potrivit": [
+      "Subsoluri și garaje inundate",
+      "Gropi de fundație",
+      "Bazine și fântâni"
+    ],
+    "sfaturi": [
+      "Las-o în apă cu o frânghie, nu de cablu.",
+      "Nu o lăsa să meargă fără apă.",
+      "Scoate-o din priză înainte să bagi mâna în apă."
+    ],
+    "folosire": [
+      "Pompează",
+      "Apă"
+    ],
+    "protectie": "Cizme de cauciuc, mănuși",
+    "date": {},
+    "date_complete": false,
+    "foto": [["mari/pompa-submersibila.jpg", ""]]
+  },
+  {
+    "id": "macara-rigips",
+    "nume": "Macara pentru rigips",
+    "model": "",
+    "marca": "",
+    "categorie": "Ridicare, sudură și vopsit",
+    "tarife": {"ora": 20, "zi": 100, "saptamana": 400, "luna": 1200},
+    "scurt": "Macara manuală pentru ridicat și ținut plăci de rigips la tavan.",
+    "descriere": [
+      "Ridică placa la tavan și o ține pe loc cât timp o prinzi în șuruburi. Un singur om poate face treaba a doi."
+    ],
+    "potrivit": [
+      "Tavane din rigips",
+      "Mansarde și pereți înclinați",
+      "Lucrări făcute de un singur om"
+    ],
+    "sfaturi": [
+      "Blochează roțile înainte să ridici placa.",
+      "Așază placa la mijloc.",
+      "Nu sta sub placă până nu este prinsă."
+    ],
+    "folosire": [
+      "Ridică",
+      "Plăci de rigips, OSB, lambriuri"
+    ],
+    "protectie": "Cască, mănuși, ochelari",
+    "date": {},
+    "date_complete": false,
+    "foto": [["mari/macara-rigips.jpg", ""]]
+  },
+  {
+    "id": "pistol-legat",
+    "nume": "Pistol de legat fier-beton",
+    "model": "",
+    "marca": "MAX",
+    "categorie": "Betoane",
+    "tarife": {"zi": 200},
+    "scurt": "Pistol cu acumulator pentru legat fier-beton, cu două fire. Leagă un nod dintr-o apăsare.",
+    "descriere": [
+      "Leagă armătura mult mai repede decât cu cleștele și nu obosește mâna. Bun pentru plăci, fundații și ziduri cu multe noduri.",
+      "La închiriere se lasă o garanție de 3.000 RON."
+    ],
+    "potrivit": [
+      "Plăci și fundații",
+      "Ziduri și stâlpi",
+      "Plase și carcase de armătură"
+    ],
+    "sfaturi": [
+      "Spune-ne diametrul fierului, ca să îți confirmăm dacă este potrivit.",
+      "Folosește numai rolele de sârmă făcute pentru pistol.",
+      "Ține degetele departe de cioc când apeși."
+    ],
+    "folosire": [
+      "Leagă",
+      "Armătură din fier-beton"
+    ],
+    "protectie": "Mănuși, ochelari",
+    "date": {},
+    "date_complete": false,
+    "foto": [["mari/pistol-legat.jpg", ""]]
   }
 ]

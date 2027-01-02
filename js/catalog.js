@@ -13,7 +13,7 @@ const titlu = u => `${u.nume} ${u.model || ''}`.trim();
 const slug = s => s.toLowerCase().normalize('NFD').replace(/[^\x00-\x7f]/g, '').replace(/[^a-z]+/g, '-');
 const ron = n => (n % 1 ? n.toFixed(2).replace('.', ',') : String(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' RON';
 const pretRo = p => p == null ? 'Preț la cerere' : (p % 1 ? p.toFixed(2).replace('.', ',') : String(p)) + ' RON';
-const cifra = p => pretRo(p).slice(0, -4);
+const cifra = p => ron(p).slice(0, -4);
 const lista = l => '<ul>' + (l || []).map(t => `<li>${e(t)}</li>`).join('') + '</ul>';
 const SUNA = '<a href="tel:+40765860296">+40 765 860 296</a>';
 const nou = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
@@ -23,7 +23,9 @@ const mica = u => u.mica || u.id + '.jpg', micaC = c => c.mica || `consumabile/$
 const fotoC = c => c.foto || ['', ...(c.detalii || [])].map((t, i) => [`consumabile/mari/${c.id}${i ? '-' + (i + 1) : ''}.jpg`, t]);
 // Utilajele adăugate din aplicație nu au fișierul lor: le arată utilaje/nou.html
 const adresaU = u => `utilaje/${u.nou ? 'nou.html?id=' + u.id : u.id + '.html'}`, adresaC = c => `consumabile/${c.nou ? 'nou.html?id=' + c.id : c.id + '.html'}`;
-const tarife = u => `data-tarife="${u.tarife.zi} ${u.tarife.saptamana || 0} ${u.tarife.luna || 0}"${u.bucati > 1 ? ` data-bucati="${u.bucati}"` : ''}`;
+const tarife = u => `data-tarife="${u.tarife.zi} ${u.tarife.saptamana || 0} ${u.tarife.luna || 0} ${u.tarife.ora || 0}"${u.bucati > 1 ? ` data-bucati="${u.bucati}"` : ''}`;
+
+const preturi = t => `<dl class="preturi">${[['ora', 'Oră'], ['saptamana', 'Săpt.'], ['luna', 'Lună']].map(([k, n]) => `<div><dt>${n}</dt><dd>${t[k] ? cifra(t[k]) : '–'}</dd></div>`).join('')}</dl>`;
 
 // ——— Șabloane ———
 function card(u, vedeta) {
@@ -32,6 +34,7 @@ function card(u, vedeta) {
 <div class="poza"><img src="${foto(mica(u), '')}" alt="" width="600" height="600" loading="lazy">${lucru}</div>
 <h3><a href="${adresaU(u)}">${e(u.nume)}${u.model ? '<br>' + e(u.model) : ''}</a></h3>
 <div class="jos"><div><div class="mic">Tarif</div><div class="pret">${cifra(u.tarife.zi)} <small>RON/zi</small></div></div></div>
+${preturi(u.tarife)}
 </li>`;
 }
 const inMeniu = (u, poza) => `<li data-u="${u.id}"><a href="${RAD}${adresaU(u)}">${poza ? `<img src="${foto(mica(u))}" alt="" width="600" height="600" loading="lazy">` : ''}${e(u.nume)}${u.model ? ` <span>${e(u.model)}</span>` : ''}</a></li>`;
@@ -120,7 +123,18 @@ const legate = (in_, dosar, x) => $$(`${in_} a[href*="${dosar}/"]`).filter(a => 
 const coloana = ancora => $$('.meniu .tot > div').find(d => $('a', d).getAttribute('href').endsWith(ancora))?.querySelector('ul');
 const lipsa = (m, text, adresa, unde) => { m.innerHTML = `<h1>${text}</h1><p><a class="btn" href="${adresa}">${unde}</a></p>`; document.title = text + ' | Alba Utilaje'; };
 
+// Câștigă ce s-a scris ultima dată: dacă lista de prețuri a site-ului este mai nouă decât prețul salvat din aplicație („la”), rămâne prețul din pagină
+function listaNoua(cat) {
+  for (const u of Object.values(cat.utilaje || {})) {
+    if ((u.la || 0) >= +(corp.dataset.preturi || 0)) continue;
+    const el = $$('.categorie .card, .fisa[data-id]').find(x => (x.dataset.id || x.id) === u.id); if (!el) continue;
+    const [zi, saptamana, luna, ora] = el.dataset.tarife.split(' ').map(Number);
+    u.tarife = { zi }; for (const [k, p] of Object.entries({ ora, saptamana, luna })) if (p) u.tarife[k] = p;
+  }
+}
+
 function aplica(cat) {
+  listaNoua(cat);
   const U = Object.values(cat.utilaje || {}), C = Object.values(cat.consumabile || {}), main = $('main');
   const id = new URLSearchParams(location.search).get('id'), generica = main.dataset.nou;
   // Meniul

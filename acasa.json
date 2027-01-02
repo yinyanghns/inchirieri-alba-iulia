@@ -1,4 +1,5 @@
 {
+  "preturi_din": 1798878025742,
   "anunturi": [
     {"fel": "foto", "imagine": "lucru/drujba.jpg", "utilaj": "drujba", "titlu": "Lemne de tăiat?", "text": "Drujbă Husqvarna, gata de lucru"},
     {"fel": "galben", "link": "#cum", "titlu": "{avantaj}", "text": "Închiriezi mai mult, plătești mai puțin pe zi"},

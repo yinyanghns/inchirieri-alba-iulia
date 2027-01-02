@@ -25,6 +25,8 @@ WHATSAPP = '''<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.38
 # Consumabilele de vânzare. Preț null = „Preț la cerere”. Cât timp sunt exemple, CONSUMABILE_PROVIZORII = True
 CONSUMABILE = json.loads((AICI / 'consumabile.json').read_text(encoding='utf-8'))
 CONSUMABILE_PROVIZORII = True
+# Clipa (în milisecunde) ultimei liste de prețuri puse în utilaje.json. Un preț salvat din aplicație mai devreme nu se mai ține seama de el
+PRETURI_DIN = json.loads((AICI / 'acasa.json').read_text(encoding='utf-8'))['preturi_din']
 PERIOADE = [('ora', 'O oră'), ('saptamana', 'O săptămână'), ('luna', 'O lună')]
 INTREBARI = [
     ('Cum știu dacă utilajul este disponibil?', f'Trimite-ne lista sau sună la {SUNA}. Rezervarea este valabilă doar după ce o confirmăm noi.'),
@@ -67,10 +69,10 @@ def intrebari(perioada_minima, prima=''):
 
 
 def tarife(u):
-    """Tarifele pe zi, săptămână și lună, pentru calculele din js/site.js."""
+    """Tarifele pe zi, săptămână, lună și oră: pentru calculele din js/site.js și pentru js/catalog.js."""
     t = u['tarife']
     # „bucati” în utilaje.json: câte utilaje la fel are firma (dacă lipsește, unul)
-    return f'data-tarife="{t["zi"]} {t.get("saptamana", 0)} {t.get("luna", 0)}"' + (f' data-bucati="{u["bucati"]}"' if u.get('bucati', 1) > 1 else '')
+    return f'data-tarife="{t["zi"]} {t.get("saptamana", 0)} {t.get("luna", 0)} {t.get("ora", 0)}"' + (f' data-bucati="{u["bucati"]}"' if u.get('bucati', 1) > 1 else '')
 
 
 def meniu(categorii, rad, acasa, activ):
@@ -191,7 +193,7 @@ def cadru(rad, titlu_pagina, descriere, continut, categorii, activ='', mesaj='',
 <script>document.documentElement.className = 'js'</script>
 <link rel="stylesheet" href="{rad}css/stil.css">
 </head>
-<body data-rad="{rad}"{' data-exemple' if CONSUMABILE_PROVIZORII else ''}>
+<body data-rad="{rad}" data-preturi="{PRETURI_DIN}"{' data-exemple' if CONSUMABILE_PROVIZORII else ''}>
 <a class="salt" href="#{'continut' if rad else 'utilaje'}">Sari la conținut</a>
 <header>
   <div class="bara"><div class="lat bara-in">
@@ -226,6 +228,11 @@ def cadru(rad, titlu_pagina, descriere, continut, categorii, activ='', mesaj='',
 '''
 
 
+def preturi(t):
+    """Celelalte tarife de pe fișă. O linie unde utilajul nu are acel tarif."""
+    return '<dl class="preturi">' + ''.join(f'<div><dt>{n}</dt><dd>{ron(t[k])[:-4] if k in t else "–"}</dd></div>' for k, n in (('ora', 'Oră'), ('saptamana', 'Săpt.'), ('luna', 'Lună'))) + '</dl>'
+
+
 def card(u, vedeta=False):
     marca = daca(u['marca'], f'data-marca="{e(u["marca"])}"')
     model = f'<br>{e(u["model"])}' if u['model'] else ''
@@ -235,6 +242,7 @@ def card(u, vedeta=False):
 <div class="poza"><img src="foto/{u['id']}.jpg" alt="" width="600" height="600" loading="lazy">{lucru}</div>
 <h3><a href="utilaje/{u['id']}.html">{e(u['nume'])}{model}</a></h3>
 <div class="jos"><div><div class="mic">Tarif</div><div class="pret">{u['tarife']['zi']} <small>RON/zi</small></div></div></div>
+{preturi(u['tarife'])}
 </li>'''
 
 
