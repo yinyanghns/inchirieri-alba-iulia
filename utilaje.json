@@ -111,7 +111,7 @@
     "marca": "Bosch",
     "categorie": "Găurire și foraj",
     "tarife": {"ora": 10, "zi": 35, "saptamana": 175, "luna": 500},
-    "scurt": "Rotopercutor ușor, pentru găuri în beton de până la 26 mm.",
+    "in_lucru": {"foto": "gbh-2-26.jpg"}, "scurt": "Rotopercutor ușor, pentru găuri în beton de până la 26 mm.",
     "descriere": [
       "Cel mai ușor rotopercutor pe care îl avem, bun pentru montaj și renovări. Găurește în beton, lemn și metal și poate dăltui ușor.",
       "Mandrina se schimbă repede: SDS-plus pentru beton, mandrină simplă pentru lemn și metal."
@@ -341,7 +341,7 @@
     "marca": "",
     "categorie": "Compactare",
     "tarife": {"ora": 25, "zi": 100, "saptamana": 500, "luna": 2000},
-    "scurt": "Placă compactoare de 100 kg pentru pavaje, alei și fundații.",
+    "in_lucru": {"foto": "placa-100.jpg"}, "scurt": "Placă compactoare de 100 kg pentru pavaje, alei și fundații.",
     "descriere": [
       "Vibrează și tasează straturile de pietriș, nisip sau balast înainte de pavaj ori de turnarea betonului.",
       "Este cea mai grea pe care o avem, potrivită pentru suprafețe mari și straturi mai groase."
@@ -774,7 +774,7 @@
     "marca": "Husqvarna",
     "categorie": "Grădină",
     "tarife": {"ora": 20, "zi": 80, "saptamana": 400, "luna": 800},
-    "scurt": "Drujbă Husqvarna pentru tăiat lemne și copaci.",
+    "in_lucru": {"foto": "drujba.jpg"}, "scurt": "Drujbă Husqvarna pentru tăiat lemne și copaci.",
     "descriere": ["Pentru lemn de foc, doborât copaci și curățat crengi. Merge pe benzină, deci lucrezi oriunde."],
     "potrivit": ["Lemn de foc", "Doborât și curățat copaci", "Grinzi și bușteni"],
     "sfaturi": [

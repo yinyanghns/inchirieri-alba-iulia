@@ -40,7 +40,9 @@ main.lat{padding-top:18px;padding-bottom:72px;min-height:50vh}
 .card{display:flex;flex-direction:column;position:relative}
 .card .poza{border:1px solid var(--linie);border-radius:14px;overflow:hidden;margin-bottom:14px}
 .card img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;display:block;padding:10px;transition:transform .2s}
-.card:hover img{transform:scale(1.04)}
+/* La trecerea mouse-ului, fotografia utilajului se schimbă cu una în care este folosit */
+.poza{position:relative}.card .lucru{display:none}
+@media(hover:hover){.card .lucru{display:block;position:absolute;inset:0;height:100%;padding:0;object-fit:cover;opacity:0;transition:opacity .3s}.card:hover .lucru,.card:has(h3 a:focus-visible) .lucru{opacity:1}.card h3 a{transition:color .3s}.card:hover h3 a{color:var(--stins)}}
 .card h3{font-size:18px;line-height:1.3}.card h3 a{text-decoration:none}.card h3 a::after{content:"";position:absolute;inset:0}
 .jos{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
 .mic{font-size:15px;color:var(--stins)}
@@ -89,8 +91,14 @@ footer h2{font-size:18px;margin-bottom:8px}footer ul{list-style:none;margin:0;pa
 
 .in-lista .ajutor{display:none}
 /* Meniul: categoriile și, la trecerea cu mouse-ul, utilajele fiecăreia */
-header{position:relative;z-index:4}
-.meniu{position:relative;background:#fff}
+/* Bara cu sigla, căutarea, telefonul și lista rămâne sus la derulare */
+html{--bara:84px;scroll-padding-top:var(--bara)}
+/* Pagina nu se mișcă niciodată la stânga sau la dreapta */
+html,body{overflow-x:clip;overscroll-behavior-x:none}
+header{display:contents}.bara{position:sticky;top:0;z-index:5}
+@media(max-width:700px){html{--bara:122px}.bara-in{row-gap:10px;padding-top:8px;padding-bottom:8px}.logo img{width:48px;height:48px}}
+@media(max-width:350px){.bara-in{column-gap:8px}.tel{font-size:15px}.lista-btn{padding-left:12px;gap:6px;font-size:15px}}
+.meniu{z-index:4;position:relative;background:#fff}
 .meniu>.lat{display:flex;gap:0 clamp(16px,calc((100vw - 1040px)/8),34px);overflow-x:auto;scrollbar-width:none;list-style:none}
 .cat{flex:none}.cat>a{display:inline-block;vertical-align:top;text-decoration:none;line-height:26px;padding:11px 0 8px;border-bottom:3px solid transparent}
 .cat>a[aria-current]{font-weight:700}.cat>a[aria-current],.cat>a:hover,.cat.deschis>a{border-color:var(--galben)}
@@ -120,6 +128,8 @@ header{position:relative;z-index:4}
 @media(hover:hover){.fara-js .cat:hover .sub,.fara-js .cat:focus-within .sub{display:block}}
 @media(min-width:1168px){.tot{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;justify-content:space-between}}
 @media(max-width:1167px){.meniu>.lat{gap:0 24px}}
+/* Pe telefon meniul se derulează și nu se desfășoară: butoanele ascunse ar lăți pagina */
+@media(max-width:700px) and (hover:none){.arata{display:none}}
 @media(min-width:701px) and (max-width:1167px),(max-width:700px) and (hover:hover){.meniu>.lat{flex-wrap:wrap}}
 @media(max-width:700px){.cat>a{padding:12px 0 9px}.sub>.lat{grid-template-columns:104px minmax(0,1fr);gap:36px;padding-top:20px}.vezi{height:132px;padding:14px}.sg{top:52px;left:114px}}
 
@@ -130,7 +140,7 @@ header{position:relative;z-index:4}
 
 /* Pagina unui utilaj */
 .fisa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 60px;align-items:start;padding-top:12px}
-.galerie{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;position:sticky;top:20px;min-width:0}.galerie.una{grid-template-columns:minmax(0,1fr)}.una .mare{width:100%;max-width:500px;margin:0 auto}
+.galerie{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;position:sticky;top:calc(var(--bara) + 20px);min-width:0}.galerie.una{grid-template-columns:minmax(0,1fr)}.una .mare{width:100%;max-width:500px;margin:0 auto}
 .mini{display:grid;gap:12px;align-content:start}.mini a{display:block;border:1px solid #bdb8b0;padding:3px;line-height:0}.mini a:hover{border-color:var(--negru)}.mini a[aria-current]{outline:3px solid var(--galben);outline-offset:-1px;border-color:var(--galben)}.mini a:focus-visible{outline:3px solid #1a5fd0}
 .mini img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
 .mare{display:flex;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.mare::-webkit-scrollbar{display:none}
@@ -153,5 +163,5 @@ dl.date{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px;ma
 #date .nota{padding:0 0 10px;color:var(--stins)}#date{padding-bottom:16px}
 .cu-intrebari[open]{padding-bottom:20px}.cu-intrebari details{max-width:900px}
 @media(max-width:1150px){.fisa{gap:28px 40px}.galerie{grid-template-columns:84px minmax(0,1fr);gap:14px}.doua{flex-wrap:wrap}}
-@media(max-width:900px){.fisa{grid-template-columns:minmax(0,1fr)}.galerie{position:static;grid-template-columns:minmax(0,1fr)}.mare{order:-1}.mare img{max-height:70vh}.mini{display:flex}.mini a{flex:0 0 76px}.coloane,dl.date{grid-template-columns:minmax(0,1fr)}.sectiuni{margin-top:36px}}
+@media(max-width:900px){.fisa{grid-template-columns:minmax(0,1fr)}.galerie{position:static;grid-template-columns:minmax(0,1fr)}.mare{order:-1}.mare img{max-height:70vh}.mini{display:flex}.mini a{flex:0 1 76px;min-width:0}.coloane,dl.date{grid-template-columns:minmax(0,1fr)}.sectiuni{margin-top:36px}}
 @media(max-width:480px){.scurt{font-size:18px}.bula{width:100%;border-radius:30px}.bula strong{display:inline;font-size:24px}.alte-tarife{width:100%}.bara-total{border-radius:28px;padding:18px 20px}.bara-total .btn{width:100%}}

@@ -270,7 +270,14 @@ ${c ? '' : '<p class="intro">Utilaje pentru construcții, renovări și grădin�
   });
   document.addEventListener('change', e => { const f = e.target.dataset.f; if (!f) return;
     if (f === 'cat') mergi('#' + (e.target.value || 'utilaje')); else { filtru[f] = e.target.value; deseneazaGrila(); } });
-  $('#q').oninput = e => { filtru.q = e.target.value; if ($('#grila')) deseneazaGrila(); };
+  $('#q').oninput = e => {
+    filtru.q = e.target.value;
+    if (!$('#grila')) return;
+    deseneazaGrila();
+    // Bara de căutare e mereu la vedere: dacă pagina e derulată, arată rezultatele de la început
+    const f = $('.filtre'), bara = $('.bara').offsetHeight;
+    if (f.getBoundingClientRect().top < bara) window.scrollBy(0, f.getBoundingClientRect().top - bara - 16);
+  };
   $('#cauta').onsubmit = e => { e.preventDefault(); filtru.q = $('#q').value; filtru.marca = filtru.pret = ''; $('#q').blur(); mergi('#utilaje'); };
   addEventListener('hashchange', () => ruta());
   ruta(true);

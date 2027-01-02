@@ -122,7 +122,7 @@ def cadru(rad, titlu_pagina, descriere, continut, categorii, activ='', mesaj='',
   <div><h2>Informații</h2><ul><li><a href="{acasa}#cum">Cum închiriezi</a></li><li><a href="{acasa}#intrebari">Întrebări frecvente</a></li><li class="doar-js"><a href="{acasa}#lista">Lista mea</a></li></ul></div>
   <div><h2>Contact</h2><ul><li>{SUNA}</li><li>Strada 9 Mai nr. 3, Alba Iulia, 510033</li><li><a href="{HARTA}" target="_blank" rel="noopener">Vezi pe hartă</a></li></ul></div>
   <div><h2>Program</h2><ul><li>Luni–Vineri: 08:00–20:00</li><li>Weekend: închis</li></ul></div>
-</div><div class="drepturi"><div class="lat">© Închirieri Scule și Utilaje, Alba Iulia</div></div></footer>
+</div><div class="drepturi"><div class="lat">© Închirieri Scule și Utilaje, Alba Iulia. Imaginile cu utilajele în lucru sunt ilustrative, generate cu AI.</div></div></footer>
 <a class="ajutor" href="https://wa.me/{TEL}{mesaj}" target="_blank" rel="noopener" aria-label="Scrie-ne pe WhatsApp" title="Scrie-ne pe WhatsApp">{WHATSAPP}</a>
 <div id="anunt" role="status" aria-live="polite"></div>
 <script src="{rad}js/site.js"></script>
@@ -134,8 +134,10 @@ def cadru(rad, titlu_pagina, descriere, continut, categorii, activ='', mesaj='',
 def card(u):
     marca = daca(u['marca'], f'data-marca="{e(u["marca"])}"')
     model = f'<br>{e(u["model"])}' if u['model'] else ''
+    # „in_lucru” din utilaje.json: fotografia care apare când mouse-ul trece peste utilaj
+    lucru = f'<img class="lucru" src="foto/lucru/{u["in_lucru"]["foto"]}" alt="" width="600" height="600" loading="lazy">' if u.get('in_lucru') else ''
     return f'''<li class="card" id="{u['id']}"{marca} {tarife(u)}>
-<div class="poza"><img src="foto/{u['id']}.jpg" alt="" width="600" height="600" loading="lazy"></div>
+<div class="poza"><img src="foto/{u['id']}.jpg" alt="" width="600" height="600" loading="lazy">{lucru}</div>
 <h3><a href="utilaje/{u['id']}.html">{e(u['nume'])}{model}</a></h3>
 <div class="jos"><div><div class="mic">Tarif</div><div class="pret">{u['tarife']['zi']} <small>RON/zi</small></div></div></div>
 </li>'''
