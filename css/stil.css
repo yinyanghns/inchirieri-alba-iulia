@@ -159,7 +159,7 @@ header{display:contents}.bara{position:sticky;top:0;z-index:5}
 @media(max-width:1000px){.logo img{height:56px}}
 @media(max-width:700px){.bara-in{column-gap:10px}.tel{width:46px;height:46px}.logo{flex:1 1 0;min-width:0}.logo img{max-width:100%;object-fit:contain;object-position:left}.logo img{height:48px}.lista-btn{width:46px;height:46px}}
 .meniu{z-index:4;position:relative;background:#fff}
-.meniu>.lat{display:flex;gap:0 clamp(16px,calc((100vw - 1040px)/8),34px);overflow-x:auto;scrollbar-width:none;list-style:none}
+.meniu>.lat{display:flex;gap:0 clamp(16px,calc((100vw - 1180px)/9),26px);overflow-x:auto;scrollbar-width:none;list-style:none}
 .cat{flex:none}.cat>a{display:inline-block;vertical-align:top;text-decoration:none;line-height:26px;padding:11px 0 8px;border-bottom:3px solid transparent}
 .cat>a[aria-current]{font-weight:700}.cat>a[aria-current],.cat>a:hover,.cat.deschis>a{border-color:var(--galben)}
 .meniu.activ .cat:not(.deschis)>a[aria-current]{border-color:transparent}
@@ -241,3 +241,12 @@ dl.date{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px;ma
 .btn:disabled,.btn.oprit{background:#dddad5;color:#5e5a55;cursor:not-allowed}
 .ocupate{border:1px solid var(--linie);border-radius:14px;margin-top:18px}.ocupate summary{padding:14px 18px;font-weight:600;cursor:pointer}.ocupate form,.ocupate ul{margin:0;padding:0 18px 18px}.ocupate ul{list-style:none}.ocupate li{padding:10px 0;border-top:1px solid var(--linie)}.ocupate small{display:block;color:var(--stins);font-size:14px}#f-adauga p{margin:0 0 14px;padding:0;max-width:none;text-align:left}#f-adauga #stare-adauga{margin:14px 0 0}#stare-adauga:empty{display:none}
 .unelte select{display:block;width:100%;min-height:50px;margin-top:6px;border:1px solid #8d8780;border-radius:14px;padding:0 14px;font:inherit;font-weight:400;background:#fff;color:inherit}
+/* Consumabile */
+.text-larg{padding-top:24px;padding-bottom:64px}.text-larg section{scroll-margin-top:130px;margin-top:38px}.text-larg h2{font-size:26px;line-height:1.2;margin:0 0 16px}.text-larg .provizoriu{margin:18px 0 0}
+.consumabil{display:flex;flex-direction:column;scroll-margin-top:130px;min-width:0}.consumabil .poza,.pe-prima img{border:1px solid var(--linie);border-radius:14px;margin-bottom:12px;background:#faf9f7}.consumabil img{display:block;width:100%;height:auto;padding:16%}
+.consumabil h3{font-size:18px;line-height:1.3;margin:0 0 4px}.consumabil>.mic{margin:0 0 12px}.consumabil ul{padding-left:18px}.alege{margin-top:auto}.alege select{width:100%;min-height:46px;border:1px solid #8d8780;border-radius:12px;padding:0 10px;font:inherit;font-size:16px;background:#fff;color:inherit}.pret-c{font-size:20px;font-weight:700;margin:10px 0}.alege .btn{width:100%;padding:12px 10px}.consumabil:target .poza{outline:3px solid var(--galben);outline-offset:2px}
+.sectiuni .consumabile{margin:10px 0 28px}.sectiuni .consumabil p{padding:0}.sectiuni .pret-c{margin:10px 0}
+.pe-prima{padding-top:64px}.pe-prima .cap{margin-bottom:22px}.pe-prima ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}.pe-prima li a{display:block;text-decoration:none;font-weight:600;line-height:1.3}.pe-prima img{display:block;width:100%;height:auto;padding:14%;transition:transform .2s}
+.randuri .cons>div{min-width:0}.randuri .cons small{display:block;color:var(--stins);font-size:15px}.randuri .cons label{display:inline-flex;align-items:center;gap:8px;font-size:15px;margin-top:6px}.randuri .cons input{width:72px;min-height:44px;border:1px solid #8d8780;border-radius:10px;padding:0 10px;font:inherit;background:#fff;color:inherit}.randuri .cons img{padding:10px}.inca a+a{margin-left:18px}#si-cons:empty{display:none}
+@media(max-width:900px){.pe-prima ul{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.pe-prima{padding-top:40px}.pe-prima ul{gap:16px 12px}.pe-prima li{font-size:15px}.consumabil h3{font-size:16px}}
+@media(min-width:1000px) and (max-width:1300px){.meniu>.lat{font-size:15px;gap:0 clamp(12px,calc((100vw - 1060px)/9),22px)}}

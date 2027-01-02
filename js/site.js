@@ -5,7 +5,7 @@ const TEL = '40765860296', RAD = document.body.dataset.rad || '';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], main = $('main');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-const lei = n => n.toLocaleString('ro-RO') + ' RON';
+const lei = n => n.toLocaleString('ro-RO', n % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {}) + ' RON';
 const cuDe = n => n % 100 === 0 || n % 100 > 19 ? ' de' : '';
 const zile = n => n === 1 ? '1 zi' : n + cuDe(n) + ' zile';
 const nrZile = v => Math.min(365, Math.max(1, Math.floor(+v) || 1));
@@ -91,9 +91,11 @@ function citeste() {
   let l = null;
   try { l = JSON.parse(memorie ? localStorage.getItem('lista') : new URLSearchParams(location.search).get('lista')); } catch (e) {}
   l = l || {};
-  lista = { iduri: Array.isArray(l.iduri) ? l.iduri : [], zile: nrZile(l.zile), data: typeof l.data === 'string' ? l.data : '' };
+  lista = { iduri: Array.isArray(l.iduri) ? l.iduri : [], zile: nrZile(l.zile), data: typeof l.data === 'string' ? l.data : '',
+    cons: (Array.isArray(l.cons) ? l.cons : []).filter(c => c && typeof c.id === 'string' && typeof c.v === 'string').map(c => ({ id: c.id, v: c.v, n: bucati(c.n) })) };
 }
-function salveaza() { try { localStorage.setItem('lista', JSON.stringify(lista)); } catch (e) {} $('#nr').textContent = lista.iduri.length; }
+const bucati = n => Math.min(99, Math.max(1, Math.floor(+n) || 1));
+function salveaza() { try { localStorage.setItem('lista', JSON.stringify(lista)); } catch (e) {} $('#nr').textContent = lista.iduri.length + lista.cons.length; }
 // Pe ecrane mici, meniul se derulează singur până la categoria deschisă, dacă nu se vede toată
 function arataCategoria() {
   const a = $('.cat > [aria-current]'), m = $('.meniu > .lat');
@@ -103,9 +105,11 @@ function arataCategoria() {
 }
 const dinCont = cheie => { try { return localStorage.getItem(cheie) || ''; } catch (e) { return ''; } };
 // Comanda așteaptă în telefon până o duce sursa/cont.js în cont, chiar dacă WhatsApp se deschide peste pagină
-function noteazaComanda(client, utilaje) {
-  const c = { client, utilaje: utilaje.map(u => ({ id: u.id, titlu: u.titlu, cost: cost(u, lista.zile) })), zile: lista.zile, data: dataBuna() };
-  c.total = c.utilaje.reduce((s, u) => s + u.cost, 0);
+function noteazaComanda(client, utilaje, cons) {
+  const c = { client, utilaje: utilaje.map(u => ({ id: u.id, titlu: u.titlu, cost: cost(u, lista.zile) })), zile: utilaje.length ? lista.zile : 1, data: utilaje.length ? dataBuna() : '' };
+  // Consumabilele stau în aceeași listă, cu semnul „consumabil”; fără preț, costul este 0
+  c.utilaje.push(...cons.map(x => ({ id: x.id, titlu: `${x.n} × ${x.nume}, ${x.v}`, cost: bani(x.n * x.pret), consumabil: true })));
+  c.total = bani(c.utilaje.reduce((s, u) => s + u.cost, 0));
   c.telefon = $('#telefon').value.trim();
   // Două apăsări la rând înseamnă aceeași comandă; mai târziu, aceeași listă este o comandă nouă
   const semnatura = JSON.stringify(c), ultima = JSON.parse(dinCont('ultima-comanda') || '{}');
@@ -234,6 +238,21 @@ function meniu() {
 // Căutarea din celelalte pagini se face în catalog
 const cautaInCatalog = e => { e.preventDefault(); location.href = RAD + 'index.html?q=' + encodeURIComponent($('#q').value.trim()); };
 
+// ——— Consumabile: se aleg din consumabile.html sau din pagina utilajului ———
+const bani = x => Math.round(x * 100) / 100;
+function consumabile() {
+  $$('.consumabil').forEach(li => {
+    const s = li.querySelector('select'), b = li.querySelector('button'), p = li.querySelector('.pret-c');
+    const re = () => { const x = s.selectedOptions[0].dataset.pret; p.textContent = x ? lei(+x) : 'Preț la cerere'; };
+    s.onchange = re; re();
+    b.onclick = () => {
+      const x = lista.cons.find(c => c.id === li.dataset.cons && c.v === s.value);
+      if (x) x.n = bucati(x.n + 1); else lista.cons.push({ id: li.dataset.cons, v: s.value, n: 1 });
+      salveaza(); anunta(x ? `În listă: ${x.n} bucăți` : 'Adăugat în listă');
+    };
+  });
+}
+
 // ——— Pagina unui utilaj ———
 function paginaUtilaj(f) {
   const u = { id: f.dataset.id, ...tarife(f) };
@@ -273,9 +292,11 @@ function paginaPrincipala() {
     el.querySelector('.jos').append(copie);
     return { id: el.dataset.id, plus: copie };
   });
+  const CONS = JSON.parse($('#date-consumabile').textContent);
+  const consLista = () => lista.cons.map(c => ({ ...c, nume: CONS[c.id][0], pret: CONS[c.id][1][c.v] || 0 }));
   const gaseste = id => UTILAJE.find(u => u.id === id);
   const utilaje = n => n === 1 ? '1 utilaj' : n + cuDe(n) + ' utilaje';
-  const curata = () => { lista.iduri = lista.iduri.filter(gaseste); };
+  const curata = () => { lista.iduri = lista.iduri.filter(gaseste); lista.cons = lista.cons.filter(c => Object.hasOwn(CONS, c.id) && Object.hasOwn(CONS[c.id][1], c.v)); };
   curata();
   function butoane() {
     [...UTILAJE, ...VEDETE].forEach(({ id, plus }) => { const are = lista.iduri.includes(id); plus.classList.toggle('in', are); plus.textContent = are ? '✓' : '+'; plus.setAttribute('aria-pressed', are); });
@@ -287,7 +308,8 @@ function paginaPrincipala() {
   const farafiltre = () => { filtru.marca = filtru.pret = filtru.q = ''; $('#q').value = ''; };
 
   function deseneazaGrila() {
-    const cuv = norm(filtru.q).split(/\s+/).filter(Boolean).map(c => ALIAS[c] || c).map(c => c.length > 4 ? c.replace(/(oare|or|e|a|i)$/, '') : c);
+    const radacina = c => c.length > 4 ? c.replace(/(oare|or|iu|ie|e|a|i)$/, '') : c, cuvinte = norm(filtru.q).split(/\s+/).filter(Boolean);
+    const cuv = cuvinte.map(c => ALIAS[c] || c).map(radacina), cuvC = cuvinte.map(radacina);
     const are = (u, cuCat) => { const t = norm(u.titlu + (cuCat ? ' ' + u.cat.nume : '')); return cuv.every(c => t.includes(c)); };
     const dupaNume = UTILAJE.some(u => are(u, false));
     const [min, max] = filtru.pret ? filtru.pret.split('-').map(Number) : [0, Infinity];
@@ -296,6 +318,8 @@ function paginaPrincipala() {
     $('#cate').innerHTML = `<span>${utilaje(r.length)}</span>` + (filtru.marca || filtru.pret || filtru.q ? '<button class="link" id="sterge">Șterge filtrele</button>' : '');
     $('#grila').replaceChildren(...r.map(u => u.el));
     $('#gol').hidden = r.length > 0;
+    const gasite = filtru.q.trim() ? Object.entries(CONS).filter(([, [nume]]) => cuvC.every(c => norm(nume).includes(c))) : [];
+    $('#si-cons').innerHTML = gasite.length ? 'Consumabile: ' + gasite.slice(0, 5).map(([id, [nume]]) => `<a href="consumabile.html#${id}">${esc(nume)}</a>`).join(', ') : '';
     butoane();
   }
   function catalog() {
@@ -309,29 +333,32 @@ ${c ? '' : '<p class="intro">Utilaje pentru construcții, renovări și grădin�
 <label><span>Marcă</span><select id="f-marca" data-f="marca">${opt('', 'Toate', 'marca')}${[...new Set(UTILAJE.map(u => u.marca).filter(Boolean))].sort().map(x => opt(x, x, 'marca')).join('')}</select></label>
 <label><span>Preț pe zi</span><select id="f-pret" data-f="pret">${opt('', 'Oricare', 'pret')}${opt('0-50', 'Până la 50 RON', 'pret')}${opt('51-100', '51–100 RON', 'pret')}${opt('101-9999', 'Peste 100 RON', 'pret')}</select></label>
 <label><span>Ordonează</span><select id="f-sort" data-f="sort">${opt('', 'Implicit', 'sort')}${opt('sus', 'Preț crescător', 'sort')}${opt('jos', 'Preț descrescător', 'sort')}</select></label></div>
-<div class="cate" id="cate" aria-live="polite"></div><h2 class="ascuns">Utilaje</h2><ul class="grila" id="grila"></ul>
+<div class="cate" id="cate" aria-live="polite"></div><p class="mic" id="si-cons"></p><h2 class="ascuns">Utilaje</h2><ul class="grila" id="grila"></ul>
 <p class="gol" id="gol" hidden>Nu am găsit niciun utilaj. Încearcă alt cuvânt sau sună-ne la <a href="tel:+${TEL}">+40 765 860 296</a>.</p>`;
     deseneazaGrila();
     document.title = (c ? c.nume + ' | Alba Utilaje' : 'Alba Utilaje | Închirieri scule și utilaje în Alba Iulia');
   }
   function paginaLista() {
     document.title = 'Lista mea | Alba Utilaje';
-    const l = lista.iduri.map(gaseste);
-    if (!l.length) { main.innerHTML = '<h1>Lista mea</h1><p class="gol">Lista este goală. Adaugă utilajele de care ai nevoie și îți calculăm prețul.</p><a class="btn" href="#utilaje">Vezi utilajele</a>'; return; }
-    main.innerHTML = `<div class="lista"><h1>Lista mea</h1><ul class="randuri">${l.map(u => `<li><img src="${u.foto}" alt=""><a href="${u.url}">${esc(u.titlu)}</a><b data-cost="${u.id}"></b><button class="link" data-scoate="${u.id}" aria-label="Scoate ${esc(u.titlu)}">Scoate</button></li>`).join('')}</ul>
-<p class="inca"><a href="#utilaje">Adaugă alt utilaj</a></p>
-<div class="rezerva">${perioada()}<div class="total"><span id="pt"></span><b id="suma"></b></div><p class="mic">Estimare. Rezervarea este valabilă după ce o confirmăm.</p>
+    const l = lista.iduri.map(gaseste), cons = consLista();
+    if (!l.length && !cons.length) { main.innerHTML = '<h1>Lista mea</h1><p class="gol">Lista este goală. Adaugă utilajele de care ai nevoie și îți calculăm prețul.</p><a class="btn" href="#utilaje">Vezi utilajele</a>'; return; }
+    main.innerHTML = `<div class="lista"><h1>Lista mea</h1><ul class="randuri">${l.map(u => `<li><img src="${u.foto}" alt=""><a href="${u.url}">${esc(u.titlu)}</a><b data-cost="${u.id}"></b><button class="link" data-scoate="${u.id}" aria-label="Scoate ${esc(u.titlu)}">Scoate</button></li>`).join('')}${cons.map((c, i) => `<li class="cons"><img src="foto/consumabile/${c.id}.svg" alt=""><div><a href="consumabile.html#${c.id}">${esc(c.nume)}</a><small>${esc(c.v)}</small><label>Bucăți <input type="number" min="1" max="99" inputmode="numeric" value="${c.n}" data-bucati="${i}"></label></div><b data-cost-c="${i}"></b><button class="link" data-scoate-c="${i}" aria-label="Scoate ${esc(c.nume)}, ${esc(c.v)}">Scoate</button></li>`).join('')}</ul>
+<p class="inca"><a href="#utilaje">Adaugă alt utilaj</a> <a href="consumabile.html">Adaugă consumabile</a></p>
+<div class="rezerva">${l.length ? perioada() : ''}<div class="total"><span id="pt"></span><b id="suma"></b></div><p class="mic">${l.length ? 'Estimare. Rezervarea este valabilă după ce o confirmăm.' : 'Estimare.'}${cons.length ? ' Confirmăm noi prețul și stocul consumabilelor.' : ''}</p>
 <div class="butoane"><a class="btn" id="trimite" target="_blank" rel="noopener">Trimite pe WhatsApp</a><a class="btn negru" href="tel:+${TEL}">Sună: +40 765 860 296</a></div></div></div>`;
     const re = () => {
-      const oprit = arataLiber(l, re); $('#trimite').classList.toggle('oprit', oprit); $('#trimite').setAttribute('aria-disabled', oprit);
-      const n = lista.zile, total = l.reduce((s, u) => s + cost(u, n), 0);
+      const oprit = l.length > 0 && arataLiber(l, re); $('#trimite').classList.toggle('oprit', oprit); $('#trimite').setAttribute('aria-disabled', oprit);
+      const n = lista.zile, ales = consLista(), deCerut = ales.some(c => !c.pret);
+      const total = bani(l.reduce((s, u) => s + cost(u, n), 0) + ales.reduce((s, c) => s + c.n * c.pret, 0));
+      ales.forEach((c, i) => { $(`[data-cost-c="${i}"]`).textContent = c.pret ? lei(bani(c.n * c.pret)) : 'La cerere'; });
       l.forEach(u => { $(`[data-cost="${u.id}"]`).textContent = lei(cost(u, n)); });
-      $('#pt').textContent = 'Total pentru ' + zile(n); $('#suma').textContent = lei(total);
+      $('#pt').textContent = (l.length ? 'Total pentru ' + zile(n) : 'Total') + (deCerut ? ', fără produsele la cerere' : ''); $('#suma').textContent = lei(total);
       const d = dataBuna().split('-').reverse().join('.');
-      $('#trimite').href = `https://wa.me/${TEL}?text=` + encodeURIComponent(`Bună ziua! Aș dori să închiriez:\n${l.map(u => '- ' + u.titlu).join('\n')}\nPerioada: ${zile(n)}${d ? ', din ' + d : ''}\nTotal estimat: ${lei(total)}\nSunt disponibile?`);
+      $('#trimite').href = `https://wa.me/${TEL}?text=` + encodeURIComponent('Bună ziua! Aș dori să ' + [l.length && `închiriez:\n${l.map(u => '- ' + u.titlu).join('\n')}\nPerioada: ${zile(n)}${d ? ', din ' + d : ''}`, ales.length && `cumpăr:\n${ales.map(c => `- ${c.n} × ${c.nume}, ${c.v}`).join('\n')}`].filter(Boolean).join('\nși să ') + `\nTotal estimat: ${lei(total)}${deCerut ? ' (fără produsele la cerere)' : ''}\nSunt disponibile?`);
     };
     // Fără dată sau cu un utilaj deja închiriat, comanda nu pleacă
     $('#trimite').addEventListener('click', e => {
+      if (!l.length) return;
       const oprit = arataLiber(l, re);
       if (!oprit && dataBuna()) return;
       e.preventDefault(); e.stopImmediatePropagation();
@@ -346,11 +373,13 @@ ${c ? '' : '<p class="intro">Utilaje pentru construcții, renovări și grădin�
       $('.rezerva .butoane').insertAdjacentHTML('afterend', '<p id="salvarea" role="status"></p>');
       $('#trimite').addEventListener('click', e => {
         re();
-        const nr = noteazaComanda(idClient, l);
+        const nr = noteazaComanda(idClient, l, consLista());
         if (nr) e.currentTarget.href += encodeURIComponent('\nComanda nr. ' + nr);
       });
     }
-    legaPerioada(re); re();
+    $$('[data-bucati]').forEach(x => { if (x.matches('input')) { x.oninput = () => { lista.cons[x.dataset.bucati].n = bucati(x.value); salveaza(); re(); }; x.onblur = () => { x.value = lista.cons[x.dataset.bucati].n; }; } });
+    if (l.length) legaPerioada(re);
+    re();
   }
   reia = () => { curata(); if (location.hash === '#lista') paginaLista(); else butoane(); };
 
@@ -389,6 +418,8 @@ ${c ? '' : '<p class="intro">Utilaje pentru construcții, renovări și grădin�
     const la = s => e.target.closest(s), c = la('[data-comuta]'), s = la('[data-scoate]'), a = la('a[href^="#"]');
     if (c) { comuta(c.dataset.comuta); butoane(); }
     if (s) { comuta(s.dataset.scoate); paginaLista(); main.focus({ preventScroll: true }); }
+    const sc = la('[data-scoate-c]');
+    if (sc) { lista.cons.splice(sc.dataset.scoateC, 1); salveaza(); anunta('Scos din listă'); paginaLista(); main.focus({ preventScroll: true }); }
     if (la('#sterge')) { farafiltre(); catalog(); }
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
@@ -414,8 +445,9 @@ ${c ? '' : '<p class="intro">Utilaje pentru construcții, renovări și grădin�
 citeste();
 meniu();
 document.addEventListener('visibilitychange', () => { if (!document.hidden && $('#liber')) aduOcuparile().then(() => { const d = $('#data'); if (d && !d.matches(':focus') && !$('#telefon')?.matches(':focus')) d.onchange({ target: d }); }); });
+consumabile();
 if ($('.fisa')) paginaUtilaj($('.fisa'));
-else if ($('.cont, .text')) $('#cauta').onsubmit = cautaInCatalog;
+else if ($('.cont, .text, .text-larg')) $('#cauta').onsubmit = cautaInCatalog;
 else paginaPrincipala();
 // Clientul intrat în cont își vede numele în antet (îl pune sursa/cont.js)
 const semn = $('.cont-btn i');
@@ -430,7 +462,7 @@ window.arataContul = () => {
 arataContul();
 salveaza();
 // Lista rămâne la zi și când clientul revine cu „înapoi” sau are mai multe file deschise
-const laZi = () => { citeste(); reia(); $('#nr').textContent = lista.iduri.length; };
+const laZi = () => { citeste(); reia(); $('#nr').textContent = lista.iduri.length + lista.cons.length; };
 addEventListener('pageshow', e => { if (e.persisted) laZi(); });
 addEventListener('storage', e => { if (e.key === 'lista') laZi(); });
 })();

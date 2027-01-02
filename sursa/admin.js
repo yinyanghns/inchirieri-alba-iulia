@@ -20,7 +20,8 @@ class Ocupat extends Error {}
 // Pune comanda în p. Dacă un utilaj este deja dat în acele zile, se oprește și spune care și de cine.
 function ocupa(p, nr, c) {
   if (!c.data) return;
-  const iduri = [...new Set(c.utilaje.map(u => String(u.id)))];
+  const iduri = [...new Set(c.utilaje.filter(u => !u.consumabil).map(u => String(u.id)))];
+  if (!iduri.length) return;
   for (const id of iduri) {
     const u = utilaj(id), [x] = ocupatDe(p, u, c.data, c.zile);
     if (x) throw new Ocupat(`${u.titlu} este deja închiriat ${anii(x.de, x.pana)} (comanda ${x.nr}${comenzi.find(y => y.nr === x.nr) ? ', ' + comenzi.find(y => y.nr === x.nr).c.nume : ''}).`);

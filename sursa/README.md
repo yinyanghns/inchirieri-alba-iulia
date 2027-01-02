@@ -7,3 +7,6 @@
 Cine poate vedea toate comenzile: un document gol `admini/<id-ul contului>`, adăugat de mână în Firebase.
 Zilele ocupate stau în `ocupat/toate` (public, fără numele clienților) și se schimbă când firma confirmă, finalizează sau anulează o comandă.
 Dacă firma are mai multe utilaje la fel, se pune `"bucati": 2` la utilaj, în `utilaje.json`.
+
+Consumabilele sunt în `consumabile.json`: `null` la preț înseamnă „Preț la cerere”, `pentru` spune la ce utilaje apar.
+Cât timp sunt doar exemple, `CONSUMABILE_PROVIZORII = True` în `genereaza.py` afișează avertismentul.

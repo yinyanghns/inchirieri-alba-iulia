@@ -22,6 +22,9 @@ HARTA = 'https://goo.gl/maps/hnvUH8uBSNNuC3gB8'
 SUNA = f'<a href="tel:+{TEL}">{TEL_TEXT}</a>'
 # Semnul WhatsApp: simple-icons (CC0)
 WHATSAPP = '''<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>'''
+# Consumabilele de vânzare. Preț null = „Preț la cerere”. Cât timp sunt exemple, CONSUMABILE_PROVIZORII = True
+CONSUMABILE = json.loads((AICI / 'consumabile.json').read_text(encoding='utf-8'))
+CONSUMABILE_PROVIZORII = True
 PERIOADE = [('ora', 'O oră'), ('saptamana', 'O săptămână'), ('luna', 'O lună')]
 INTREBARI = [
     ('Cum știu dacă utilajul este disponibil?', f'Trimite-ne lista sau sună la {SUNA}. Rezervarea este valabilă doar după ce o confirmăm noi.'),
@@ -86,7 +89,45 @@ def meniu(categorii, rad, acasa, activ):
     for c, grup in categorii.items():
         sir = '\n'.join(utilaj(u, f'<img src="{rad}foto/{u["id"]}.jpg" alt="" width="600" height="600" loading="lazy">') for u in grup)
         intrari.append(intrare(e(c), adresa[c], f'Vezi toate: {e(c)}', f'<ul class="sir">\n{sir}\n</ul>', c == activ))
+    grupuri = {}
+    for c in CONSUMABILE:
+        grupuri.setdefault(c['grup'], []).append(f'<li><a href="{rad}consumabile.html#{c["id"]}">{e(c["nume"])}</a></li>')
+    coloane = '\n'.join(f'<div><a href="{rad}consumabile.html#{slug(g)}">{e(g)}</a><ul>{"".join(l)}</ul></div>' for g, l in grupuri.items())
+    intrari.append(intrare('Consumabile', f'{rad}consumabile.html', 'Vezi toate consumabilele', f'<div class="tot">\n{coloane}\n</div>', activ == 'Consumabile'))
     return '\n'.join(intrari)
+
+
+def pret_ro(p):
+    return 'Preț la cerere' if p is None else (f'{p:.2f}'.replace('.', ',') if p % 1 else str(int(p))) + ' RON'
+
+
+def card_consumabil(c, rad='', titlu='h3'):
+    optiuni = ''.join(f'<option value="{e(v)}" data-pret="{"" if p is None else p}">{e(v)}</option>' for v, p in c['variante'].items())
+    preturi = ''.join(f'<li>{e(v)}: {pret_ro(p)}</li>' for v, p in c['variante'].items())
+    return f'''<li class="consumabil" data-cons="{c['id']}"{'' if rad else f' id="{c["id"]}"'}>
+<div class="poza"><img src="{rad}foto/consumabile/{c['id']}.svg" alt="" width="200" height="200" loading="lazy"></div>
+<{titlu}>{e(c['nume'])}</{titlu}><p class="mic">{e(c['text'])}</p>
+<noscript><ul>{preturi}</ul></noscript>
+<div class="doar-js alege"><label><span class="ascuns">Variantă: {e(c['nume'])}</span><select>{optiuni}</select></label>
+<p class="pret-c" role="status"></p><button type="button" class="btn" aria-label="Adaugă în listă: {e(c['nume'])}">Adaugă în listă</button></div>
+</li>'''
+
+
+NOTA_CONSUMABILE = 'Prețurile sunt orientative. Îți confirmăm noi prețul și stocul.'
+
+
+def pagina_consumabile(categorii):
+    grupuri = {}
+    for c in CONSUMABILE:
+        grupuri.setdefault(c['grup'], []).append(c)
+    avertisment = '<p class="provizoriu"><strong>Secțiune în pregătire.</strong> Produsele de mai jos sunt exemple, iar desenele sunt ilustrative.</p>\n' if CONSUMABILE_PROVIZORII else ''
+    sectiuni = '\n'.join(f'<section id="{slug(g)}"><h2>{e(g)}</h2><ul class="grila consumabile">\n' + '\n'.join(card_consumabil(c) for c in l) + '\n</ul></section>' for g, l in grupuri.items())
+    continut = f'''<main class="lat text-larg" id="continut">
+<h1>Consumabile pentru utilaje</h1>
+<p class="intro">Burghie, discuri, dălți, uleiuri și protecție, potrivite cu utilajele noastre. {NOTA_CONSUMABILE}</p>
+{avertisment}{sectiuni}
+</main>'''
+    return cadru('./', 'Consumabile pentru utilaje | Alba Utilaje', 'Consumabile pentru scule și utilaje în Alba Iulia: burghie, dălți, discuri, electrozi, uleiuri și protecție.', continut, categorii, 'Consumabile')
 
 
 # False: butonul „Contul meu” apare numai la cine este deja intrat în cont (pentru probe)
@@ -131,7 +172,7 @@ def cadru(rad, titlu_pagina, descriere, continut, categorii, activ='', mesaj='',
 {dupa}
 <footer><div class="lat subsol">
   <div><h2>Utilaje</h2><ul>{''.join(f'<li><a href="{acasa}#{slug(c)}">{e(c)}</a></li>' for c in categorii)}</ul></div>
-  <div><h2>Informații</h2><ul><li><a href="{acasa}#cum">Cum închiriezi</a></li><li><a href="{acasa}#intrebari">Întrebări frecvente</a></li><li><a href="{acasa}#recenzii">Recenzii</a></li><li class="doar-js"><a href="{acasa}#lista">Lista mea</a></li>{f'<li><a href="{rad}cont.html">Contul meu</a></li>' if CONT_LA_VEDERE else ''}<li><a href="{rad}confidentialitate.html">Confidențialitate</a></li></ul></div>
+  <div><h2>Informații</h2><ul><li><a href="{acasa}#cum">Cum închiriezi</a></li><li><a href="{acasa}#intrebari">Întrebări frecvente</a></li><li><a href="{acasa}#recenzii">Recenzii</a></li><li><a href="{rad}consumabile.html">Consumabile</a></li><li class="doar-js"><a href="{acasa}#lista">Lista mea</a></li>{f'<li><a href="{rad}cont.html">Contul meu</a></li>' if CONT_LA_VEDERE else ''}<li><a href="{rad}confidentialitate.html">Confidențialitate</a></li></ul></div>
   <div><h2>Contact</h2><ul><li>{SUNA}</li><li>Strada 9 Mai nr. 3, Alba Iulia, 510033</li><li><a href="{HARTA}" target="_blank" rel="noopener">Vezi pe hartă</a></li></ul></div>
   <div><h2>Program</h2><ul><li>Luni–Vineri: 08:00–20:00</li><li>Weekend: închis</li></ul></div>
 </div><div class="drepturi"><div class="lat">© Alba Utilaje, Alba Iulia. Imaginile cu utilajele în lucru sunt ilustrative, generate cu AI.</div></div></footer>
@@ -190,6 +231,9 @@ def prima_pagina(utilaje, avantaj):
 </ul>
 <p class="toate"><a class="btn" href="#utilaje">Vezi toate utilajele</a></p>
 </div></section>
+<section class="lat pe-prima" aria-labelledby="consumabile"><div class="cap"><h2 id="consumabile">Consumabile pentru utilaje</h2><a class="btn" href="consumabile.html">Vezi toate</a></div>
+<ul>{''.join(f'<li><a href="consumabile.html#{c["id"]}"><img src="foto/consumabile/{c["id"]}.svg" alt="" width="200" height="200" loading="lazy">{e(c["nume"])}</a></li>' for c in CONSUMABILE if c['id'] in a['consumabile'])}</ul></section>
+<script type="application/json" id="date-consumabile">{json.dumps({c['id']: [c['nume'], c['variante']] for c in CONSUMABILE}, ensure_ascii=False).replace('<', chr(92) + 'u003c')}</script>
 <section class="lat aplicatie" aria-labelledby="aplicatie">
 <div class="spune"><h2 id="aplicatie"><small>În curând</small>Aplicația Alba Utilaje</h2><p>Utilajele potrivite, direct pe telefonul tău.</p><p class="sisteme"><span>Android</span><span>iPhone</span></p></div>
 <div class="mana"><img src="foto/aplicatie.webp" alt="Site-ul Alba Utilaje pe un telefon ținut de o mână cu mănușă de lucru" width="900" height="1236" loading="lazy"></div>
@@ -310,6 +354,8 @@ def fisa(u, categorii):
 <div><h3>Potrivit pentru</h3>{lista(u['potrivit'])}</div>
 <div><h3>Bine de știut</h3>{lista(u['sfaturi'])}</div></div></details>
 <details id="date" open><summary><h2>Date tehnice</h2></summary>{tehnice}</details>
+<details id="consumabile" open><summary><h2>Consumabile pentru acest utilaj</h2></summary><p class="nota">{'Exemple, secțiune în pregătire. ' if CONSUMABILE_PROVIZORII else ''}{NOTA_CONSUMABILE}</p>
+<ul class="grila consumabile">{chr(10).join(card_consumabil(c, '../') for c in CONSUMABILE if u['id'] in c['pentru'])}</ul></details>
 <details class="cu-intrebari"><summary><h2>Întrebări frecvente</h2></summary>
 {intrebari(minim)}</details>
 </div>
@@ -492,6 +538,7 @@ def construieste():
     dosar.mkdir(exist_ok=True)
     scrie(AICI / 'index.html', index(utilaje, categorii))
     scrie(AICI / 'cont.html', cont(categorii))
+    scrie(AICI / 'consumabile.html', pagina_consumabile(categorii))
     scrie(AICI / 'confidentialitate.html', confidentialitate(categorii))
     scrie(AICI / 'admin.html', admin(categorii))
     pagini = {f"{u['id']}.html": fisa(u, categorii) for u in utilaje}

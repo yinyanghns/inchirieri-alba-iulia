@@ -8,6 +8,7 @@
     {"fel": "negru", "link": "whatsapp", "titlu": "Nu știi ce utilaj îți trebuie?", "text": "Scrie-ne pe WhatsApp și te ajutăm să alegi"}
   ],
   "vedete": ["gbh-2-26", "gsh-16-28", "placa-100", "betoniera", "mikasa-mtx-70", "polizor", "kge-6500x", "foreza-stihl", "drujba", "slefuitor-beton"],
+  "consumabile": ["burghie-sds-plus", "dalti-sds-max", "discuri-polizor", "electrozi", "ulei-2t", "manusi"],
   "recenzii": [
     {"nume": "vasiutziu", "stele": 5, "data": "acum un an", "text": "Profesioniști și amabili"},
     {"nume": "Radu Enache", "stele": 5, "data": "acum 3 ani", "text": "Recomand. Seriozitate și promptitudine"},

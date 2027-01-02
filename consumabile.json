@@ -1,0 +1,304 @@
+[
+ {
+  "id": "burghie-sds-plus",
+  "nume": "Burghie SDS-plus pentru beton",
+  "grup": "Burghie și dălți",
+  "text": "Pentru găuri în beton, piatră și cărămidă.",
+  "variante": {
+   "6 × 160 mm": 6.5,
+   "8 × 160 mm": 6,
+   "10 × 160 mm": 22.9,
+   "20 mm": null,
+   "Set 5 bucăți, 6–12 mm": 32.8
+  },
+  "pentru": [
+   "gbh-2-26"
+  ]
+ },
+ {
+  "id": "burghie-sds-max",
+  "nume": "Burghie SDS-max pentru beton",
+  "grup": "Burghie și dălți",
+  "text": "Pentru găuri mari în beton și beton armat.",
+  "variante": {
+   "20 × 520 mm": 232,
+   "22 × 520 mm": 195.23,
+   "25 × 520 mm": 148
+  },
+  "pentru": [
+   "gbh-5-40",
+   "gbh-7-46",
+   "gbh-11"
+  ]
+ },
+ {
+  "id": "dalti-sds-max",
+  "nume": "Dălți SDS-max",
+  "grup": "Burghie și dălți",
+  "text": "Șpițul sparge, dalta lată desprinde și curăță.",
+  "variante": {
+   "Șpiț 400 mm": 38.9,
+   "Daltă lată 25 × 400 mm": 43.5
+  },
+  "pentru": [
+   "gsh-11-e",
+   "gbh-5-40",
+   "gbh-7-46",
+   "gbh-11"
+  ]
+ },
+ {
+  "id": "dalti-hex-28",
+  "nume": "Dălți hexagonale de 28 mm",
+  "grup": "Burghie și dălți",
+  "text": "Pentru demolări grele în beton și asfalt.",
+  "variante": {
+   "Șpiț 400 mm": 256,
+   "Daltă lată 36 × 400 mm": 168.5
+  },
+  "pentru": [
+   "gsh-16-28",
+   "gsh-27-vc"
+  ]
+ },
+ {
+  "id": "burghie-pamant",
+  "nume": "Burghie pentru pământ",
+  "grup": "Burghie și dălți",
+  "text": "Alegem împreună burghiul care se potrivește forezei.",
+  "variante": {
+   "100 × 600 mm": 121,
+   "130 × 600 mm": 141
+  },
+  "pentru": [
+   "foreza-active",
+   "foreza-stihl"
+  ]
+ },
+ {
+  "id": "discuri-polizor",
+  "nume": "Discuri de 125 mm pentru polizor",
+  "grup": "Discuri",
+  "text": "Alege discul după material.",
+  "variante": {
+   "Metal și inox, 1 mm": 3.87,
+   "Diamantat, pentru beton": 32.4
+  },
+  "pentru": [
+   "polizor"
+  ]
+ },
+ {
+  "id": "discuri-lemn",
+  "nume": "Discuri de 190 mm pentru lemn",
+  "grup": "Discuri",
+  "text": "Puțini dinți taie repede, mulți dinți taie curat.",
+  "variante": {
+   "24 de dinți, 190 × 30 mm": 79.9,
+   "40 de dinți, 190 × 30 mm": 48.65
+  },
+  "pentru": [
+   "circular-mana"
+  ]
+ },
+ {
+  "id": "discuri-beton",
+  "nume": "Discuri diamantate pentru beton",
+  "grup": "Discuri",
+  "text": "Pentru beton, șapă și asfalt.",
+  "variante": {
+   "Universal, 350 × 25,4 mm": 86.51,
+   "Beton și asfalt, 350 × 25,4 mm": 367.09
+  },
+  "pentru": [
+   "taietor-beton"
+  ]
+ },
+ {
+  "id": "discuri-gresie",
+  "nume": "Discuri diamantate pentru gresie",
+  "grup": "Discuri",
+  "text": "Tăietură curată, cu apă, în gresie, marmură și piatră.",
+  "variante": {
+   "200 × 25,4 mm": 47.9
+  },
+  "pentru": [
+   "circular"
+  ]
+ },
+ {
+  "id": "electrozi",
+  "nume": "Electrozi rutilici",
+  "grup": "Sudură, vopsit și beton",
+  "text": "Pentru oțel obișnuit: porți, garduri, structuri.",
+  "variante": {
+   "2,5 mm, 53 de bucăți": 39.15,
+   "3,2 mm, 31 de bucăți": 38.9
+  },
+  "pentru": [
+   "aparat-sudura"
+  ]
+ },
+ {
+  "id": "sarma-sudura",
+  "nume": "Sârmă pentru sudură MIG-MAG",
+  "grup": "Sudură, vopsit și beton",
+  "text": "Sârmă pentru oțel, pe rolă.",
+  "variante": {
+   "0,8 mm, rolă de 5 kg": 94
+  },
+  "pentru": [
+   "aparat-sudura"
+  ]
+ },
+ {
+  "id": "lant-drujba",
+  "nume": "Lanțuri pentru drujbă",
+  "grup": "Lanțuri și uleiuri",
+  "text": "Verificăm împreună lungimea și pasul lanțului.",
+  "variante": {
+   "45 cm, 1,5 mm": 122
+  },
+  "pentru": [
+   "drujba"
+  ]
+ },
+ {
+  "id": "ulei-lant",
+  "nume": "Ulei pentru lanț",
+  "grup": "Lanțuri și uleiuri",
+  "text": "Unge lanțul și lama în timpul lucrului.",
+  "variante": {
+   "1 litru": 28.9
+  },
+  "pentru": [
+   "drujba"
+  ]
+ },
+ {
+  "id": "ulei-2t",
+  "nume": "Ulei pentru amestec 2T",
+  "grup": "Lanțuri și uleiuri",
+  "text": "Se amestecă în benzină, pentru motoarele în 2 timpi.",
+  "variante": {
+   "1 litru": 41.2
+  },
+  "pentru": [
+   "drujba",
+   "foreza-active"
+  ]
+ },
+ {
+  "id": "ulei-4t",
+  "nume": "Ulei de motor 4T, 10W-30",
+  "grup": "Lanțuri și uleiuri",
+  "text": "Pentru motoarele pe benzină în 4 timpi.",
+  "variante": {
+   "0,6 litri": 29.9,
+   "1 litru": 34.47
+  },
+  "pentru": [
+   "mikasa-mtx-70",
+   "kge-12e",
+   "kge-6500x",
+   "motopompa",
+   "rigla-vibranta",
+   "placa-100",
+   "placa-90",
+   "placa-80",
+   "placa-65"
+  ]
+ },
+ {
+  "id": "duze-vopsit",
+  "nume": "Duze pentru pistolul de vopsit",
+  "grup": "Sudură, vopsit și beton",
+  "text": "Duza se alege după cât de groasă este vopseaua.",
+  "variante": {
+   "Duză subțire": null,
+   "Duză groasă": null
+  },
+  "pentru": [
+   "pistol-vopsit"
+  ]
+ },
+ {
+  "id": "palete-beton",
+  "nume": "Palete pentru șlefuitorul de beton",
+  "grup": "Sudură, vopsit și beton",
+  "text": "Palete de schimb pentru finisarea betonului proaspăt.",
+  "variante": {
+   "Set de palete": null
+  },
+  "pentru": [
+   "slefuitor-beton"
+  ]
+ },
+ {
+  "id": "masti-praf",
+  "nume": "Măști de praf FFP2",
+  "grup": "Protecție",
+  "text": "Pentru tăiat, găurit, demolat și vopsit.",
+  "variante": {
+   "Set 2 bucăți": 24.4
+  },
+  "pentru": [
+   "gsh-11-e",
+   "gbh-5-40",
+   "gbh-7-46",
+   "gbh-11",
+   "gsh-16-28",
+   "gsh-27-vc",
+   "gbh-2-26",
+   "taietor-beton",
+   "slefuitor-beton",
+   "circular",
+   "circular-mana",
+   "polizor",
+   "pistol-vopsit",
+   "betoniera"
+  ]
+ },
+ {
+  "id": "manusi",
+  "nume": "Mănuși de lucru",
+  "grup": "Protecție",
+  "text": "Țin bine scula și protejează mâinile.",
+  "variante": {
+   "Mărimea 10, o pereche": 7.8
+  },
+  "pentru": [
+   "gsh-11-e",
+   "gsh-16-28",
+   "gsh-27-vc",
+   "gbh-2-26",
+   "gbh-5-40",
+   "gbh-7-46",
+   "gbh-11",
+   "foreza-active",
+   "foreza-stihl",
+   "mikasa-mtx-70",
+   "placa-100",
+   "placa-90",
+   "placa-80",
+   "placa-65",
+   "kde-280-ew",
+   "kge-12e",
+   "kge-6500x",
+   "lift-geda",
+   "taietor-beton",
+   "aparat-sudura",
+   "vibrator-beton",
+   "rigla-vibranta",
+   "slefuitor-beton",
+   "motopompa",
+   "circular",
+   "betoniera",
+   "foarfeca-gard-viu",
+   "drujba",
+   "circular-mana",
+   "pistol-vopsit",
+   "polizor"
+  ]
+ }
+]

@@ -8,7 +8,7 @@ export const bd = auth && getFirestore(auth.app);
 if (auth && window.FIREBASE.proba) { connectAuthEmulator(auth, window.FIREBASE.proba, { disableWarnings: true }); connectFirestoreEmulator(bd, '127.0.0.1', 8180); }
 
 export const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-export const esc = s => String(s ?? '').replace(/[&<>"']/g, x => `&#${x.charCodeAt(0)};`), lei = n => Number(n).toLocaleString('ro-RO') + ' RON';
+export const esc = s => String(s ?? '').replace(/[&<>"']/g, x => `&#${x.charCodeAt(0)};`), lei = n => Number(n).toLocaleString('ro-RO', n % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {}) + ' RON';
 export const ziua = d => d.toLocaleDateString('ro-RO', { day: 'numeric', month: 'short', year: 'numeric' });
 export const STARI = { trimisa: 'Trimisă', confirmata: 'Confirmată', finalizata: 'Finalizată', anulata: 'Anulată' };
 
@@ -24,5 +24,5 @@ export function interval(v) {
   de.setDate(1); de.setMonth(de.getMonth() - parseInt(v)); de.setDate(Math.min(zi, new Date(de.getFullYear(), de.getMonth() + 1, 0).getDate())); de.setHours(0, 0, 0, 0);
   return [Timestamp.fromDate(de), Timestamp.fromDate(new Date(9000, 0, 1))];
 }
-export const detalii = c => `<ul>${c.utilaje.map(u => `<li><img src="foto/${encodeURIComponent(u.id)}.jpg" alt="" width="56" height="56" loading="lazy"><a href="utilaje/${encodeURIComponent(u.id)}.html">${esc(u.titlu)}</a><span>${lei(u.cost)}</span></li>`).join('')}</ul>
-<p>Perioada: ${c.zile === 1 ? 'o zi' : c.zile + (c.zile % 100 > 0 && c.zile % 100 < 20 ? ' zile' : ' de zile')}${c.data ? ', din ' + esc(c.data.split('-').reverse().join('.')) : ''}. Preț estimat.</p>`;
+export const detalii = c => `<ul>${c.utilaje.map(u => `<li><img src="foto/${u.consumabil ? `consumabile/${encodeURIComponent(u.id)}.svg` : encodeURIComponent(u.id) + '.jpg'}" alt="" width="56" height="56" loading="lazy"><a href="${u.consumabil ? 'consumabile.html#' + encodeURIComponent(u.id) : `utilaje/${encodeURIComponent(u.id)}.html`}">${esc(u.titlu)}</a><span>${u.consumabil && !u.cost ? 'La cerere' : lei(u.cost)}</span></li>`).join('')}</ul>
+<p>${c.utilaje.every(u => u.consumabil) ? 'De cumpărat' : `Perioada: ${c.zile === 1 ? 'o zi' : c.zile + (c.zile % 100 > 0 && c.zile % 100 < 20 ? ' zile' : ' de zile')}${c.data ? ', din ' + esc(c.data.split('-').reverse().join('.')) : ''}`}. Preț estimat.</p>`;
