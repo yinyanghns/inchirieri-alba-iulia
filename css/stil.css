@@ -221,3 +221,6 @@ dl.date{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px;ma
 @media(max-width:900px){.fisa{grid-template-columns:minmax(0,1fr)}.galerie{position:static;grid-template-columns:minmax(0,1fr)}.mare{order:-1}.mare img{max-height:70vh}.mini{display:flex}.mini a{flex:0 1 76px;min-width:0}.coloane,dl.date{grid-template-columns:minmax(0,1fr)}.sectiuni{margin-top:36px}}
 @media(max-width:480px){.scurt{font-size:18px}.bula{width:100%;border-radius:30px}.bula strong{display:inline;font-size:24px}.alte-tarife{width:100%}.bara-total{border-radius:28px;padding:18px 20px}.bara-total .btn{width:100%}}
 #salvarea:not(:empty){margin-top:16px;padding:12px 16px;border-radius:14px;background:#e3f2e6;color:#14532d;font-weight:500}
+/* Politica de confidențialitate */
+.text{max-width:860px;padding-top:32px;padding-bottom:72px;line-height:1.6}.text h1{text-align:left;margin:0 0 18px}.text h2{font-size:22px;line-height:1.25;margin:32px 0 10px}.text p{margin:0 0 12px}.text ul{padding-left:22px;list-style:disc;margin:0 0 12px}.text li{margin-bottom:8px}.provizoriu{background:#fff3d6;border-radius:14px;padding:14px 18px}
+.acord{font-size:15px;color:var(--stins);margin-top:14px}

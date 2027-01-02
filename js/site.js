@@ -342,7 +342,7 @@ ${c ? '' : '<p class="intro">Utilaje pentru construcții, renovări și grădin�
 citeste();
 meniu();
 if ($('.fisa')) paginaUtilaj($('.fisa'));
-else if ($('.cont')) $('#cauta').onsubmit = cautaInCatalog;
+else if ($('.cont, .text')) $('#cauta').onsubmit = cautaInCatalog;
 else paginaPrincipala();
 // Clientul intrat în cont își vede numele în antet (îl pune sursa/cont.js)
 const semn = $('.cont-btn i');

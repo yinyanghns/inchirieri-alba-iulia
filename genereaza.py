@@ -15,6 +15,8 @@ from urllib.parse import quote
 
 AICI = Path(__file__).resolve().parent
 TEL, TEL_TEXT = '40765860296', '0765 860 296'
+# PROVIZORIU: aici se pun denumirea legală și CUI-ul adevărat; când sunt bune, FIRMA_PROVIZORIE = False
+FIRMA, CUI, FIRMA_PROVIZORIE = 'Alba Utilaje', '00000000', True
 HARTA = 'https://goo.gl/maps/hnvUH8uBSNNuC3gB8'
 SUNA = f'<a href="tel:+{TEL}">{TEL_TEXT}</a>'
 # Semnul WhatsApp: simple-icons (CC0)
@@ -86,7 +88,7 @@ def meniu(categorii, rad, acasa, activ):
 
 
 # False: butonul „Contul meu” apare numai la cine este deja intrat în cont (pentru probe)
-CONT_LA_VEDERE = False
+CONT_LA_VEDERE = True
 
 
 def cadru(rad, titlu_pagina, descriere, continut, categorii, activ='', mesaj='', dupa=''):
@@ -127,7 +129,7 @@ def cadru(rad, titlu_pagina, descriere, continut, categorii, activ='', mesaj='',
 {dupa}
 <footer><div class="lat subsol">
   <div><h2>Utilaje</h2><ul>{''.join(f'<li><a href="{acasa}#{slug(c)}">{e(c)}</a></li>' for c in categorii)}</ul></div>
-  <div><h2>Informații</h2><ul><li><a href="{acasa}#cum">Cum închiriezi</a></li><li><a href="{acasa}#intrebari">Întrebări frecvente</a></li><li><a href="{acasa}#recenzii">Recenzii</a></li><li class="doar-js"><a href="{acasa}#lista">Lista mea</a></li>{f'<li><a href="{rad}cont.html">Contul meu</a></li>' if CONT_LA_VEDERE else ''}</ul></div>
+  <div><h2>Informații</h2><ul><li><a href="{acasa}#cum">Cum închiriezi</a></li><li><a href="{acasa}#intrebari">Întrebări frecvente</a></li><li><a href="{acasa}#recenzii">Recenzii</a></li><li class="doar-js"><a href="{acasa}#lista">Lista mea</a></li>{f'<li><a href="{rad}cont.html">Contul meu</a></li>' if CONT_LA_VEDERE else ''}<li><a href="{rad}confidentialitate.html">Confidențialitate</a></li></ul></div>
   <div><h2>Contact</h2><ul><li>{SUNA}</li><li>Strada 9 Mai nr. 3, Alba Iulia, 510033</li><li><a href="{HARTA}" target="_blank" rel="noopener">Vezi pe hartă</a></li></ul></div>
   <div><h2>Program</h2><ul><li>Luni–Vineri: 08:00–20:00</li><li>Weekend: închis</li></ul></div>
 </div><div class="drepturi"><div class="lat">© Alba Utilaje, Alba Iulia. Imaginile cu utilajele în lucru sunt ilustrative, generate cu AI.</div></div></footer>
@@ -339,6 +341,7 @@ def cont(categorii):
 <fieldset id="campuri" disabled>
 <div data-vedere="creeaza intra">
 <button type="button" class="google" id="google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285F4" d="M46.980 24.550c0-1.570-.150-3.090-.380-4.550H24v9.020h12.940c-.580 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#FBBC05" d="M10.530 28.590A14.500 14.500 0 0 1 9.770 24c0-1.600.270-3.140.760-4.590l-7.980-6.190A23.990 23.990 0 0 0 0 24c0 3.880.920 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></svg>Continuă cu Google</button>
+<p class="acord">Când îți faci cont sau intri cu Google, datele tale se folosesc așa cum scrie în <a href="confidentialitate.html">Politica de confidențialitate</a>.</p>
 <p class="sau"><span>sau cu e-mail</span></p>
 </div>
 <form id="f-creeaza" data-vedere="creeaza">
@@ -417,6 +420,41 @@ def admin(categorii):
             .replace('<script src="./js/site.js"></script>', '<script src="./js/site.js"></script>\n<script src="./js/firebase.js"></script>\n<script src="./js/admin.js"></script>'))
 
 
+def confidentialitate(categorii):
+    """Politica de confidențialitate. De verificat cu un jurist înainte de lansare."""
+    avertisment = '<p class="provizoriu"><strong>Text provizoriu.</strong> Denumirea firmei și CUI-ul de mai jos nu sunt încă cele definitive.</p>\n' if FIRMA_PROVIZORIE else ''
+    continut = f'''<main class="lat text" id="continut">
+<h1>Politica de confidențialitate</h1>
+{avertisment}<p>Aici găsești ce date folosim, de ce și ce drepturi ai. Actualizată la 2 ianuarie 2027.</p>
+<h2>Cine suntem</h2>
+<p>{e(FIRMA)}, CUI {CUI}{' (provizoriu)' if FIRMA_PROVIZORIE else ''}, Strada 9 Mai nr. 3, Alba Iulia, 510033. Telefon: {SUNA}. Noi răspundem de datele tale.</p>
+<h2>Ce date folosim și de ce</h2>
+<ul>
+<li><strong>Contul tău:</strong> numele, adresa de e-mail și, dacă îl scrii, telefonul. Ne trebuie ca să intri în cont și să te putem contacta.</li>
+<li><strong>Parola:</strong> o păstrează Google Firebase în formă protejată. Noi nu o vedem.</li>
+<li><strong>Intrarea cu Google:</strong> primim de la Google numele, adresa de e-mail și, dacă ai, poza de profil. Nu primim parola ta Google.</li>
+<li><strong>Comenzile:</strong> utilajele, perioada, prețul estimat, telefonul și starea comenzii. Ne trebuie ca să pregătim închirierea.</li>
+<li><strong>Mesajele și apelurile:</strong> ce ne scrii pe WhatsApp sau ne spui la telefon, ca să îți răspundem.</li>
+</ul>
+<p>Folosim aceste date ca să facem ce ne-ai cerut: contul, comanda și contractul de închiriere. Unele acte, cum sunt facturile, trebuie păstrate prin lege. Nu vindem datele și nu le folosim pentru reclame.</p>
+<p>Poți închiria și fără cont, prin telefon sau WhatsApp.</p>
+<h2>Cine ne mai ajută</h2>
+<ul>
+<li><strong>Google Firebase</strong> ține conturile și comenzile. Comenzile și telefonul se păstrează în Uniunea Europeană. Datele de autentificare pot fi prelucrate și în Statele Unite, cu garanțiile cerute de lege.</li>
+<li><strong>GitHub</strong> găzduiește paginile site-ului și poate înregistra adresa IP a vizitatorilor, pentru securitate.</li>
+<li><strong>WhatsApp</strong> primește mesajul tău numai dacă alegi să ni-l trimiți pe acolo.</li>
+</ul>
+<h2>Ce rămâne în telefonul sau calculatorul tău</h2>
+<p>Site-ul păstrează în browser lista ta de utilaje și, dacă ai cont, faptul că ești intrat și comenzile care așteaptă să fie salvate. Sunt necesare ca site-ul să funcționeze. Nu folosim cookie-uri de reclamă sau de statistică.</p>
+<h2>Cât timp păstrăm datele</h2>
+<p>Datele contului și comenzile rămân cât timp ai cont. Dacă ne ceri să îl ștergem, le ștergem, în afară de cele pe care legea ne obligă să le păstrăm, cum sunt facturile.</p>
+<h2>Drepturile tale</h2>
+<p>Poți cere să vezi datele tale, să le corectezi, să le ștergem, să le folosim mai puțin sau să ți le dăm într-un fișier. Te poți și opune folosirii lor. Numele și telefonul le schimbi singur, în contul tău. Pentru restul, sună-ne la {SUNA}. Îți răspundem în cel mult o lună.</p>
+<p>Dacă nu ești mulțumit, te poți plânge la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal: <a href="https://www.dataprotection.ro" target="_blank" rel="noopener">dataprotection.ro</a>.</p>
+</main>'''
+    return cadru('./', 'Politica de confidențialitate | Alba Utilaje', 'Ce date folosește Alba Utilaje, de ce și ce drepturi ai.', continut, categorii).replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"' if FIRMA_PROVIZORIE else '<meta name="description"')
+
+
 def construieste():
     utilaje = json.loads((AICI / 'utilaje.json').read_text(encoding='utf-8'))
     categorii = {}
@@ -432,6 +470,7 @@ def construieste():
     dosar.mkdir(exist_ok=True)
     (AICI / 'index.html').write_text(index(utilaje, categorii), encoding='utf-8')
     (AICI / 'cont.html').write_text(cont(categorii), encoding='utf-8')
+    (AICI / 'confidentialitate.html').write_text(confidentialitate(categorii), encoding='utf-8')
     (AICI / 'admin.html').write_text(admin(categorii), encoding='utf-8')
     pagini = {f"{u['id']}.html": fisa(u, categorii) for u in utilaje}
     for fisier, continut in pagini.items():
