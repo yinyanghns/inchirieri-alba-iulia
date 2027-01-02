@@ -2,6 +2,7 @@
 """Construiește site-ul din utilaje.json: index.html și câte o pagină pentru fiecare utilaj.
 
 Prețurile, textele, datele tehnice și fotografiile se schimbă numai în utilaje.json.
+Anunțurile, produsele vedetă și recenziile de pe prima pagină se schimbă în acasa.json.
 După orice schimbare, rulează:  python3 genereaza.py
 Numărul de telefon apare aici și în js/site.js.
 """
@@ -102,7 +103,7 @@ def cadru(rad, titlu_pagina, descriere, continut, categorii, activ='', mesaj='',
 <a class="salt" href="#{'continut' if rad else 'utilaje'}">Sari la conținut</a>
 <header>
   <div class="bara"><div class="lat bara-in">
-    <a class="logo" href="{acasa or '#utilaje'}" aria-label="Pagina principală"><img src="{rad}foto/logo.png" alt="Scule &amp; Utilaje Construcții, închiriere" width="76" height="76"></a>
+    <a class="logo" href="{acasa or '#acasa'}" aria-label="Pagina principală"><img src="{rad}foto/logo.png" alt="Scule &amp; Utilaje Construcții, închiriere" width="76" height="76"></a>
     <form id="cauta" class="cauta" role="search">
       <input id="q" type="search" placeholder="Ce utilaj cauți?" aria-label="Caută un utilaj" autocomplete="off">
       <button aria-label="Caută"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/></svg></button>
@@ -119,7 +120,7 @@ def cadru(rad, titlu_pagina, descriere, continut, categorii, activ='', mesaj='',
 {dupa}
 <footer><div class="lat subsol">
   <div><h2>Utilaje</h2><ul>{''.join(f'<li><a href="{acasa}#{slug(c)}">{e(c)}</a></li>' for c in categorii)}</ul></div>
-  <div><h2>Informații</h2><ul><li><a href="{acasa}#cum">Cum închiriezi</a></li><li><a href="{acasa}#intrebari">Întrebări frecvente</a></li><li class="doar-js"><a href="{acasa}#lista">Lista mea</a></li></ul></div>
+  <div><h2>Informații</h2><ul><li><a href="{acasa}#cum">Cum închiriezi</a></li><li><a href="{acasa}#intrebari">Întrebări frecvente</a></li><li><a href="{acasa}#recenzii">Recenzii</a></li><li class="doar-js"><a href="{acasa}#lista">Lista mea</a></li></ul></div>
   <div><h2>Contact</h2><ul><li>{SUNA}</li><li>Strada 9 Mai nr. 3, Alba Iulia, 510033</li><li><a href="{HARTA}" target="_blank" rel="noopener">Vezi pe hartă</a></li></ul></div>
   <div><h2>Program</h2><ul><li>Luni–Vineri: 08:00–20:00</li><li>Weekend: închis</li></ul></div>
 </div><div class="drepturi"><div class="lat">© Închirieri Scule și Utilaje, Alba Iulia. Imaginile cu utilajele în lucru sunt ilustrative, generate cu AI.</div></div></footer>
@@ -131,16 +132,63 @@ def cadru(rad, titlu_pagina, descriere, continut, categorii, activ='', mesaj='',
 '''
 
 
-def card(u):
+def card(u, vedeta=False):
     marca = daca(u['marca'], f'data-marca="{e(u["marca"])}"')
     model = f'<br>{e(u["model"])}' if u['model'] else ''
     # „in_lucru” din utilaje.json: fotografia care apare când mouse-ul trece peste utilaj
     lucru = f'<img class="lucru" src="foto/lucru/{u["in_lucru"]["foto"]}" alt="" width="600" height="600" loading="lazy">' if u.get('in_lucru') else ''
-    return f'''<li class="card" id="{u['id']}"{marca} {tarife(u)}>
+    return f'''<li class="card{' vedeta' if vedeta else ''}" {'data-' if vedeta else ''}id="{u['id']}"{marca} {tarife(u)}>
 <div class="poza"><img src="foto/{u['id']}.jpg" alt="" width="600" height="600" loading="lazy">{lucru}</div>
 <h3><a href="utilaje/{u['id']}.html">{e(u['nume'])}{model}</a></h3>
 <div class="jos"><div><div class="mic">Tarif</div><div class="pret">{u['tarife']['zi']} <small>RON/zi</small></div></div></div>
 </li>'''
+
+
+def prima_pagina(utilaje, avantaj):
+    """Anunțurile și produsele vedetă din acasa.json. Prețurile din anunțuri vin din utilaje.json."""
+    a, dupa_id = json.loads((AICI / 'acasa.json').read_text(encoding='utf-8')), {u['id']: u for u in utilaje}
+
+    def anunt(x):
+        u = dupa_id.get(x.get('utilaj'))
+        link = f'utilaje/{u["id"]}.html' if u else x['link']
+        afara = ''
+        if link == 'whatsapp':
+            link, afara = f'https://wa.me/{TEL}', ' target="_blank" rel="noopener"'
+        poza = f'<img src="foto/{x["imagine"]}" alt="" width="800" height="800">' if x.get('imagine') else ''
+        pret = f'<span class="de-la">{u["tarife"]["zi"]} RON/zi</span>' if u else ''
+        return f'<li class="{x["fel"]}"><a href="{link}"{afara}>{poza}<span class="spus">{pret}<strong>{e(x["titlu"].format(avantaj=avantaj))}</strong><span>{e(x["text"])}</span></span></a></li>'
+
+    def recenzie(r):
+        text = f'<p>{e(r["text"])}</p>' if r['text'] else ''
+        return (f'<li><div class="cine"><span class="initiala" aria-hidden="true">{e(r["nume"][0].upper())}</span><div><b>{e(r["nume"])}</b><small>{e(r["data"])}</small></div></div>'
+                f'<div class="stele" role="img" aria-label="{r["stele"]} din 5 stele">{"★" * r["stele"]}<i>{"★" * (5 - r["stele"])}</i></div>{text}<small>Recenzie de pe Google</small></li>')
+
+    vedete = '\n'.join(card(dupa_id[i], True) for i in a['vedete'])
+    sus = f'''<div id="acasa">
+<div class="lat deschidere">
+<h1>Închirieri scule și utilaje în Alba Iulia</h1>
+<p class="intro">Ai utilajul potrivit pentru lucrarea ta și plătești doar cât îl folosești.</p>
+<ul class="anunturi">
+{chr(10).join(map(anunt, a['anunturi']))}
+</ul>
+</div>
+<section class="gri vedete"><div class="lat">
+<div class="cap"><h2>Produse vedetă</h2><div class="doar-js sageti"><button type="button" data-rand="-1" aria-label="Înapoi">‹</button><button type="button" data-rand="1" aria-label="Înainte">›</button></div></div>
+<ul class="rand" tabindex="0" aria-label="Produse vedetă">
+{vedete}
+</ul>
+<p class="toate"><a class="btn" href="#utilaje">Vezi toate utilajele</a></p>
+</div></section>
+</div>'''
+    # Numai recenzii adevărate, de la clienți. Cât timp nu sunt, rămâne doar invitația.
+    sageti = '<div class="doar-js sageti"><button type="button" data-rand="-1" aria-label="Recenziile dinainte">‹</button><button type="button" data-rand="1" aria-label="Recenziile următoare">›</button></div>'
+    lista_recenzii = f'<ul class="rand parerile" tabindex="0" aria-label="Recenzii">\n{chr(10).join(map(recenzie, a["recenzii"]))}\n</ul>\n{sageti}' if a['recenzii'] else '<p>Părerea ta îi ajută pe ceilalți să aleagă.</p>'
+    jos = f'''<section id="recenzii"><div class="lat">
+<h2>Ce spun clienții noștri</h2>
+{lista_recenzii}
+<p class="toate"><a class="btn negru" href="{HARTA}" target="_blank" rel="noopener">{'Vezi recenziile pe Google' if a['recenzii'] else 'Lasă o recenzie pe Google'}</a></p>
+</div></section>'''
+    return sus, jos
 
 
 def index(utilaje, categorii):
@@ -159,6 +207,8 @@ def index(utilaje, categorii):
     minim = f'Aproape toate utilajele se pot închiria și cu ora. De la o zi în sus: {fara_ora}.' if fara_ora else 'Toate utilajele se pot închiria și cu ora.'
     cinci_zile = all(u['tarife'].get('saptamana', 0) <= 5 * u['tarife']['zi'] for u in utilaje)
     avantaj = 'O săptămână costă cel mult cât 5 zile' if cinci_zile else 'Cu cât închiriezi mai mult, cu atât plătești mai puțin pe zi'
+    sus, jos = prima_pagina(utilaje, avantaj)
+    main = sus + '\n' + main
     dupa = f'''
 <section class="gri" id="cum"><div class="lat">
   <h2>Cum închiriezi</h2>
@@ -175,6 +225,8 @@ def index(utilaje, categorii):
   <h2>Întrebări frecvente</h2>
 {intrebari(minim)}
 </section>
+
+{jos}
 '''
     return cadru('', 'Închirieri scule și utilaje în Alba Iulia', 'Închiriere de scule și utilaje pentru construcții în Alba Iulia: ciocane demolatoare, compactoare, generatoare, betoniere. Prețuri pe oră, zi, săptămână și lună.', main, categorii, dupa=dupa)
 

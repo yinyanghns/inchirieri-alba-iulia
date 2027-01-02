@@ -90,6 +90,30 @@ footer h2{font-size:18px;margin-bottom:8px}footer ul{list-style:none;margin:0;pa
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 .in-lista .ajutor{display:none}
+/* Prima pagină: anunțuri, produse vedetă și recenzii */
+.js body:not(.acasa) #acasa,.js body:not(.acasa) #recenzii,.js .acasa main{display:none}
+.deschidere{padding-top:34px;padding-bottom:56px}
+.anunturi,.rand,.parerile{list-style:none;margin:0;padding:0}
+.anunturi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:236px;grid-auto-flow:dense;gap:14px;margin-top:26px}
+.anunturi li{border-radius:18px;overflow:hidden;min-width:0}.anunturi a{position:relative;display:flex;height:100%;padding:26px;text-decoration:none;line-height:1.35}
+.anunturi strong{display:block;font-size:clamp(21px,2.1vw,28px);line-height:1.15;margin-bottom:6px;text-wrap:balance}.spus{position:relative;max-width:100%}
+.de-la{display:table;background:var(--galben);color:var(--negru);border-radius:99px;padding:3px 14px;font-weight:700;margin-bottom:10px}
+.foto{grid-row:span 2}.foto a{align-items:flex-end;color:#fff}.foto a::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0000 38%,#000000d9)}.foto .spus{z-index:2}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}.foto a:hover img{transform:scale(1.04)}
+.galben{background:var(--galben)}.anunturi .negru{background:var(--negru)}.anunturi .negru a{color:#fff}
+.produs{background:var(--gri)}.produs .spus{flex:0 1 52%}.produs img{position:absolute;right:16px;bottom:16px;width:44%;height:calc(100% - 32px);object-fit:contain;mix-blend-mode:multiply}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.sageti{display:flex;gap:8px}
+.sageti button{width:46px;height:46px;border:0;border-radius:50%;background:#fff;font-size:28px;line-height:1;cursor:pointer;padding:0 0 4px}.sageti button:hover{background:var(--galben)}
+.rand{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 64px)/5);gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}.rand::-webkit-scrollbar{display:none}
+.vedeta{background:#fff;border-radius:14px;overflow:hidden;scroll-snap-align:start;padding-bottom:16px}.vedeta .poza{border:0;border-radius:0}.vedeta h3,.vedeta .jos{padding-left:16px;padding-right:16px}
+.toate{margin-top:28px;text-align:center}
+#recenzii{text-align:center;padding:64px 0;border-top:1px solid var(--linie)}#recenzii h2{font-size:clamp(26px,3.2vw,36px);line-height:1.15;margin-bottom:28px}
+.parerile{grid-auto-columns:calc((100% - 48px)/4);text-align:left}.parerile li{display:flex;flex-direction:column;gap:12px;background:var(--gri);border-radius:18px;padding:24px;scroll-snap-align:start}
+.parerile p{line-height:1.45}.parerile small{color:var(--stins);font-size:14px}.parerile li>small{margin-top:auto}
+.cine{display:flex;align-items:center;gap:12px}.cine b,.cine small{display:block;line-height:1.3}.initiala{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--galben);font-weight:700;font-size:20px}
+.stele{color:#a86f00;font-size:22px;line-height:1;letter-spacing:2px}.stele i{font-style:normal;color:#c9c5bf}#recenzii .sageti{justify-content:center;margin-top:22px}#recenzii .sageti button{background:var(--gri)}#recenzii .sageti button:hover{background:var(--galben)}
+@media(max-width:1000px){.rand{grid-auto-columns:calc((100% - 32px)/3)}.parerile{grid-auto-columns:calc((100% - 16px)/2)}.anunturi a{padding:20px}}
+@media(max-width:700px){.deschidere{padding-top:22px;padding-bottom:40px}.anunturi{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);gap:12px}.anunturi .foto,.anunturi .negru{grid-column:span 2;grid-row:auto}.foto{height:290px}.foto img{object-position:50% 25%}.anunturi .negru a{align-items:center}.galben a,.produs a{padding:16px;font-size:15px}.anunturi .galben strong,.anunturi .produs strong{font-size:19px}.produs .spus{flex-basis:100%}.produs a{padding-bottom:110px}.produs img{height:100px;width:62%;right:8px;bottom:8px}.rand{grid-auto-columns:62%}.parerile{grid-auto-columns:82%}}
 /* Meniul: categoriile și, la trecerea cu mouse-ul, utilajele fiecăreia */
 /* Bara cu sigla, căutarea, telefonul și lista rămâne sus la derulare */
 html{--bara:84px;scroll-padding-top:var(--bara)}

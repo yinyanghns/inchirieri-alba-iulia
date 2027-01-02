@@ -1,0 +1,18 @@
+{
+  "anunturi": [
+    {"fel": "foto", "imagine": "lucru/drujba.jpg", "utilaj": "drujba", "titlu": "Lemne de tăiat?", "text": "Drujbă Husqvarna, gata de lucru"},
+    {"fel": "galben", "link": "#cum", "titlu": "{avantaj}", "text": "Închiriezi mai mult, plătești mai puțin pe zi"},
+    {"fel": "foto", "imagine": "lucru/gbh-2-26.jpg", "utilaj": "gbh-2-26", "titlu": "Găuri în beton fără efort", "text": "Ciocan rotopercutor Bosch GBH 2-26"},
+    {"fel": "foto", "imagine": "lucru/placa-100.jpg", "utilaj": "placa-100", "titlu": "Pregătești o alee?", "text": "Placă compactoare de 100 kg"},
+    {"fel": "produs", "imagine": "kge-6500x.jpg", "utilaj": "kge-6500x", "titlu": "Curent oriunde", "text": "Generator Kipor"},
+    {"fel": "negru", "link": "whatsapp", "titlu": "Nu știi ce utilaj îți trebuie?", "text": "Scrie-ne pe WhatsApp și te ajutăm să alegi"}
+  ],
+  "vedete": ["gbh-2-26", "gsh-16-28", "placa-100", "betoniera", "mikasa-mtx-70", "polizor", "kge-6500x", "foreza-stihl", "drujba", "slefuitor-beton"],
+  "recenzii": [
+    {"nume": "vasiutziu", "stele": 5, "data": "acum un an", "text": "Profesioniști și amabili"},
+    {"nume": "Radu Enache", "stele": 5, "data": "acum 3 ani", "text": "Recomand. Seriozitate și promptitudine"},
+    {"nume": "Tamta Costan", "stele": 5, "data": "acum 6 luni", "text": ""},
+    {"nume": "Ado io", "stele": 5, "data": "acum 4 ani", "text": ""},
+    {"nume": "Meterna Victoria", "stele": 1, "data": "acum 8 ani", "text": ""}
+  ]
+}

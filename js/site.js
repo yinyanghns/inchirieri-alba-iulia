@@ -170,12 +170,17 @@ function paginaPrincipala() {
       UTILAJE.push({ id: el.id, el, plus, titlu, url: a.getAttribute('href'), foto: el.querySelector('img').getAttribute('src'), marca: el.dataset.marca || '', cat, ...tarife(el) });
     });
   });
+  const VEDETE = $$('.vedeta').map(el => {
+    const copie = UTILAJE.find(u => u.id === el.dataset.id).plus.cloneNode(true);
+    el.querySelector('.jos').append(copie);
+    return { id: el.dataset.id, plus: copie };
+  });
   const gaseste = id => UTILAJE.find(u => u.id === id);
   const utilaje = n => n === 1 ? '1 utilaj' : n + cuDe(n) + ' utilaje';
   const curata = () => { lista.iduri = lista.iduri.filter(gaseste); };
   curata();
   function butoane() {
-    UTILAJE.forEach(({ id, plus }) => { const are = lista.iduri.includes(id); plus.classList.toggle('in', are); plus.textContent = are ? '✓' : '+'; plus.setAttribute('aria-pressed', are); });
+    [...UTILAJE, ...VEDETE].forEach(({ id, plus }) => { const are = lista.iduri.includes(id); plus.classList.toggle('in', are); plus.textContent = are ? '✓' : '+'; plus.setAttribute('aria-pressed', are); });
   }
 
   // Cuvinte pe care clienții le folosesc pentru același utilaj
@@ -198,7 +203,7 @@ function paginaPrincipala() {
   function catalog() {
     const c = CAT.find(c => c.id === filtru.cat);
     const opt = (v, t, k) => `<option value="${esc(v)}"${filtru[k] === v ? ' selected' : ''}>${esc(t)}</option>`;
-    main.innerHTML = `<div class="fir"><a href="#utilaje">Acasă</a> / ${c ? esc(c.nume) : 'Toate utilajele'}</div>
+    main.innerHTML = `<div class="fir"><a href="#acasa">Acasă</a> / ${c ? esc(c.nume) : 'Toate utilajele'}</div>
 <h1>${c ? 'Închirieri utilaje: ' + esc(c.nume.toLowerCase()) : 'Închirieri scule și utilaje în Alba Iulia'}</h1>
 ${c ? '' : '<p class="intro">Utilaje pentru construcții, renovări și grădină, cu tarif pe oră, zi, săptămână sau lună.</p>'}
 <div class="filtre">
@@ -231,7 +236,7 @@ ${c ? '' : '<p class="intro">Utilaje pentru construcții, renovări și grădin�
   reia = () => { curata(); if (location.hash === '#lista') paginaLista(); else butoane(); };
 
   // Navigare: #utilaje, #demolare (categorie), #lista. Fiecare utilaj are pagina lui: utilaje/<id>.html
-  const SECTIUNI = ['#cum', '#intrebari'], pozitii = {};
+  const SECTIUNI = ['#cum', '#intrebari', '#recenzii'], pozitii = {};
   let prinLink = false, paginaCurenta = location.hash;
   try { history.scrollRestoration = 'manual'; } catch (e) {}
   // Când clientul se întoarce din pagina unui utilaj, găsește catalogul cum l-a lăsat
@@ -246,17 +251,21 @@ ${c ? '' : '<p class="intro">Utilaje pentru construcții, renovări și grădin�
     if (u) { location.replace(u.url); return; }
     prinLink = false; paginaCurenta = h;
     if (SECTIUNI.includes(h) && !prima) { $(h).scrollIntoView(); return; }
+    // Prima pagină: fără nimic în adresă sau la una dintre secțiunile ei. Căutarea din altă pagină duce la catalog.
+    const acasa = id === 'acasa' || SECTIUNI.includes(h) || !h && !new URLSearchParams(location.search).get('q');
+    document.body.classList.toggle('acasa', acasa);
     if (id === 'lista') paginaLista();
     else { filtru.cat = CAT.some(c => c.id === id) ? id : ''; catalog(); }
     document.body.classList.toggle('in-lista', id === 'lista');
-    const activ = id === 'lista' ? '' : filtru.cat || 'utilaje';
+    const activ = id === 'lista' || acasa ? '' : filtru.cat || 'utilaje';
     $$('.cat > a').forEach(a => a.getAttribute('href') === '#' + activ ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     arataCategoria();
     if (SECTIUNI.includes(h) && !inapoi) { $(h).scrollIntoView(); return; }
     if (prima && !h && !inapoi) return;
     window.scrollTo(0, inapoi && pozitii[h] || 0);
-    if (!prima) main.focus({ preventScroll: true });
+    if (!prima && !acasa) main.focus({ preventScroll: true });
   }
+  $$('[data-rand]').forEach(b => b.onclick = () => { const r = b.closest('section').querySelector('.rand'); r.scrollBy({ left: b.dataset.rand * r.clientWidth * .9, behavior: LIN }); });
   document.addEventListener('click', e => {
     const la = s => e.target.closest(s), c = la('[data-comuta]'), s = la('[data-scoate]'), a = la('a[href^="#"]');
     if (c) { comuta(c.dataset.comuta); butoane(); }
@@ -272,7 +281,7 @@ ${c ? '' : '<p class="intro">Utilaje pentru construcții, renovări și grădin�
     if (f === 'cat') mergi('#' + (e.target.value || 'utilaje')); else { filtru[f] = e.target.value; deseneazaGrila(); } });
   $('#q').oninput = e => {
     filtru.q = e.target.value;
-    if (!$('#grila')) return;
+    if (!$('#grila') || document.body.classList.contains('acasa')) return;
     deseneazaGrila();
     // Bara de căutare e mereu la vedere: dacă pagina e derulată, arată rezultatele de la început
     const f = $('.filtre'), bara = $('.bara').offsetHeight;
